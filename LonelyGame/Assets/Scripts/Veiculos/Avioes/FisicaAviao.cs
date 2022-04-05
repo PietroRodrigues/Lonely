@@ -26,8 +26,6 @@ public class FisicaAviao
     StatosVeiculo statos;
     Metraladora metralhadora;
 
-    Planeta planeta;
-
     public bool NoChao { get => noChao; set => noChao = value; }
 
     public FisicaAviao(Rigidbody rb, StatosVeiculo statos, Metraladora metralhadora,FisicaUniversalPlano fisicaUniversalPlano)

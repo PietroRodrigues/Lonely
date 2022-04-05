@@ -12,7 +12,6 @@ public class AviaoControl : MonoBehaviour
     private FlapsScript Flaps = null;
     private FisicaAviao fisicaAviao = null;
     private ParticlesControler particlesControl = null;
-    private FisicaUniversal fisicaUniversal; 
     Hud hud;
     CharacterScript characterSeted;
 
@@ -91,7 +90,7 @@ public class AviaoControl : MonoBehaviour
         fisicaAviao = new FisicaAviao(rigid, statos, metralhadora, fisicaUniversalPlano);
         motor = new Motor(elice, fisicaAviao);          
         particlesControl = new ParticlesControler(asaParticles, motorParticles);
-        CollisoresAviao colisoresAviao = gameObject.AddComponent<CollisoresAviao>() as CollisoresAviao;
+        Collisores colisoresAviao = gameObject.AddComponent<Collisores>() as Collisores;
         colisoresAviao.fisica = fisicaAviao;
     }
 

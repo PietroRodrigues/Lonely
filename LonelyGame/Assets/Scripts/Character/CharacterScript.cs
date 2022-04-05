@@ -34,7 +34,6 @@ public class CharacterScript : MonoBehaviour
     [SerializeField] private  TwoBoneIKConstraint[] iKConstraint;
 
     [Header("Variaveis basicas")]
-    [HideInInspector] public FisicaUniversal fisicaUniversal;
     Rigidbody rb;
     CapsuleCollider capsule;
     Hud hud;
@@ -64,10 +63,9 @@ public class CharacterScript : MonoBehaviour
         
         rb = transform.GetComponent<Rigidbody>();
         capsule = GetComponentInChildren<CapsuleCollider>();
-        fisicaUniversal = FindObjectOfType<FisicaUniversal>();
         statos = new BasicStatos(this.gameObject,hp,shild,sp,speed,bullet1,bullet2,item);
         wellpons = new Wellpons(wellponsCanon,bullet,bulletsMaxInBox);
-        characterFisic = new CharacterFisic(rb,capsule,statos,100,wellpons,bonesAim,fisicaUniversal);
+        characterFisic = new CharacterFisic(rb,capsule,statos,100,wellpons,bonesAim);
                 
     }
 

@@ -12,7 +12,6 @@ public class CharacterFisic
     Wellpons wellpons;
     float jumpForce;
     MultiAimConstraint[] bonesAim;
-    FisicaUniversal fisicaUniversal;
 
     float speed = 0;
     Vector3 moveAmount;
@@ -22,7 +21,7 @@ public class CharacterFisic
     float zInput = 0;   
 
 
-    public CharacterFisic(Rigidbody rb,CapsuleCollider capsule, BasicStatos statos,float jumpForce,Wellpons wellpons,MultiAimConstraint[] bonesAim,FisicaUniversal fisicaUniversal){
+    public CharacterFisic(Rigidbody rb,CapsuleCollider capsule, BasicStatos statos,float jumpForce,Wellpons wellpons,MultiAimConstraint[] bonesAim){
 
         this.rb = rb;
         this.capsule = capsule;
@@ -30,7 +29,6 @@ public class CharacterFisic
         this.wellpons = wellpons;
         this.jumpForce = jumpForce;
         this.bonesAim = bonesAim;
-        this.fisicaUniversal = fisicaUniversal;
 
     }
 
@@ -66,17 +64,6 @@ public class CharacterFisic
                 
         }
 
-    }
-
-    public void RotateChacarter(){
-
-        Vector3 direction =  (rb.transform.position - fisicaUniversal.transform.position).normalized;
-
-        Vector3 characterUp = rb.transform.up;
-
-        if(!statos.pilotandoVeiculo){
-            rb.transform.rotation = Quaternion.FromToRotation(characterUp, direction) * rb.transform.rotation;
-        }
     }
 
     public void Movimentation(){
