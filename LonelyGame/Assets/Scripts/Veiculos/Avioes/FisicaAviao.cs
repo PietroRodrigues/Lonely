@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class FisicaAviao
 {   
-    FisicaUniversalPlano fisicaUniversalPlano;      
+    FisicaUniversal fisicaUniversalPlano;      
     private Rigidbody rb;
 
     float F = 0;  
@@ -28,7 +28,7 @@ public class FisicaAviao
 
     public bool NoChao { get => noChao; set => noChao = value; }
 
-    public FisicaAviao(Rigidbody rb, StatosVeiculo statos, Metraladora metralhadora,FisicaUniversalPlano fisicaUniversalPlano)
+    public FisicaAviao(Rigidbody rb, StatosVeiculo statos, Metraladora metralhadora,FisicaUniversal fisicaUniversalPlano)
     {
         this.rb = rb;
         this.statos = statos;

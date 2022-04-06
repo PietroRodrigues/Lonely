@@ -5,7 +5,7 @@ using UnityEngine;
 public class AviaoControl : MonoBehaviour
 {
 
-    FisicaUniversalPlano fisicaUniversalPlano;
+    FisicaUniversal fisicaUniversalPlano;
     [SerializeField] float freio = 10;
     private Motor motor = null;
     private Metraladora metralhadora = null;
@@ -83,7 +83,7 @@ public class AviaoControl : MonoBehaviour
     private void Start() {
 
         hud = FindObjectOfType<Hud>();
-        fisicaUniversalPlano = FindObjectOfType<FisicaUniversalPlano>();
+        fisicaUniversalPlano = FindObjectOfType<FisicaUniversal>();
         statos = new StatosVeiculo(Life,Shild,bulletMunition,bombsMunition);
         metralhadora = new Metraladora(metralhadoras, bullet, bulletsInBox);
         Flaps = new FlapsScript(flapsTraz, flapsfront, flapRabeta);          

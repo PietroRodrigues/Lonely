@@ -42,7 +42,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Floats:
     - _Asym: 0
-    - _Brightness: 1.14
+    - _Brightness: 1.7
     - _Cull: 2
     - _Cutoff: 0.5
     - _DS: 0

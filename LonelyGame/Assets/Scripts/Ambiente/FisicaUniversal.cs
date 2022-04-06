@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class FisicaUniversalPlano : MonoBehaviour
+public class FisicaUniversal : MonoBehaviour
 {
     [SerializeField]
     public float planetMass;
