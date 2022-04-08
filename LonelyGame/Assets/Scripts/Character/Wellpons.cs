@@ -12,7 +12,7 @@ public class Wellpons
     Transform cxBalas;
 
     public Wellpons(Transform wellponCanon,GameObject bullet, int bulletsInBox){
-
+        
         this.wellponCanon = wellponCanon;
         this.bulletsInBox = bulletsInBox;
         cxBalas = wellponCanon.Find("AmoonBox");
