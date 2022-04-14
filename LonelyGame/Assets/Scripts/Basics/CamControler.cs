@@ -112,10 +112,16 @@ public class CamControler : MonoBehaviour
 
     float CamPan(bool estadoCharacter){
 
-        if(!estadoCharacter)
-            camPan = Mathf.MoveTowards(camPan,camPanCx,(SpeedCamSwith/4) * Time.deltaTime);
-        else
-            camPan = Mathf.MoveTowards(camPan,camPanInVeiculo,(SpeedCamSwith/4) * Time.deltaTime);
+        if(characterSeted.statos.armado){
+
+            if(!estadoCharacter)
+                camPan = Mathf.MoveTowards(camPan,camPanCx,(SpeedCamSwith/4) * Time.deltaTime);
+            else
+                camPan = Mathf.MoveTowards(camPan,camPanInVeiculo,(SpeedCamSwith/4) * Time.deltaTime);
+
+        }else{
+            camPan = Mathf.MoveTowards(camPan,0,(SpeedCamSwith/4) * Time.deltaTime);
+        }
 
         return camPan;
     }

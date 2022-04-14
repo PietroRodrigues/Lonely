@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2077015298505004510}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Acentos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 4716824498790426138}
   - component: {fileID: 225602231579262973}
   - component: {fileID: 6460514848321976835}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Elice
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -139,7 +139,7 @@ GameObject:
   - component: {fileID: 750838374174210752}
   - component: {fileID: 994937941377415285}
   - component: {fileID: 6460514848321976837}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: FlapTrazeiroDireito
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -235,7 +235,7 @@ GameObject:
   - component: {fileID: 770615548023103158}
   - component: {fileID: 7481128563442435909}
   - component: {fileID: 6460514848321976839}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: RodaTrazeira
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -347,7 +347,7 @@ GameObject:
   - component: {fileID: 7051532437335612582}
   - component: {fileID: 7012855801684035481}
   - component: {fileID: 6460514848321976884}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: AsaInferior
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -581,7 +581,7 @@ GameObject:
   - component: {fileID: 1586818583727248000}
   - component: {fileID: 7977938989502103518}
   - component: {fileID: 6460514848321976832}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Motor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -678,7 +678,7 @@ GameObject:
   - component: {fileID: 3588926848913113330}
   - component: {fileID: 1241045869669400610}
   - component: {fileID: 6460514848321976856}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: RodaEsquerda
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -790,7 +790,7 @@ GameObject:
   - component: {fileID: 2277485206151666227}
   - component: {fileID: 2760450107698986144}
   - component: {fileID: 6460514848321976842}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: ColunasCabine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -886,7 +886,7 @@ GameObject:
   - component: {fileID: 4533591544506228630}
   - component: {fileID: 3843740153757427452}
   - component: {fileID: 6460514848321976847}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: FlapTrazeiro
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -983,7 +983,7 @@ GameObject:
   - component: {fileID: 6808965586712499940}
   - component: {fileID: 3600748118136743432}
   - component: {fileID: 6460514848321976844}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: EixoFrontal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1081,7 +1081,7 @@ GameObject:
   - component: {fileID: 4448350221481348240}
   - component: {fileID: 1046716625779286141}
   - component: {fileID: 6460514848321976838}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: RodaDireita
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1190,7 +1190,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1936250017498416039}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: PointSaida
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1220,7 +1220,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 469545482689843345}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Fokker DR.1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1267,7 +1267,7 @@ GameObject:
   - component: {fileID: 4132784449698669514}
   - component: {fileID: 6382698707529029697}
   - component: {fileID: 6460514848321976836}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: FlapTrazeiroEsquerdo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1501,7 +1501,7 @@ GameObject:
   - component: {fileID: 8878362486534576206}
   - component: {fileID: 175139330129695633}
   - component: {fileID: 6460514848321976885}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: AsaCentral
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1770,6 +1770,8 @@ GameObject:
   - component: {fileID: 6783236305332690309}
   - component: {fileID: 6460514848321976857}
   - component: {fileID: 919132149284638570}
+  - component: {fileID: 7435956165471980579}
+  - component: {fileID: 6957974773356163817}
   m_Layer: 0
   m_Name: Fokker Dr.1
   m_TagString: Untagged
@@ -1790,6 +1792,7 @@ Transform:
   m_Children:
   - {fileID: 469545482689843345}
   - {fileID: 92343128296464778}
+  - {fileID: 7817448567735459281}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1826,7 +1829,9 @@ MonoBehaviour:
   Shild: 300
   bulletMunition: 3000
   bombsMunition: 0
-  metralhadoras: []
+  metralhadoras:
+  - {fileID: 3899889196305905551}
+  - {fileID: 472887507988352320}
   bullet: {fileID: 5210778507106791033, guid: b95f0b8a7e51655489322cdc27dad454, type: 3}
   bulletsInBox: 300
   elice: {fileID: 2453886448040542245}
@@ -1853,6 +1858,32 @@ MonoBehaviour:
   pitch: 0
   yaw: 0
   roll: 0
+--- !u!114 &7435956165471980579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6154509565935421247}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b4798fb410a67240988c79ab590a314, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialFisic: 3
+--- !u!114 &6957974773356163817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6154509565935421247}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d24371cc763c89b49a0277cfe359995b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  TgCam: {fileID: 7817448567735459281}
 --- !u!1 &6231087867002825612
 GameObject:
   m_ObjectHideFlags: 0
@@ -2141,7 +2172,7 @@ GameObject:
   - component: {fileID: 3013410390016358572}
   - component: {fileID: 8564240855326223171}
   - component: {fileID: 6460514848321976843}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: ColunasAsas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2269,7 +2300,7 @@ GameObject:
   - component: {fileID: 8070526507283259926}
   - component: {fileID: 2781327390590053293}
   - component: {fileID: 6460514848321976845}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: EixoElice
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2365,7 +2396,7 @@ GameObject:
   - component: {fileID: 7786086597460901289}
   - component: {fileID: 7495079820126224943}
   - component: {fileID: 6460514848321976833}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Metralhadora
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2382,7 +2413,9 @@ Transform:
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.00000009174601, y: 0.005937742, z: 0.015458359}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
+  m_Children:
+  - {fileID: 3899889196305905551}
+  - {fileID: 472887507988352320}
   m_Father: {fileID: 469545482689843345}
   m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2461,7 +2494,7 @@ GameObject:
   - component: {fileID: 4373589684870163616}
   - component: {fileID: 3811567525280282388}
   - component: {fileID: 6460514848321976886}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: FlapDireito
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2545,6 +2578,36 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -8851584643146398103, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
+--- !u!1 &7766567680116918569
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7817448567735459281}
+  m_Layer: 0
+  m_Name: TgCam
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7817448567735459281
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7766567680116918569}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 2, z: -2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 6783236305332690309}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8171721892550902119
 GameObject:
   m_ObjectHideFlags: 0
@@ -2557,7 +2620,7 @@ GameObject:
   - component: {fileID: 5390712595760158368}
   - component: {fileID: 6091732197515833841}
   - component: {fileID: 6460514848321976840}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Cabine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2788,7 +2851,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5466157354164339239}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Acento1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2821,7 +2884,7 @@ GameObject:
   - component: {fileID: 4848756192189995417}
   - component: {fileID: 8827698646659073460}
   - component: {fileID: 6460514848321976834}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Rabeta
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2919,7 +2982,7 @@ GameObject:
   - component: {fileID: 3801839955848851204}
   - component: {fileID: 1366713852538649592}
   - component: {fileID: 6460514848321976887}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: AsaSuperior
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3017,7 +3080,7 @@ GameObject:
   - component: {fileID: 96994573020166830}
   - component: {fileID: 7015502638459971728}
   - component: {fileID: 6460514848321976841}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: FlapEsquerdo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3101,6 +3164,182 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -6953164569326317675, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
+--- !u!1001 &5818864889289046139
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1447758723600825109}
+    m_Modifications:
+    - target: {fileID: 5131089947290936934, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420614283129562768, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420614283129562768, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: InitialModule.maxNumParticles
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420614283129562768, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: EmissionModule.rateOverTime.scalar
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6706530471743703651, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_Name
+      value: Metralhadora1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.00387
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.02509
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+--- !u!4 &3899889196305905551 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+  m_PrefabInstance: {fileID: 5818864889289046139}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6940041427816481460
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1447758723600825109}
+    m_Modifications:
+    - target: {fileID: 5131089947290936934, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420614283110163408, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.00102
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420614283110163408, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.3420201
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420614283110163408, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420614283110163408, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.9396927
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420614283110163408, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 220
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420614283129562768, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420614283129562768, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: InitialModule.maxNumParticles
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420614283129562768, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: EmissionModule.rateOverTime.scalar
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6706530471743703651, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_Name
+      value: Metralhadora2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.00387
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.02509
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+--- !u!4 &472887507988352320 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7412909895263096820, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
+  m_PrefabInstance: {fileID: 6940041427816481460}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7599687659342906881
 PrefabInstance:
   m_ObjectHideFlags: 0

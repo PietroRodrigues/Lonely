@@ -12,7 +12,6 @@ public class CharacterScript : MonoBehaviour
     [SerializeField] int bullet1;
     [SerializeField] int bullet2;
     [SerializeField] int item;
-    [SerializeField] float speed;
     [SerializeField] float rotateSpeed;
     [SerializeField] Transform wellponsCanon;
     [SerializeField] GameObject bullet;
@@ -63,7 +62,7 @@ public class CharacterScript : MonoBehaviour
         
         rb = transform.GetComponent<Rigidbody>();
         capsule = GetComponentInChildren<CapsuleCollider>();
-        statos = new BasicStatos(this.gameObject,hp,shild,sp,speed,bullet1,bullet2,item);
+        statos = new BasicStatos(this.gameObject,hp,shild,sp,bullet1,bullet2,item);
         wellpons = new Wellpons(wellponsCanon,bullet,bulletsMaxInBox);
         characterFisic = new CharacterFisic(rb,capsule,statos,100,wellpons,bonesAim);
                 
@@ -72,7 +71,7 @@ public class CharacterScript : MonoBehaviour
     void Start(){
 
         hud = FindObjectOfType<Hud>();
-        animCharacter = new AnimationCharacter(GetComponentInChildren<Animator>(),bonesAim,iKConstraint);
+        animCharacter = new AnimationCharacter(statos,GetComponentInChildren<Animator>(),bonesAim,iKConstraint);
                 
     }
     
@@ -123,7 +122,6 @@ public class CharacterScript : MonoBehaviour
 
     void FixedUpdate(){       
 
-        //characterFisic.RotateChacarter();
         characterFisic.Movimentation();   
         characterFisic.jump(jumpInput,jumpforce,GrondCheckPos,GrondCheckSize,animCharacter);
 

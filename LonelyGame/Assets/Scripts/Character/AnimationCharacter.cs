@@ -10,19 +10,23 @@ public class AnimationCharacter
     float yf;
     MultiAimConstraint[] bonesAim;
     TwoBoneIKConstraint[] iK;
+    BasicStatos statos;
 
-    public AnimationCharacter(Animator anim, MultiAimConstraint[] bonesAim, TwoBoneIKConstraint[] iK){
+    public AnimationCharacter(BasicStatos statos,Animator anim, MultiAimConstraint[] bonesAim, TwoBoneIKConstraint[] iK){
 
         this.anim = anim;
         this.bonesAim = bonesAim;
         this.iK = iK;
+        this.statos = statos;
 
     }
 
-    public void Mover(float x,float z){      
+    public void Mover(float x,float z){
 
+        
         anim.SetFloat("Horizontal",Mathf.MoveTowards(anim.GetFloat("Horizontal"),x,4*Time.deltaTime));
-        anim.SetFloat("Vertical",Mathf.MoveTowards(anim.GetFloat("Vertical"),z,4*Time.deltaTime));     
+        anim.SetFloat("Vertical",Mathf.MoveTowards(anim.GetFloat("Vertical"),z,4*Time.deltaTime));
+        anim.SetFloat("speed",Mathf.MoveTowards(anim.GetFloat("speed"),statos.speed, 30 * Time.deltaTime));
     }
 
     public void BonesControler(BasicStatos statos,bool fire,bool foco, bool checkWall){
@@ -30,62 +34,24 @@ public class AnimationCharacter
         if(statos.inControler){
             if(statos.pilotandoVeiculo){
 
-                Piloting(statos.pilotandoVeiculo);
-                for (int i = 0; i < iK.Length; i++)
-                {
-                    iK[i].weight = Mathf.MoveTowards(iK[i].weight,0,5 * Time.deltaTime);    
-                }
-                for (int i = 0; i < bonesAim.Length; i++)
-                {
-                    bonesAim[i].weight = Mathf.MoveTowards(bonesAim[i].weight,0,5 * Time.deltaTime);    
-                }
-                anim.SetLayerWeight(1,Mathf.MoveTowards(anim.GetLayerWeight(1),0,5 * Time.deltaTime));
-                anim.SetLayerWeight(2,Mathf.MoveTowards(anim.GetLayerWeight(2),0,5 * Time.deltaTime));
+                Piloting(statos.pilotandoVeiculo);               
 
             }else{
 
-                Piloting(statos.pilotandoVeiculo);
-                for (int i = 0; i < iK.Length; i++)
-                {
-                    iK[i].weight = Mathf.MoveTowards(iK[i].weight,1,5 * Time.deltaTime);    
-                }
+                Piloting(statos.pilotandoVeiculo);              
                 
-                bonesAim[0].weight = Mathf.MoveTowards(bonesAim[0].weight,1,5 * Time.deltaTime);
-                bonesAim[2].weight = Mathf.MoveTowards(bonesAim[2].weight,0.5f,5 * Time.deltaTime);
-                bonesAim[3].weight = Mathf.MoveTowards(bonesAim[3].weight,1,5 * Time.deltaTime);
-                
-                if((fire || foco) && !checkWall){
-                    bonesAim[1].weight = Mathf.MoveTowards(bonesAim[1].weight,1,5 * Time.deltaTime);                    
-                    anim.SetLayerWeight(1,Mathf.MoveTowards(anim.GetLayerWeight(1),1,5 * Time.deltaTime));
+                if((fire || foco) && !checkWall){                             
+                   
                 }
-                else{
-                    bonesAim[1].weight = Mathf.MoveTowards(bonesAim[1].weight,0,5 * Time.deltaTime);
-                    anim.SetLayerWeight(1,Mathf.MoveTowards(anim.GetLayerWeight(1),0,5 * Time.deltaTime));
-                }
-                
-                anim.SetLayerWeight(2,Mathf.MoveTowards(anim.GetLayerWeight(2),1,5 * Time.deltaTime));
+                else{                   
+                    
+                }           
 
             }
         }else{
-                Piloting(statos.pilotandoVeiculo);
-                for (int i = 0; i < iK.Length; i++)
-                {
-                    iK[i].weight = Mathf.MoveTowards(iK[i].weight,0,5 * Time.deltaTime);    
-                }
-                for (int i = 0; i < bonesAim.Length; i++)
-                {
-                    bonesAim[i].weight = Mathf.MoveTowards(bonesAim[i].weight,0,5 * Time.deltaTime);    
-                }
-                anim.SetLayerWeight(1,Mathf.MoveTowards(anim.GetLayerWeight(1),0,5 * Time.deltaTime));
-                for (int i = 0; i < iK.Length; i++)
-                {
-                    iK[i].weight = Mathf.MoveTowards(iK[i].weight,0,5 * Time.deltaTime);    
-                }
-                for (int i = 0; i < bonesAim.Length; i++)
-                {
-                    bonesAim[i].weight = Mathf.MoveTowards(bonesAim[i].weight,0,5 * Time.deltaTime);    
-                }
-                anim.SetLayerWeight(1,Mathf.MoveTowards(anim.GetLayerWeight(1),0,5 * Time.deltaTime));
+            
+            Piloting(statos.pilotandoVeiculo);
+               
         }
 
     }

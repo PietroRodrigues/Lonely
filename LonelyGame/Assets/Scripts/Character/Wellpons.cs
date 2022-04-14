@@ -5,8 +5,8 @@ using UnityEngine;
 public class Wellpons
 {
     private Transform wellponCanon;
-    GameObject[] ammomBox;
-    ParticleSystem fire;
+    GameObject[] boxAmoon;
+    //ParticleSystem fire;
     Tempo tempo = new Tempo();
     int bulletsInBox = 0;
     Transform cxBalas;
@@ -15,13 +15,13 @@ public class Wellpons
         
         this.wellponCanon = wellponCanon;
         this.bulletsInBox = bulletsInBox;
-        cxBalas = wellponCanon.Find("AmoonBox");
+        cxBalas = wellponCanon.Find("BoxAmoon");
 
-        ammomBox = new GameObject[bulletsInBox];
+        boxAmoon = new GameObject[bulletsInBox];
 
-        fire = wellponCanon.Find("FireCanonFX").GetComponent<ParticleSystem>();
+        //fire = wellponCanon.Find("FireCanonFX").GetComponent<ParticleSystem>();
 
-        for (int i = 0; i < ammomBox.Length; i++)
+        for (int i = 0; i < boxAmoon.Length; i++)
         {
             GameObject bala = GameObject.Instantiate(bullet);
             bala.name = (i+1).ToString();
@@ -29,7 +29,7 @@ public class Wellpons
             bala.GetComponent<Bullet>().gumOringem = cxBalas;
             bala.transform.localPosition = Vector3.zero;
             bala.transform.localRotation = Quaternion.Euler(0,0,0);
-            ammomBox[i] = bala;
+            boxAmoon[i] = bala;
 
         }
     }
@@ -39,7 +39,7 @@ public class Wellpons
 
         if(statos.bullet1 > 0){
 
-            AnimationStart(atack);
+            //AnimationStart(atack);
 
             if(atack){                
 
@@ -58,7 +58,7 @@ public class Wellpons
             }
             
         }else{
-            AnimationStart(false);
+            //AnimationStart(false);
         }
 
     }
@@ -81,16 +81,16 @@ public class Wellpons
 
     public void BulletReturn(Vector3 posCharacter){
         
-        for (int i = 0; i < ammomBox.Length; i++){
+        for (int i = 0; i < boxAmoon.Length; i++){
 
-            GameObject bullet = ammomBox[i];
+            GameObject bullet = boxAmoon[i];
 
             if(bullet.activeSelf){
 
                 if(Vector3.Distance(bullet.transform.position,posCharacter) > 200){
 
                     bullet.GetComponent<Bullet>().BulletOrigen();
-                    i = ammomBox.Length;
+                    i = boxAmoon.Length;
 
                 }
             }
@@ -98,18 +98,18 @@ public class Wellpons
         
     }
 
-    void AnimationStart(bool active)
-    {
-        if(active){
-            if(!fire.isPlaying){
-                fire.Play();
-            }
-        }else{
-            if(fire.isPlaying){
-                fire.Stop();
-            }
-        }
-
-    }
+    //void AnimationStart(bool active)
+    //{
+    //    if(active){
+    //        if(!fire.isPlaying){
+    //            fire.Play();
+    //        }
+    //    }else{
+    //        if(fire.isPlaying){
+    //            fire.Stop();
+    //        }
+    //    }
+    //
+    //}
 
 }

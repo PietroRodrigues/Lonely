@@ -12,8 +12,6 @@ public class CharacterFisic
     Wellpons wellpons;
     float jumpForce;
     MultiAimConstraint[] bonesAim;
-
-    float speed = 0;
     Vector3 moveAmount;
     Vector3 smootMoveSpeed;
 
@@ -39,29 +37,45 @@ public class CharacterFisic
             moveAmount = Vector3.zero;
             this.xInput = xInput;
             this.zInput = zInput;
+            float speedSet = 0;
 
-            if(!agaichado && !correndoFast){
-                this.speed = speed;
-            }else if(agaichado && !correndoFast){
-                this.speed = speed;
-            }else if((correndoFast && !agaichado && !foco)){
-                this.speed = speed * 100;
-            }
-            
-            if(this.zInput == 1){
-                moveAmount = Vector3.SmoothDamp(moveAmount, rb.transform.forward, ref smootMoveSpeed, 0.15f);
-               
-            }else if(this.zInput == -1){
-                moveAmount = Vector3.SmoothDamp(moveAmount, -rb.transform.forward, ref smootMoveSpeed, 0.15f);
+            if(this.xInput == 0 &&  this.zInput == 0){
+                speedSet = 0;
+            }else{
+                if(!agaichado && !correndoFast){
+                    speedSet = 6.666666f;
+                }else if(agaichado && !correndoFast){
+                    speedSet = 3.333333f;
+                }else if((correndoFast && !agaichado && !foco)){
+                    speedSet = 10;
+                }
+            }            
+
+            statos.speed = Mathf.MoveTowards(statos.speed, speedSet, Time.deltaTime * 30);
+
+            if(statos.armado){
+
+                if(this.zInput == 1){
+                    moveAmount = Vector3.SmoothDamp(moveAmount, rb.transform.forward, ref smootMoveSpeed, 0.15f);
                 
-            }        
-            if(this.xInput == 1){
-                moveAmount = Vector3.SmoothDamp(moveAmount, rb.transform.right , ref smootMoveSpeed, 0.15f);
-               
-            }else if(this.xInput == -1){
-                moveAmount = Vector3.SmoothDamp(moveAmount, -rb.transform.right, ref smootMoveSpeed, 0.15f);                
-            }    
+                }else if(this.zInput == -1){
+                    moveAmount = Vector3.SmoothDamp(moveAmount, -rb.transform.forward, ref smootMoveSpeed, 0.15f);                    
+                }        
+                if(this.xInput == 1){
+                    moveAmount = Vector3.SmoothDamp(moveAmount, rb.transform.right , ref smootMoveSpeed, 0.15f);
                 
+                }else if(this.xInput == -1){
+                    moveAmount = Vector3.SmoothDamp(moveAmount, -rb.transform.right, ref smootMoveSpeed, 0.15f);                
+                }
+
+            }else{
+
+                if(this.xInput != 0 || this.zInput != 0){
+                    moveAmount = Vector3.SmoothDamp(moveAmount, rb.transform.forward, ref smootMoveSpeed, 0.15f);
+                }               
+
+            }                
+                       
         }
 
     }
@@ -69,14 +83,32 @@ public class CharacterFisic
     public void Movimentation(){
         //Set Direction Focos
         if(statos.inControler){
-            if(!statos.pilotandoVeiculo){
+            if(!statos.pilotandoVeiculo){               
 
-                rb.MovePosition((rb.position + moveAmount.normalized * (this.speed) * Time.fixedDeltaTime));            
+                rb.MovePosition((rb.position + moveAmount.normalized * (statos.speed) * Time.fixedDeltaTime));
 
                 float camY = Camera.main.transform.localRotation.eulerAngles.y;
+                
+                if(statos.armado){
 
-                rb.transform.localRotation = Quaternion.Slerp(rb.transform.localRotation, Quaternion.Euler(0, camY + rb.transform.localRotation.y, 0), Time.deltaTime * 5);
+                    rb.transform.localRotation = Quaternion.Slerp(rb.transform.localRotation, Quaternion.Euler(0, camY + rb.transform.localRotation.y, 0), Time.deltaTime * 30);
 
+                }else{
+                
+                    if(this.xInput == 1){                        
+                        rb.transform.localRotation = Quaternion.Slerp(rb.transform.localRotation, Quaternion.Euler(0,camY + 90f,0), Time.deltaTime * 5);
+                    }
+                    if(this.xInput == -1){
+                        rb.transform.localRotation = Quaternion.Slerp(rb.transform.localRotation, Quaternion.Euler(0,camY - 90f,0), Time.deltaTime * 5);                     
+                    }        
+                    if(this.zInput == 1){
+                        rb.transform.localRotation = Quaternion.Slerp(rb.transform.localRotation, Quaternion.Euler(0,camY,0), Time.deltaTime * 5);
+
+                    }
+                    if(this.zInput == -1){
+                        rb.transform.localRotation = Quaternion.Slerp(rb.transform.localRotation, Quaternion.Euler(0,camY - 180f,0), Time.deltaTime * 5);                                
+                    }
+                }                
             }
         }
     }
@@ -110,10 +142,8 @@ public class CharacterFisic
     }
 
     public void Fire(bool fire,int armaSeted,int cadencia,bool CheckWall){
-       
-        bool bones = bonesAim[0].weight == 1 && bonesAim[1].weight == 1 && bonesAim[2].weight == 0.5f;
         
-        if(fire && bones && !CheckWall){
+        if(fire && !CheckWall){
             wellpons.FireWellpon(true,statos,armaSeted,cadencia);
         }else{
             wellpons.FireWellpon(false,statos,armaSeted,cadencia);

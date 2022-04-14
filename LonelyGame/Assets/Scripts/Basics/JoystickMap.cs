@@ -8,7 +8,7 @@ public static class JoystickMap
 
     public static string Btn()
     {
-
+        
         if (Input.GetButton("A"))
             return "A";
 

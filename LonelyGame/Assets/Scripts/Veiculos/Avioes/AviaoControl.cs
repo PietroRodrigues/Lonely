@@ -206,10 +206,17 @@ public class AviaoControl : MonoBehaviour
 
             fisicaAviao.Control();             
 
-            if (rodas[0].isGrounded || rodas[1].isGrounded)
+            if (rodas[0].isGrounded && rodas[1].isGrounded && rodas[2].isGrounded)
                 fisicaAviao.NoChao = true;
             else
                 fisicaAviao.NoChao = false;
+
+            if(fisicaAviao.NoChao && fisicaAviao.a == 0){
+                Freios(true);
+            }else{
+                Freios(false);
+            }
+            
 
         }else{
 

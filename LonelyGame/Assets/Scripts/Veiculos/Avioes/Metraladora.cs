@@ -22,11 +22,11 @@ public class Metraladora
 
         for (int i = 0; i < this.metralhadoras.Length; i++)
         {
-            fire[i] = metralhadoras[i].Find("particleTiro").GetComponent<ParticleSystem>();            
+            fire[i] = metralhadoras[i].Find("Particle").GetComponent<ParticleSystem>();            
 
             for (int y = 0; y < ammomBox.GetLength(1); y++)
             {
-                Transform cxBalas = metralhadoras[i].Find("balas");
+                Transform cxBalas = metralhadoras[i].Find("AmonBox");
                 GameObject bala = GameObject.Instantiate(bullet);
                 bala.name = (y+1).ToString();              
                 bala.transform.SetParent(cxBalas);

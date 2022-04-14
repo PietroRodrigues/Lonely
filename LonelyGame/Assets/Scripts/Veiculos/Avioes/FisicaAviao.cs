@@ -19,7 +19,7 @@ public class FisicaAviao
     float p = 1.225f;
     float s = 18.70f; // Area da asa
     float v; //Velocidade
-    float Fg;
+    double Fg;
     Vector3 aerodinamica;
 
     private bool noChao = false;
@@ -85,7 +85,7 @@ public class FisicaAviao
                 rb.drag = a / 50;
 
                 if(L > Fg)
-                    L = Fg;
+                    L = (float)Fg;
 
                 if(rb.drag < 2)
                     rb.drag = 2;
@@ -102,8 +102,7 @@ public class FisicaAviao
     public void AplicaForca(){
         
         rb.AddForce(rb.transform.forward * F,ForceMode.Force);
-        rb.AddForce((rb.transform.up * L).normalized,ForceMode.Force);
-        
+        rb.AddForce((rb.transform.up * L).normalized,ForceMode.Force);       
 
     }   
 
