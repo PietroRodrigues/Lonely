@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Michele
-  m_Shader: {fileID: 4800000, guid: 2b9948da5ad774e4f9b5f6a2d242132e, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 02f417df77d3df747b11162a5d8d7173, type: 3}
   m_ShaderKeywords: _NORMALMAP _TEX_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -32,6 +32,14 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - Texture2D_53b2cb67194340de9fbd550c606d9efc:
+        m_Texture: {fileID: 2800000, guid: 4435e553c58267649b074f9c0c2ee7b6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - Texture2D_eda8c6a17fe34f9ca8ed6aafefb689aa:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _BaseMap:
         m_Texture: {fileID: 2800000, guid: 4435e553c58267649b074f9c0c2ee7b6, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -93,6 +101,10 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:
+    - Vector1_0621a848c02e4e748f74286857a7e0eb: 2
+    - Vector1_347a5b618f2d4d9e856824780a16ae6a: 4
+    - Vector1_8ebd9fd2045841c2aeb63172d9283654: 0.47
+    - Vector1_e0585514e7cb43bbb7e964ffe2cb7106: 0.1
     - _AlphaClip: 0
     - _Blend: 0
     - _Brightness: 2
@@ -127,6 +139,7 @@ Material:
     - _WorkflowMode: 1
     - _ZWrite: 1
     m_Colors:
+    - Color_4fc96f9101a74f148e045bf05a2ac4ae: {r: 0.7176471, g: 0.7176471, b: 0.7176471, a: 0}
     - _BaseColor: {r: 0.8, g: 0.8, b: 0.8, a: 1}
     - _Color: {r: 1, g: 0.9292453, b: 0.9292453, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}

@@ -70,9 +70,9 @@ public class CharacterFisic
 
             }else{
 
-                if(this.xInput != 0 || this.zInput != 0){
+                //if(this.xInput != 0 || this.zInput != 0){
                     moveAmount = Vector3.SmoothDamp(moveAmount, rb.transform.forward, ref smootMoveSpeed, 0.15f);
-                }               
+                //}               
 
             }                
                        
@@ -91,22 +91,22 @@ public class CharacterFisic
                 
                 if(statos.armado){
 
-                    rb.transform.localRotation = Quaternion.Slerp(rb.transform.localRotation, Quaternion.Euler(0, camY + rb.transform.localRotation.y, 0), Time.deltaTime * 30);
+                    rb.transform.localRotation = Quaternion.Slerp(rb.transform.localRotation, Quaternion.Euler(0, camY + rb.transform.localRotation.y, 0), Time.deltaTime * 15);
 
                 }else{
                 
                     if(this.xInput == 1){                        
-                        rb.transform.localRotation = Quaternion.Slerp(rb.transform.localRotation, Quaternion.Euler(0,camY + 90f,0), Time.deltaTime * 5);
+                        rb.transform.localRotation = Quaternion.Slerp(rb.transform.localRotation, Quaternion.Euler(0,camY + 90f,0), Time.deltaTime * 15);
                     }
                     if(this.xInput == -1){
-                        rb.transform.localRotation = Quaternion.Slerp(rb.transform.localRotation, Quaternion.Euler(0,camY - 90f,0), Time.deltaTime * 5);                     
+                        rb.transform.localRotation = Quaternion.Slerp(rb.transform.localRotation, Quaternion.Euler(0,camY - 90f,0), Time.deltaTime * 15);                     
                     }        
                     if(this.zInput == 1){
-                        rb.transform.localRotation = Quaternion.Slerp(rb.transform.localRotation, Quaternion.Euler(0,camY,0), Time.deltaTime * 5);
+                        rb.transform.localRotation = Quaternion.Slerp(rb.transform.localRotation, Quaternion.Euler(0,camY,0), Time.deltaTime * 15);
 
                     }
                     if(this.zInput == -1){
-                        rb.transform.localRotation = Quaternion.Slerp(rb.transform.localRotation, Quaternion.Euler(0,camY - 180f,0), Time.deltaTime * 5);                                
+                        rb.transform.localRotation = Quaternion.Slerp(rb.transform.localRotation, Quaternion.Euler(0,camY - 180f,0), Time.deltaTime * 15);                                
                     }
                 }                
             }
