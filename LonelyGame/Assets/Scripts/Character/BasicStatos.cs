@@ -16,14 +16,11 @@ public class BasicStatos
     public float spMax;
     public float speed;
     public float sprintSpeed;
-    public int bullet1;
-    public int bullet2;
-    public int item;
     public bool isGrounded;
     public bool armado;
 
 
-    public BasicStatos(GameObject character, float hp,float shild , float sp, int  bullet1, int  bullet2 , int  item){
+    public BasicStatos(GameObject character, float hp,float shild , float sp){
 
         this.hp = hp;
         this.shild = shild;
@@ -34,13 +31,9 @@ public class BasicStatos
         this.character = character;
         this.speed = 0;
         this.sprintSpeed = speed * 2;
-        this.bullet1 = bullet1;
-        this.bullet2 = bullet2;
-        this.item = item;
         this.isGrounded = false;
         this.armado = false;
-
-
+        
     }
 
 }

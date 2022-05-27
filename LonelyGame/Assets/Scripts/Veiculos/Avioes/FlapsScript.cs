@@ -29,8 +29,8 @@ public class FlapsScript
         flapsFront[1].transform.localRotation = Quaternion.Lerp(flapsFront[1].transform.localRotation, Quaternion.Euler(roll * -30, flapsFront[0].transform.localRotation.y, flapsFront[1].transform.localRotation.z), Time.deltaTime * 10);
 
         //Direciona o aviao
-         flapRabeta.transform.localRotation = Quaternion.Lerp(flapRabeta.transform.localRotation, Quaternion.Euler(flapRabeta.transform.localRotation.x, flapRabeta.transform.localRotation.y, yaw * -30), Time.deltaTime * 10);
-         rodaTraz.steerAngle = Mathf.Lerp(rodaTraz.steerAngle, yaw * -30, Time.deltaTime * 10);
+        flapRabeta.transform.localRotation = Quaternion.Lerp(flapRabeta.transform.localRotation, Quaternion.Euler(flapRabeta.transform.localRotation.x, flapRabeta.transform.localRotation.y, yaw * -30), Time.deltaTime * 10);
+        rodaTraz.steerAngle = Mathf.Lerp(rodaTraz.steerAngle, yaw * -30, Time.deltaTime * 10);
 
 
     }

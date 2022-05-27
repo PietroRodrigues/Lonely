@@ -25,15 +25,19 @@ public class FisicaAviao
     private bool noChao = false;
     StatosVeiculo statos;
     Metraladora metralhadora;
+    BuoyancyObject buoyancyObject;
+    Hud hud;
 
     public bool NoChao { get => noChao; set => noChao = value; }
 
-    public FisicaAviao(Rigidbody rb, StatosVeiculo statos, Metraladora metralhadora,FisicaUniversal fisicaUniversalPlano)
+    public FisicaAviao(Rigidbody rb, StatosVeiculo statos, Metraladora metralhadora,FisicaUniversal fisicaUniversalPlano, BuoyancyObject buoyancyObject, Hud hud)
     {
         this.rb = rb;
         this.statos = statos;
         this.metralhadora = metralhadora;
         this.fisicaUniversalPlano = fisicaUniversalPlano;
+        this.buoyancyObject = buoyancyObject;
+        this.hud = hud;
         NoChao = true;
 
     }
@@ -47,26 +51,31 @@ public class FisicaAviao
         if (VeiculoAtivado)
         {            
             if (characterSeted.statos.pilotandoVeiculo && characterSeted.statos.veiculo == rb.gameObject){
-
-                if(JoystickMap.Btn()  == "A" || Input.GetKey(KeyCode.W)){            
-                    
-                    if(noChao){
-                        a = Mathf.MoveTowards(a, aMax, 15 * Time.deltaTime);
-                    }else{
-                        a = Mathf.MoveTowards(a, aMax, 10 * Time.deltaTime);
-                    }
                 
-                }              
-
-                if (JoystickMap.Btn() == "X" || Input.GetKey(KeyCode.S))
-                {   
-                    if(noChao){                        
-                        a = Mathf.MoveTowards(a, 0, 15 * Time.deltaTime);
+                if(!buoyancyObject.underWater){
+                   
+                    if(JoystickMap.Btn()  == "A" || Input.GetKey(KeyCode.W)){       
                         
-                    }else{
-                        a = Mathf.MoveTowards(a, 50, 10 * Time.deltaTime);
+                        if(noChao){
+                            a = Mathf.MoveTowards(a, aMax, 15 * Time.deltaTime);
+                        }else{
+                            a = Mathf.MoveTowards(a, aMax, 10 * Time.deltaTime);
+                        }                    
                     }
-                }                                   
+                                          
+
+                    if (JoystickMap.Btn() == "X" || Input.GetKey(KeyCode.S))
+                    {   
+                        if(hud.altura < 6){                        
+                            a = Mathf.MoveTowards(a, 0, 10 * Time.deltaTime);     
+                        }else{
+                            a = Mathf.MoveTowards(a, 50, 10 * Time.deltaTime);
+                        }
+                    }
+
+                }else{
+                    a = Mathf.MoveTowards(a, 0, 500 * Time.deltaTime);
+                }                                 
 
                 if (VeiculoAtivado && Input.GetMouseButton(0))
                 {
@@ -76,7 +85,7 @@ public class FisicaAviao
                 {
                     metralhadora.Ponto50(false, statos);
                 }
-                
+
                 float r = Vector3.Distance(rb.transform.position, new Vector3(rb.transform.position.x,-500,rb.transform.position.z));
                 Fg = fisicaUniversalPlano.GravidadeUniversal(rb.mass,fisicaUniversalPlano.planetMass,r);
                 F = rb.mass * a;             
@@ -85,12 +94,12 @@ public class FisicaAviao
                 rb.drag = a / 50;
 
                 if(L > Fg)
-                    L = (float)Fg;
+                    L = (float)Fg;           
 
                 if(rb.drag < 2)
                     rb.drag = 2;
                 else if(rb.drag > 3)
-                    rb.drag = 3;                    
+                    rb.drag = 3;                                 
 
             }
             

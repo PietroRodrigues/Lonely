@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Wellpons
 {
+    /*
     private Transform wellponCanon;
     GameObject[] boxAmoon;
     //ParticleSystem fire;
@@ -34,7 +35,7 @@ public class Wellpons
         }
     }
 
-    public void FireWellpon(bool atack, BasicStatos statos,int Wellpon, int CadenciaTiroMS)
+    public void FireWellpon(bool atack, Inventario inventario,int Wellpon, int CadenciaTiroMS)
     {       
 
         if(statos.bullet1 > 0){
@@ -97,7 +98,7 @@ public class Wellpons
         }
         
     }
-
+    */
     //void AnimationStart(bool active)
     //{
     //    if(active){

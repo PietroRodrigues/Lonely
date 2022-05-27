@@ -9,7 +9,6 @@ public class CharacterFisic
     Rigidbody rb;
     Transform character;
     CapsuleCollider capsule;
-    Wellpons wellpons;
     float jumpForce;
     MultiAimConstraint[] bonesAim;
     Vector3 moveAmount;
@@ -19,12 +18,11 @@ public class CharacterFisic
     float zInput = 0;   
 
 
-    public CharacterFisic(Rigidbody rb,CapsuleCollider capsule, BasicStatos statos,float jumpForce,Wellpons wellpons,MultiAimConstraint[] bonesAim){
+    public CharacterFisic(Rigidbody rb,CapsuleCollider capsule, BasicStatos statos,float jumpForce,MultiAimConstraint[] bonesAim){
 
         this.rb = rb;
         this.capsule = capsule;
         this.statos = statos;
-        this.wellpons = wellpons;
         this.jumpForce = jumpForce;
         this.bonesAim = bonesAim;
 
@@ -69,11 +67,9 @@ public class CharacterFisic
                 }
 
             }else{
-
-                //if(this.xInput != 0 || this.zInput != 0){
-                    moveAmount = Vector3.SmoothDamp(moveAmount, rb.transform.forward, ref smootMoveSpeed, 0.15f);
-                //}               
-
+                
+                moveAmount = Vector3.SmoothDamp(moveAmount, rb.transform.forward, ref smootMoveSpeed, 0.15f);
+    
             }                
                        
         }
@@ -144,9 +140,9 @@ public class CharacterFisic
     public void Fire(bool fire,int armaSeted,int cadencia,bool CheckWall){
         
         if(fire && !CheckWall){
-            wellpons.FireWellpon(true,statos,armaSeted,cadencia);
+            //wellpons.FireWellpon(true,statos,armaSeted,cadencia);
         }else{
-            wellpons.FireWellpon(false,statos,armaSeted,cadencia);
+            //wellpons.FireWellpon(false,statos,armaSeted,cadencia);
         }
 
     }

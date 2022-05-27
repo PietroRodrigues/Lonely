@@ -36,12 +36,13 @@ public class CharacterScript : MonoBehaviour
     Rigidbody rb;
     CapsuleCollider capsule;
     Hud hud;
+    Inventario inventario;
     [HideInInspector] public BasicStatos statos;
     CharacterFisic characterFisic;
     AnimationCharacter animCharacter;
     Wellpons wellpons;
     GameObject veiculoProximo;
-
+    [SerializeField] Transform[] Coldrins;
     
 
     //Inputs 
@@ -62,9 +63,9 @@ public class CharacterScript : MonoBehaviour
         
         rb = transform.GetComponent<Rigidbody>();
         capsule = GetComponentInChildren<CapsuleCollider>();
-        statos = new BasicStatos(this.gameObject,hp,shild,sp,bullet1,bullet2,item);
-        wellpons = new Wellpons(wellponsCanon,bullet,bulletsMaxInBox);
-        characterFisic = new CharacterFisic(rb,capsule,statos,100,wellpons,bonesAim);
+        inventario = new Inventario();
+        statos = new BasicStatos(this.gameObject,hp,shild,sp);
+        characterFisic = new CharacterFisic(rb,capsule,statos,100,bonesAim);
                 
     }
 
@@ -112,11 +113,25 @@ public class CharacterScript : MonoBehaviour
             
         }
 
-        wellpons.BulletReturn(transform.position);
+        RaycastHit hit;
+        Ray ray = new Ray(hud.playerCam.gameObject.transform.position,hud.playerCam.gameObject.transform.forward);
+
+        bool see = Physics.Raycast(ray.origin, ray.direction,out hit, 10,1 << 6,QueryTriggerInteraction.Collide);
+        
+        if(see){
+            inventario.GetDrop(interagirInput, hit.collider.gameObject,transform,Coldrins);
+            Debug.DrawRay(ray.origin,ray.direction * hit.distance, Color.green);
+            
+        }else{
+            Debug.DrawRay(ray.origin,ray.direction * 10, Color.red);
+        }
+
+        //wellpons.BulletReturn(transform.position);
         animCharacter.BonesControler(statos,fire,foco,characterFisic.CheckWall(checkWall.position,checkWallSize));
         characterFisic.Fire(fire,1,150,characterFisic.CheckWall(checkWall.position,checkWallSize));
         characterFisic.EntrarVeiculo(interagirInput,veiculoProximo);
-        characterFisic.MoveSetVars(xInput,zInput,statos.speed,agaicharInput,agaicharInput,correrInput);        
+        characterFisic.MoveSetVars(xInput,zInput,statos.speed,agaicharInput,agaicharInput,correrInput);
+
 
     }
 
@@ -141,6 +156,7 @@ public class CharacterScript : MonoBehaviour
 
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(checkWall.position, checkWallSize);
+        
     }
     
     private void OnTriggerStay(Collider other) {
@@ -149,7 +165,7 @@ public class CharacterScript : MonoBehaviour
             
             veiculoProximo = other.transform.root.gameObject;
             
-        }     
+        }
     }
 
     private void OnTriggerExit(Collider other) {        

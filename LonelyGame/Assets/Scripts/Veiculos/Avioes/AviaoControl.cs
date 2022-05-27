@@ -12,6 +12,7 @@ public class AviaoControl : MonoBehaviour
     private FlapsScript Flaps = null;
     private FisicaAviao fisicaAviao = null;
     private ParticlesControler particlesControl = null;
+    public BuoyancyObject buoyancyObject = null;
     Hud hud;
     CharacterScript characterSeted;
 
@@ -86,12 +87,14 @@ public class AviaoControl : MonoBehaviour
         fisicaUniversalPlano = FindObjectOfType<FisicaUniversal>();
         statos = new StatosVeiculo(Life,Shild,bulletMunition,bombsMunition);
         metralhadora = new Metraladora(metralhadoras, bullet, bulletsInBox);
-        Flaps = new FlapsScript(flapsTraz, flapsfront, flapRabeta);          
-        fisicaAviao = new FisicaAviao(rigid, statos, metralhadora, fisicaUniversalPlano);
+        Flaps = new FlapsScript(flapsTraz, flapsfront, flapRabeta);
+        buoyancyObject = FindObjectOfType<BuoyancyObject>();          
+        fisicaAviao = new FisicaAviao(rigid, statos, metralhadora, fisicaUniversalPlano,buoyancyObject,hud);
         motor = new Motor(elice, fisicaAviao);          
         particlesControl = new ParticlesControler(asaParticles, motorParticles);
         Collisores colisoresAviao = gameObject.AddComponent<Collisores>() as Collisores;
         colisoresAviao.fisica = fisicaAviao;
+        
     }
 
     private void Update() {
@@ -133,21 +136,7 @@ public class AviaoControl : MonoBehaviour
 
             if (JoystickMap.Btn() == "Y" || Input.GetKey(KeyCode.E))
             {
-                deleySaida += 1 * Time.deltaTime;
-
-                if (deleySaida >= 2)
-                {                       
-                    characterSeted.statos.pilotandoVeiculo = false;
-                    characterSeted.statos.veiculo = null;
-                    characterSeted.statos.character.GetComponent<SphereCollider>().enabled = true;
-                    characterSeted.statos.character.GetComponent<Rigidbody>().isKinematic = false;
-                    characterSeted.statos.character.GetComponentInChildren<CapsuleCollider>().enabled = true;
-                    characterSeted.statos.character.transform.SetParent(null);
-                    characterSeted.statos.character.transform.localPosition = saida.position;
-                    characterSeted.statos.character.transform.localRotation = Quaternion.Euler(Vector3.zero); 
-                    deleySaida = 0; 
-
-                }
+                ExitVeiculo();
             }
 
             metralhadora.SpeedBody(fisicaAviao.a);
@@ -159,6 +148,26 @@ public class AviaoControl : MonoBehaviour
         metralhadora.bulletReturn(transform.position);
 
         GamePlayPlayer(true);            
+    }
+
+    void ExitVeiculo(){
+                
+        deleySaida += 1 * Time.deltaTime;
+
+        if (deleySaida >= 2)
+        {                       
+            characterSeted.statos.pilotandoVeiculo = false;
+            characterSeted.statos.veiculo = null;
+            characterSeted.statos.character.GetComponent<SphereCollider>().enabled = true;
+            characterSeted.statos.character.GetComponent<Rigidbody>().isKinematic = false;
+            characterSeted.statos.character.GetComponentInChildren<CapsuleCollider>().enabled = true;
+            characterSeted.statos.character.transform.SetParent(null);
+            characterSeted.statos.character.transform.localPosition = saida.position;
+            characterSeted.statos.character.transform.localRotation = Quaternion.Euler(Vector3.zero); 
+            deleySaida = 0;
+
+        }
+
     }
 
     private void FixedUpdate()
@@ -200,11 +209,13 @@ public class AviaoControl : MonoBehaviour
     void GamePlayPlayer(bool update){
         
         if (update)
-        {              
-            Flaps.FlapsControler(pitch,yaw,roll);
-            particlesControl.AtivaParticulas(statos.hp, fisicaAviao.a);
+        {   
+            fisicaAviao.Control();
 
-            fisicaAviao.Control();             
+            if(!buoyancyObject.underWater)           
+                Flaps.FlapsControler(pitch,yaw,roll);
+                
+            particlesControl.AtivaParticulas(statos.hp, fisicaAviao.a, buoyancyObject.underWater);
 
             if (rodas[0].isGrounded && rodas[1].isGrounded && rodas[2].isGrounded)
                 fisicaAviao.NoChao = true;
@@ -215,12 +226,10 @@ public class AviaoControl : MonoBehaviour
                 Freios(true);
             }else{
                 Freios(false);
-            }
-            
+            }            
+                        
 
         }else{
-
-            motor.GiraElice(fisicaAviao.a);
 
             float altitude = Vector3.Distance(transform.position, new Vector3(transform.position.x, 0, transform.position.z)) + 2;
 
@@ -228,7 +237,6 @@ public class AviaoControl : MonoBehaviour
                 if (characterSeted.statos.pilotandoVeiculo && characterSeted.statos.veiculo == this.gameObject)
                     hud.altitude = (int)altitude;
             }
-
 
             RaycastHit hit;
                                 
@@ -240,36 +248,51 @@ public class AviaoControl : MonoBehaviour
             {
                 float altura = Vector3.Distance(transform.position, hit.point);
                 
-                Debug.DrawLine(transform.position, hit.point);
-                
                 if(characterSeted != null){
                     if (characterSeted.statos.pilotandoVeiculo && characterSeted.statos.veiculo == this.gameObject)
                         hud.altura = (int)altura;
                 }                
 
             }
-
-            if (fisicaAviao.a == 0)
-            {                                    
-                Freios(true);
-            }
-            else
-            {
-                Freios(false);               
-            }
-
-            turnTorque = turnTorqueInitial;          
             
-            Vector3 giroAviao = new Vector3(turnTorque.x * pitch, turnTorque.y * yaw, -turnTorque.z * roll) * forceMult;
+            if(!buoyancyObject.underWater){
+                motor.GiraElice(fisicaAviao.a);            
+            
+                if (fisicaAviao.a == 0)
+                {                                    
+                    Freios(true);
+                }
+                else
+                {
+                    Freios(false);               
+                }
 
-            rigid.AddRelativeTorque(giroAviao,ForceMode.Force);
+                turnTorque = turnTorqueInitial;      
+                
+                Vector3 giroAviao = new Vector3(turnTorque.x * pitch, turnTorque.y * yaw, -turnTorque.z * roll) * forceMult;
 
-            fisicaAviao.AplicaForca();           
+                rigid.AddRelativeTorque(giroAviao,ForceMode.Force);
+
+            }else{
+                
+                buoyancyObject.floatingPower = Mathf.MoveTowards(buoyancyObject.floatingPower, 0 , 100 * Time.deltaTime);
+
+                if(buoyancyObject.difference < -10){
+                    if(characterSeted != null){
+                        if (characterSeted.statos.pilotandoVeiculo && characterSeted.statos.veiculo == this.gameObject)
+                            ExitVeiculo();
+                    }
+                }
+            }
+            
 
             if(characterSeted != null){
                 if (characterSeted.statos.pilotandoVeiculo && characterSeted.statos.veiculo == this.gameObject)
                     hud.velocidade = (int)fisicaAviao.a;
             }
+            
+            
+            fisicaAviao.AplicaForca();                               
 
         }
             

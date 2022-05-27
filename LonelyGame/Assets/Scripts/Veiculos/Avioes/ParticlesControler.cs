@@ -13,16 +13,16 @@ public class ParticlesControler
         asasFumaca = asasParticles.GetComponentsInChildren<TrailRenderer>();       
     }
 
-
-     public void AtivaParticulas(float hp,float velocidade)
+    public void AtivaParticulas(float hp,float velocidade, bool inWater)
     {
-        AtivaMotorQuebrado(hp);
-        AsasTril(velocidade);
+        AtivaMotorQuebrado(hp , inWater);
+        AsasTril(velocidade, inWater);
 
     }
 
-    void AtivaMotorQuebrado(float hp) {
-
+    void AtivaMotorQuebrado(float hp , bool inWater) {
+        
+        if(!inWater){
         if(hp <= 30)
         {
             if (motorParticle.isStopped || motorParticle.isPaused)
@@ -33,28 +33,42 @@ public class ParticlesControler
             if (motorParticle.isPlaying)
                 motorParticle.Stop();
         }
+        }else{            
+            if (motorParticle.isPlaying)
+                motorParticle.Stop();
+        }
         
     }
     
-    void AsasTril(float velocidade)
-    {
-        if (velocidade > 100)
-        {
-
-            for (int i = 0; i < asasFumaca.Length; i++)
+    void AsasTril(float velocidade, bool inWater)
+    {   
+        if(!inWater){
+            if (velocidade > 100)
             {
-                if (!asasFumaca[i].emitting)
-                    asasFumaca[i].emitting = true;
-            }
+                for (int i = 0; i < asasFumaca.Length; i++)
+                {
+                    if (!asasFumaca[i].emitting)
+                        asasFumaca[i].emitting = true;
+                }
 
-        }
-        else
-        {
+            }
+            else
+            {
+                for (int i = 0; i < asasFumaca.Length; i++)
+                {
+                    if (asasFumaca[i].emitting)
+                        asasFumaca[i].emitting = false;
+                }
+            }
+        }else{
             for (int i = 0; i < asasFumaca.Length; i++)
             {
                 if (asasFumaca[i].emitting)
                     asasFumaca[i].emitting = false;
             }
         }
+
+        
+
     }
 }
