@@ -99,48 +99,54 @@ public class AviaoControl : MonoBehaviour
 
     private void Update() {
 
-        characterSeted = hud.playerCam.GetComponent<CamControler>().characterSeted;
+        if(hud != null){
 
-        if (characterSeted.statos.pilotandoVeiculo && characterSeted.statos.veiculo == this.gameObject)
-        {   
-            statos.inService = true;
+            characterSeted = hud.playerCam.GetComponent<CamControler>().characterSeted;
 
-            horizontalOverride = false;
-            verticalOverride = false;
-            
-            float inputVertical = JoystickMap.Vertical();
-            float inputHorizontal = JoystickMap.Horizontal();
+            if (characterSeted.statos.pilotandoVeiculo && characterSeted.statos.veiculo == this.gameObject)
+            {   
+                statos.inService = true;
 
-            if (Mathf.Abs(inputHorizontal) > .25f)
-            {
-                horizontalOverride = true;
+                horizontalOverride = false;
+                verticalOverride = false;
+                
+                float inputVertical = JoystickMap.Vertical();
+                float inputHorizontal = JoystickMap.Horizontal();
+
+                if (Mathf.Abs(inputHorizontal) > .25f)
+                {
+                    horizontalOverride = true;
+                }
+
+                if (Mathf.Abs(inputVertical) > .25f)
+                {
+                    verticalOverride = true;
+                    horizontalOverride = true;
+                }
+
+                float autoYaw = 0f;
+                float autoPitch = 0f;
+                float autoRoll = 0f;
+
+                if (hud.MouseAimPos != null)
+                    RunAutopilot(hud.MouseAimPos, out autoYaw, out autoPitch, out autoRoll);
+
+                yaw = autoYaw;
+                pitch = (verticalOverride) ? inputVertical : autoPitch;
+                roll = (horizontalOverride) ? inputHorizontal : autoRoll;
+
+
+                if (JoystickMap.Btn() == "Y" || Input.GetKey(KeyCode.E))
+                {
+                    ExitVeiculo();
+                }
+
+                metralhadora.SpeedBody(fisicaAviao.a);
+                
+            }else{
+                statos.inService = false;
             }
 
-            if (Mathf.Abs(inputVertical) > .25f)
-            {
-                verticalOverride = true;
-                horizontalOverride = true;
-            }
-
-            float autoYaw = 0f;
-            float autoPitch = 0f;
-            float autoRoll = 0f;
-
-            if (hud.MouseAimPos != null)
-                RunAutopilot(hud.MouseAimPos, out autoYaw, out autoPitch, out autoRoll);
-
-            yaw = autoYaw;
-            pitch = (verticalOverride) ? inputVertical : autoPitch;
-            roll = (horizontalOverride) ? inputHorizontal : autoRoll;
-
-
-            if (JoystickMap.Btn() == "Y" || Input.GetKey(KeyCode.E))
-            {
-                ExitVeiculo();
-            }
-
-            metralhadora.SpeedBody(fisicaAviao.a);
-            
         }else{
             statos.inService = false;
         }

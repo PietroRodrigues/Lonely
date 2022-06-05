@@ -10,7 +10,8 @@ public class OceanManager : MonoBehaviour
     
     public Transform ocean;
 
-    Material oceanMat;
+    [HideInInspector][SerializeField] Renderer[] oceanRender;
+    Material[] oceanMat;
 
     Texture2D wavesDisplacement;
 
@@ -23,8 +24,16 @@ public class OceanManager : MonoBehaviour
 
     void SetVariables(){
 
-        oceanMat  = ocean.GetComponent<Renderer>().sharedMaterial;
-        wavesDisplacement = (Texture2D)oceanMat.GetTexture("_WavesDisplacement");
+        oceanRender = ocean.GetComponentsInChildren<Renderer>();
+        oceanMat = new Material[oceanRender.Length];
+
+        for (int i = 0; i < oceanRender.Length; i++)
+        {
+            oceanMat[i]  = oceanRender[i].sharedMaterial;
+            wavesDisplacement = (Texture2D)oceanMat[i].GetTexture("_WavesDisplacement");
+        }
+
+       
 
     }
 
@@ -36,8 +45,11 @@ public class OceanManager : MonoBehaviour
 
     private void OnValidate() {
         
-        if(!oceanMat){
-            SetVariables();
+        for (int i = 0; i < oceanRender.Length; i++)
+        {         
+            if(!oceanMat[i]){
+                SetVariables();
+            }
         }
 
         UpdateMaterial();
@@ -46,9 +58,12 @@ public class OceanManager : MonoBehaviour
 
     void UpdateMaterial(){
 
-        oceanMat.SetFloat("_WavesFrequency",wavesFrequency/100);
-        oceanMat.SetFloat("_wavesSpeed",wavesSpeed/100);
-        oceanMat.SetFloat("_WavesHeight",wavesHeigth/100);
+        for (int i = 0; i < oceanRender.Length; i++)
+        {
+            oceanMat[i].SetFloat("_WavesFrequency",wavesFrequency/100);
+            oceanMat[i].SetFloat("_wavesSpeed",wavesSpeed/100);
+            oceanMat[i].SetFloat("_WavesHeight",wavesHeigth/100);
+        }
 
     }
 

@@ -168,7 +168,7 @@ public class CamControler : MonoBehaviour
     void CamAplicaPosRot(){
         
         transform.localEulerAngles = CamRotationOrbital(Input.GetAxis("Mouse X"),Input.GetAxis("Mouse Y"));
-
+        
         transform.position = CamColider();        
         
     }
@@ -177,20 +177,22 @@ public class CamControler : MonoBehaviour
 
         for (int i = 0; i < characterInWord.Length; i++)
         {
-            if(characterInWord[i] != null || characterInWord[i].activeSelf){
+            if(characterInWord[i].GetComponent<CharacterScript>() != null){
+                if(characterInWord[i] != null || characterInWord[i].activeSelf){
 
-                if(indc == i){
-                    characterSeted = characterInWord[i].GetComponent<CharacterScript>();
-                    characterSeted.statos.inControler = true;
+                    if(indc == i){
+                        characterSeted = characterInWord[i].GetComponent<CharacterScript>();
+                        characterSeted.statos.inControler = true;
 
-                    foreach (GameObject character in characterInWord)
-                    {   
-                        if(character != characterSeted.gameObject)
-                            character.GetComponent<CharacterScript>().statos.inControler = false;                        
+                        foreach (GameObject character in characterInWord)
+                        {   
+                            if(character != characterSeted.gameObject)
+                                character.GetComponent<CharacterScript>().statos.inControler = false;                        
+                        }
+
                     }
 
                 }
-
             }
 
         }
