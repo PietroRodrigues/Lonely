@@ -88,7 +88,7 @@ public class AviaoControl : MonoBehaviour
         statos = new StatosVeiculo(Life,Shild,bulletMunition,bombsMunition);
         metralhadora = new Metraladora(metralhadoras, bullet, bulletsInBox);
         Flaps = new FlapsScript(flapsTraz, flapsfront, flapRabeta);
-        buoyancyObject = FindObjectOfType<BuoyancyObject>();          
+        buoyancyObject = GetComponent<BuoyancyObject>();          
         fisicaAviao = new FisicaAviao(rigid, statos, metralhadora, fisicaUniversalPlano,buoyancyObject,hud);
         motor = new Motor(elice, fisicaAviao);          
         particlesControl = new ParticlesControler(asaParticles, motorParticles);
