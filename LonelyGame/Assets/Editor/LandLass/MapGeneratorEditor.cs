@@ -13,12 +13,12 @@ public class MapGeneratorEditor : Editor
         if(DrawDefaultInspector())
         {
             if(mapGen.AutoUpdate){
-                mapGen.GeneratorMap();
+                mapGen.DrawMapInEditor();
             }
         }
 
         if(GUILayout.Button("Generate")){
-            mapGen.GeneratorMap();
+            mapGen.DrawMapInEditor();
         }
 
    }
