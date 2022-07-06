@@ -16,8 +16,8 @@ public class OceanManager : MonoBehaviour
     Texture2D wavesDisplacement;
 
     // Start is called before the first frame update
-    void Start()
-    {
+    private void Update() {
+        
         SetVariables();
 
     }
@@ -32,15 +32,20 @@ public class OceanManager : MonoBehaviour
             oceanMat[i]  = oceanRender[i].sharedMaterial;
             wavesDisplacement = (Texture2D)oceanMat[i].GetTexture("_WavesDisplacement");
         }
-
        
 
     }
 
     public float waterHeightAtPosition(Vector3 position){
 
-        return ocean.position.y + wavesDisplacement.GetPixelBilinear(position.x * wavesFrequency/100, position.z * wavesFrequency/100 + Time.time * wavesSpeed/100).g * wavesHeigth/100 * ocean.localScale.x;
+        float waveHeight = 0;
 
+        if(wavesDisplacement != null){
+            waveHeight = ocean.position.y + wavesDisplacement.GetPixelBilinear(position.x * wavesFrequency/100, position.z * wavesFrequency/100 + Time.time * wavesSpeed/100).g * wavesHeigth/100 * ocean.localScale.x;
+        }
+        
+        return waveHeight;
+    
     }
 
     private void OnValidate() {
@@ -48,6 +53,7 @@ public class OceanManager : MonoBehaviour
         for (int i = 0; i < oceanRender.Length; i++)
         {         
             if(!oceanMat[i]){
+                if(GetComponent<EndLessTerrain>().water)
                 SetVariables();
             }
         }

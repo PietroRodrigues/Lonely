@@ -4,7 +4,9 @@ using UnityEngine;
 
 public class MeshGenerator
 {
-    public static MeshData GenerateTerrenoMesh(float[,] mapaAltura, float heightMultiplier, AnimationCurve meshHeightCurve,int levelDetail){
+    public static MeshData GenerateTerrenoMesh(float[,] mapaAltura, float heightMultiplier, AnimationCurve _hCurve,int levelDetail){
+        
+        AnimationCurve hCurve = new AnimationCurve(_hCurve.keys);
         int w = mapaAltura.GetLength(0);
         int h = mapaAltura.GetLength(1);
         float topLeftX = (w - 1)/ -2f;
@@ -19,11 +21,44 @@ public class MeshGenerator
         for (int y = 0; y < h; y += meshSimpliIncrement)
         {
             for (int x = 0; x < w; x += meshSimpliIncrement)
-            {
-                lock(meshHeightCurve){
-                    meshData.vertices[vertexIndex] = new Vector3(topLeftX + x, meshHeightCurve.Evaluate(mapaAltura[x,y]) * heightMultiplier,topLeftZ - y);
+            {               
+                meshData.vertices[vertexIndex] = new Vector3(topLeftX + x, hCurve.Evaluate(mapaAltura[x,y]) * heightMultiplier,topLeftZ - y);
+            
+                meshData.uvs[vertexIndex] = new Vector2(x/(float)w,y/(float)h);
+
+                if(x < w -1 && y < h -1){
+                    meshData.AddTriangles(vertexIndex, vertexIndex + verticesPerLine + 1, vertexIndex + verticesPerLine);
+                    meshData.AddTriangles(vertexIndex + verticesPerLine + 1, vertexIndex, vertexIndex + 1);
                 }
 
+                vertexIndex++;
+            }
+        }
+
+        return meshData;
+         
+    }
+
+
+    public static MeshData GenerateWaterMesh(float[,] mapaAltura, int levelDetail){
+        
+        int w = mapaAltura.GetLength(0);
+        int h = mapaAltura.GetLength(1);
+        float topLeftX = (w - 1)/ -2f;
+        float topLeftZ = (h - 1)/ 2f;
+
+        int meshSimpliIncrement = (levelDetail == 0)? 1 : levelDetail * 2;
+        int verticesPerLine = (w -1)/meshSimpliIncrement + 1;
+
+        MeshData meshData = new MeshData(verticesPerLine,verticesPerLine);
+        int vertexIndex = 0;
+
+        for (int y = 0; y < h; y += meshSimpliIncrement)
+        {
+            for (int x = 0; x < w; x += meshSimpliIncrement)
+            {               
+                meshData.vertices[vertexIndex] = new Vector3(topLeftX + x, 0,topLeftZ - y);
+            
                 meshData.uvs[vertexIndex] = new Vector2(x/(float)w,y/(float)h);
 
                 if(x < w -1 && y < h -1){

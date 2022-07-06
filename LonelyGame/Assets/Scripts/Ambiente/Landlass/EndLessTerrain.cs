@@ -1,126 +1,318 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class EndLessTerrain : MonoBehaviour
 {
-    public bool Oceam = false;
+	const float scale = 2f;
+	
+   const float viewerMoveThresholdForChunkUpdate = 25f;
+	const float sqrViewerMoveThresholdForChunkUpdate = viewerMoveThresholdForChunkUpdate * viewerMoveThresholdForChunkUpdate;
 
-    public const float maxViewDist = 450;
-    public Transform viewr;
-    public Material TerrainMaterial;
+	public LODInfo[] detailLevels;
+	public static float maxViewDst;
+
+	public Transform viewer;
+	public Material mapMaterial;
     public Material waterMaterial;
 
-    public static Vector2 viewrPos;
-    static MapGenerator mapGenerator;
-    int chunckSize;
-    int chunckVisibleInViewDist;
+	public static Vector2 viewerPosition;
+	Vector2 viewerPositionOld;
+	static MapGenerator mapGenerator;
+	int chunkSize;
+	int chunksVisibleInViewDst;
 
+	Dictionary<Vector2, TerrainChunk> terrainChunkDictionary = new Dictionary<Vector2, TerrainChunk>();
+	Dictionary<Vector2, WaterChunck> waterChunckDictionary = new Dictionary<Vector2, WaterChunck>();
 
-    Dictionary<Vector2 , TerrainChunck> terrainChunckDictionary = new Dictionary<Vector2, TerrainChunck>();
-    List<TerrainChunck> terrainChuncksVisiblesLastUpdate = new List<TerrainChunck>();
+	static List<TerrainChunk> terrainChunksVisibleLastUpdate = new List<TerrainChunk>();
+	static List<WaterChunck> waterChunksVisibleLastUpdate = new List<WaterChunck>();
 
+	public Transform water;
+	public Transform terra;
 
-    private void Start() {
-        mapGenerator = FindObjectOfType<MapGenerator>();
-        chunckSize = MapGenerator.mapCunckSize - 1;
-        chunckVisibleInViewDist = Mathf.RoundToInt(maxViewDist / chunckSize);
-    }
+	void Start() {
 
-    private void Update() {
-        viewrPos = new Vector2(viewr.position.x,viewr.position.z);
-        UpdateVisiblesChucks();
-    }
+		mapGenerator = FindObjectOfType<MapGenerator> ();
 
-    void UpdateVisiblesChucks(){
+		maxViewDst = detailLevels [detailLevels.Length - 1].visibleDstThreshold;
+		chunkSize = MapGenerator.mapChunkSize - 1;
+		chunksVisibleInViewDst = Mathf.RoundToInt(maxViewDst / chunkSize);
 
-        for (int i = 0; i < terrainChuncksVisiblesLastUpdate.Count; i++)
-        {
-            terrainChuncksVisiblesLastUpdate[i].SetVisible(false);
-        }
+		UpdateVisibleChunks ();
+	}
 
-        terrainChuncksVisiblesLastUpdate.Clear();
+	void Update() {
+		viewerPosition = new Vector2 (viewer.position.x, viewer.position.z) / scale;
 
-        int currentChuckCoordX = Mathf.RoundToInt(viewrPos.x / chunckSize);
-        int currentChuckCoordY = Mathf.RoundToInt(viewrPos.y / chunckSize);
+		if ((viewerPositionOld - viewerPosition).sqrMagnitude > sqrViewerMoveThresholdForChunkUpdate) {
+			viewerPositionOld = viewerPosition;
+			UpdateVisibleChunks ();
+		}
+	}
+		
+	void UpdateVisibleChunks() {
 
-        for (int yOffSet = -chunckVisibleInViewDist; yOffSet <= chunckVisibleInViewDist; yOffSet++)
-        {
-            for (int xOffSet = -chunckVisibleInViewDist; xOffSet <= chunckVisibleInViewDist; xOffSet++){
+		for (int i = 0; i < terrainChunksVisibleLastUpdate.Count; i++) {
+			terrainChunksVisibleLastUpdate [i].SetVisible (false);
+		}
+		terrainChunksVisibleLastUpdate.Clear ();
+		
+		for (int i = 0; i < waterChunksVisibleLastUpdate.Count; i++) {
+			waterChunksVisibleLastUpdate [i].SetVisible (false);
+		}
+		waterChunksVisibleLastUpdate.Clear ();
+			
+		int currentChunkCoordX = Mathf.RoundToInt (viewerPosition.x / chunkSize);
+		int currentChunkCoordY = Mathf.RoundToInt (viewerPosition.y / chunkSize);
 
-                Vector2 viewChunkCoord = new Vector2(currentChuckCoordX + xOffSet, currentChuckCoordY + yOffSet);
+		for (int yOffset = -chunksVisibleInViewDst; yOffset <= chunksVisibleInViewDst; yOffset++) {
+			for (int xOffset = -chunksVisibleInViewDst; xOffset <= chunksVisibleInViewDst; xOffset++) {
+				Vector2 viewedChunkCoord = new Vector2 (currentChunkCoordX + xOffset, currentChunkCoordY + yOffset);
 
-                if(terrainChunckDictionary.ContainsKey(viewChunkCoord)){
-                    terrainChunckDictionary[viewChunkCoord].UpdateTerrainChunck();
-                    if(terrainChunckDictionary[viewChunkCoord].IsVisible()){
-                        terrainChuncksVisiblesLastUpdate.Add(terrainChunckDictionary[viewChunkCoord]);
-                    }
-                    
-                }else{
-                    terrainChunckDictionary.Add(viewChunkCoord, new TerrainChunck(viewChunkCoord,chunckSize,transform,Oceam,TerrainMaterial,waterMaterial));
-                }
+				if (terrainChunkDictionary.ContainsKey (viewedChunkCoord)) {
+					terrainChunkDictionary [viewedChunkCoord].UpdateTerrainChunk ();
+				} else {
+					terrainChunkDictionary.Add (viewedChunkCoord, new TerrainChunk (viewedChunkCoord, chunkSize, detailLevels, terra, mapMaterial));
+				}
 
-            }
-            
-        }
+				if (waterChunckDictionary.ContainsKey (viewedChunkCoord)) {
+					waterChunckDictionary [viewedChunkCoord].UpdateWaterChunk ();
+				} else {
+					waterChunckDictionary.Add (viewedChunkCoord, new WaterChunck (viewedChunkCoord, chunkSize, detailLevels, water, waterMaterial));
+				}
+				
+			}
+		}
+	}
 
-    }
+	public class WaterChunck {
 
-    public class TerrainChunck{
+		GameObject meshObj;
+		Vector2 pos;
+		Bounds bounds;
 
-        GameObject meshObj;
-        Vector2 position;
-        Bounds bounds;
+		MeshRenderer meshRenderer;
+		MeshFilter meshFilter;
 
-        MeshRenderer meshRenderer;
-        MeshFilter meshFilter;
+		LODInfo[] detailLevels;
+		LODMesh[] lODMeshes;
+		
+		MapData mapData;
+		bool mapDataReceived;
+		int previousLODIndex = -1;
 
-        public TerrainChunck(Vector2 coord, int size, Transform pai,bool oceam, Material terrainMaterial, Material waterMaterial){
-            position = coord * size;
-            bounds = new Bounds(position, Vector2.one * size);
-            Vector3 posV3 = new Vector3(position.x,0,position.y);
-            
-            //Aqui desenha os Planos / malhas do terreno
+		public WaterChunck( Vector2 coord, int size, LODInfo[] detailLevels, Transform parent, Material material){
 
-            //meshObj = GameObject.CreatePrimitive(PrimitiveType.Plane);
-            meshObj = new GameObject("chunck");
-            meshFilter = meshObj.AddComponent<MeshFilter>();
-            meshRenderer = meshObj.AddComponent<MeshRenderer>();            
-            meshRenderer.sharedMaterial = (oceam)? waterMaterial : terrainMaterial;
-            meshObj.transform.position = posV3;
-            //meshObj.transform.localScale = Vector3.one * size / 10f;
+			this.detailLevels = detailLevels;
 
-            SetVisible(false);
+			pos = coord * size;
+			bounds = new Bounds(pos,Vector2.one * size);
+			Vector3 positionV3 = new Vector3(pos.x,parent.position.y,pos.y);		
 
-            mapGenerator.RequestMapData(OnMapDataReceived);
+			meshObj = new GameObject("Water Chunk");
+			meshRenderer = meshObj.AddComponent<MeshRenderer>();
+			meshFilter = meshObj.AddComponent<MeshFilter>();
+			meshRenderer.material = material;
+			meshObj.transform.position = positionV3 * scale;
+			meshObj.transform.parent = parent;
+			meshObj.transform.localScale = new Vector3(1 * scale,1 ,1 * scale);				
+			meshRenderer.shadowCastingMode = ShadowCastingMode.Off;
 
-        }
+			SetVisible(false);
 
-        void OnMapDataReceived(MapData mapData){
-            mapGenerator.RequestMeshData(mapData, OnMeshDataReceived);
-        }
+			lODMeshes = new LODMesh[detailLevels.Length];
+			for (int i = 0; i < detailLevels.Length; i++) {
+				lODMeshes[i] = new LODMesh(detailLevels[i].lod, true, UpdateWaterChunk);
+			}
 
-        void OnMeshDataReceived(MeshData meshData){
-                    
-            meshFilter.mesh = meshData.CreateMesh();
-        }
+			mapGenerator.RequestMapData(pos,OnMapDataReceived);
 
-        public void UpdateTerrainChunck() {
-            float viewrDistFromNearestEdge = Mathf.Sqrt(bounds.SqrDistance(viewrPos));
-            bool visible = viewrDistFromNearestEdge <= maxViewDist;
+		}
 
-            SetVisible(visible);
+		public void SetVisible(bool visible) {
+			meshObj.SetActive (visible);
+		}
 
-        }
+		public bool IsVisible() {
+			return meshObj.activeSelf;
+		}
 
-        public void SetVisible(bool visible){
-            meshObj.SetActive(visible);
-        }
+		void OnMapDataReceived(MapData mapData) {
+			this.mapData = mapData;
+			mapDataReceived = true;
 
-        public bool IsVisible(){
-            return  meshObj.activeSelf;
-        }
+			Texture2D texture = TextureGenerator.TextureFromColourMap (mapData.colourMap, MapGenerator.mapChunkSize, MapGenerator.mapChunkSize);
+			meshRenderer.material.mainTexture = texture;
 
-    }
+			UpdateWaterChunk ();
+		}
+
+		public void UpdateWaterChunk() {
+			if (mapDataReceived) {
+				float viewerDstFromNearestEdge = Mathf.Sqrt (bounds.SqrDistance (viewerPosition));
+				bool visible = viewerDstFromNearestEdge <= maxViewDst;
+
+				if (visible) {
+					int lodIndex = 0;
+
+					for (int i = 0; i < detailLevels.Length - 1; i++) {
+						if (viewerDstFromNearestEdge > detailLevels [i].visibleDstThreshold) {
+							lodIndex = i + 1;
+						} else {
+							break;
+						}
+					}
+
+					if (lodIndex != previousLODIndex) {
+						LODMesh lodMesh = lODMeshes [lodIndex];
+						if (lodMesh.hasMesh) {
+							previousLODIndex = lodIndex;
+							meshFilter.mesh = lodMesh.mesh;
+						} else if (!lodMesh.hasRequestedMesh) {
+							lodMesh.RequestMesh (mapData);
+						}
+					}
+
+					waterChunksVisibleLastUpdate.Add(this);
+
+				}
+
+				SetVisible (visible);
+			}
+		}
+
+	}
+
+	public class TerrainChunk {
+
+		GameObject meshObject;
+		Vector2 position;
+		Bounds bounds;
+
+		MeshRenderer meshRenderer;
+		MeshFilter meshFilter;
+
+		LODInfo[] detailLevels;
+		LODMesh[] lodMeshes;
+
+		MapData mapData;
+		bool mapDataReceived;
+		int previousLODIndex = -1;
+
+		public TerrainChunk(Vector2 coord, int size, LODInfo[] detailLevels, Transform parent, Material material) {
+			this.detailLevels = detailLevels;
+
+			position = coord * size;
+			bounds = new Bounds(position,Vector2.one * size);
+			Vector3 positionV3 = new Vector3(position.x,parent.position.y,position.y);		
+
+			meshObject = new GameObject("Terrain Chunk");
+			meshRenderer = meshObject.AddComponent<MeshRenderer>();
+			meshFilter = meshObject.AddComponent<MeshFilter>();
+			meshRenderer.material = material;
+			meshObject.transform.position = positionV3 * scale;
+			meshObject.transform.parent = parent;
+			meshObject.transform.localScale = Vector3.one * scale;				
+
+			SetVisible(false);
+
+			lodMeshes = new LODMesh[detailLevels.Length];
+			for (int i = 0; i < detailLevels.Length; i++) {
+				lodMeshes[i] = new LODMesh(detailLevels[i].lod,false, UpdateTerrainChunk);
+			}
+
+			mapGenerator.RequestMapData(position,OnMapDataReceived);
+		}
+
+		void OnMapDataReceived(MapData mapData) {
+			this.mapData = mapData;
+			mapDataReceived = true;
+
+			Texture2D texture = TextureGenerator.TextureFromColourMap (mapData.colourMap, MapGenerator.mapChunkSize, MapGenerator.mapChunkSize);
+			meshRenderer.material.mainTexture = texture;
+
+			UpdateTerrainChunk ();
+		}
+
+		public void UpdateTerrainChunk() {
+			if (mapDataReceived) {
+				float viewerDstFromNearestEdge = Mathf.Sqrt (bounds.SqrDistance (viewerPosition));
+				bool visible = viewerDstFromNearestEdge <= maxViewDst;
+
+				if (visible) {
+					int lodIndex = 0;
+
+					for (int i = 0; i < detailLevels.Length - 1; i++) {
+						if (viewerDstFromNearestEdge > detailLevels [i].visibleDstThreshold) {
+							lodIndex = i + 1;
+						} else {
+							break;
+						}
+					}
+
+					if (lodIndex != previousLODIndex) {
+						LODMesh lodMesh = lodMeshes [lodIndex];
+						if (lodMesh.hasMesh) {
+							previousLODIndex = lodIndex;
+							meshFilter.mesh = lodMesh.mesh;
+						} else if (!lodMesh.hasRequestedMesh) {
+							lodMesh.RequestMesh (mapData);
+						}
+					}
+
+					terrainChunksVisibleLastUpdate.Add(this);
+
+				}
+
+				SetVisible (visible);
+			}
+		}
+
+		public void SetVisible(bool visible) {
+			meshObject.SetActive (visible);
+		}
+
+		public bool IsVisible() {
+			return meshObject.activeSelf;
+		}
+
+	}
+
+	class LODMesh {
+
+		public Mesh mesh;
+		public bool hasRequestedMesh;
+		public bool hasMesh;
+		int lod;
+		System.Action updateCallback;
+		bool waterChunck;
+
+		public LODMesh(int lod, bool waterChunck, System.Action updateCallback) {
+			this.lod = lod;
+			this.updateCallback = updateCallback;
+			this.waterChunck = waterChunck;
+		}
+
+		void OnMeshDataReceived(MeshData meshData) {
+			mesh = meshData.CreateMesh ();
+			hasMesh = true;
+
+			updateCallback ();
+		}
+
+		public void RequestMesh(MapData mapData) {
+			hasRequestedMesh = true;
+			mapGenerator.RequestMeshData (mapData, lod, waterChunck, OnMeshDataReceived);
+		}
+
+	}
+
+	[System.Serializable]
+	public struct LODInfo {
+		public int lod;
+		public float visibleDstThreshold;
+	}
 
 }

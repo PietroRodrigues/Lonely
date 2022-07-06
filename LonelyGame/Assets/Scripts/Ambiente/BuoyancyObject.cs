@@ -33,8 +33,7 @@ public class BuoyancyObject : MonoBehaviour
 
         floatesUnderWater = 0;
         for (int i = 0; i < floates.Length; i++)
-        {
-        
+        {          
             difference = floates[i].position.y - oceanManager.waterHeightAtPosition(floates[i].position);
 
             if(difference < -1){
