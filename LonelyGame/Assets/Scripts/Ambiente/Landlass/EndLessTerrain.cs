@@ -5,23 +5,29 @@ using UnityEngine.Rendering;
 
 public class EndLessTerrain : MonoBehaviour
 {
-	const float scale = 2f;
+	public const float scale = 5f;
 	
    const float viewerMoveThresholdForChunkUpdate = 25f;
 	const float sqrViewerMoveThresholdForChunkUpdate = viewerMoveThresholdForChunkUpdate * viewerMoveThresholdForChunkUpdate;
 
-	public LODInfo[] detailLevels;
-	public static float maxViewDst;
+	public LODInfo[] detailLevelsEather;
+	public LODInfo[] detailLevelsWater;
+	public static float maxViewDstEather;
+	public static float maxViewDstWater;
 
 	public Transform viewer;
 	public Material mapMaterial;
-    public Material waterMaterial;
+   public Material waterMaterial;
 
-	public static Vector2 viewerPosition;
+	public static Vector2 viewerPositionEather;
+	public static Vector2 viewerPositionWater;
 	Vector2 viewerPositionOld;
+	Vector2 viewerPositionOldEather;
+
 	static MapGenerator mapGenerator;
 	int chunkSize;
-	int chunksVisibleInViewDst;
+	int chunksVisibleInViewDstEather;
+	int chunksVisibleInViewDstWater;
 
 	Dictionary<Vector2, TerrainChunk> terrainChunkDictionary = new Dictionary<Vector2, TerrainChunk>();
 	Dictionary<Vector2, WaterChunck> waterChunckDictionary = new Dictionary<Vector2, WaterChunck>();
@@ -36,20 +42,31 @@ public class EndLessTerrain : MonoBehaviour
 
 		mapGenerator = FindObjectOfType<MapGenerator> ();
 
-		maxViewDst = detailLevels [detailLevels.Length - 1].visibleDstThreshold;
+		maxViewDstEather = detailLevelsEather [detailLevelsEather.Length - 1].visibleDstThreshold;
+		maxViewDstWater = detailLevelsWater [detailLevelsWater.Length - 1].visibleDstThreshold;
+
 		chunkSize = MapGenerator.mapChunkSize - 1;
-		chunksVisibleInViewDst = Mathf.RoundToInt(maxViewDst / chunkSize);
+		
+		chunksVisibleInViewDstEather = Mathf.RoundToInt(maxViewDstEather / chunkSize);
+		chunksVisibleInViewDstWater = Mathf.RoundToInt(maxViewDstWater / chunkSize);
 
 		UpdateVisibleChunks ();
 	}
 
 	void Update() {
-		viewerPosition = new Vector2 (viewer.position.x, viewer.position.z) / scale;
+		viewerPositionEather = new Vector2 (viewer.position.x, viewer.position.z) / scale;
+		viewerPositionWater = new Vector2 (viewer.position.x, viewer.position.z);
 
-		if ((viewerPositionOld - viewerPosition).sqrMagnitude > sqrViewerMoveThresholdForChunkUpdate) {
-			viewerPositionOld = viewerPosition;
+		if ((viewerPositionOldEather - viewerPositionEather).sqrMagnitude > sqrViewerMoveThresholdForChunkUpdate) {
+			viewerPositionOldEather = viewerPositionEather;
 			UpdateVisibleChunks ();
 		}
+
+		if ((viewerPositionOldEather - viewerPositionWater).sqrMagnitude > sqrViewerMoveThresholdForChunkUpdate) {
+			viewerPositionOldEather = viewerPositionWater;
+			UpdateVisibleChunks ();
+		}
+
 	}
 		
 	void UpdateVisibleChunks() {
@@ -64,25 +81,34 @@ public class EndLessTerrain : MonoBehaviour
 		}
 		waterChunksVisibleLastUpdate.Clear ();
 			
-		int currentChunkCoordX = Mathf.RoundToInt (viewerPosition.x / chunkSize);
-		int currentChunkCoordY = Mathf.RoundToInt (viewerPosition.y / chunkSize);
+		int currentChunkCoordEatherX = Mathf.RoundToInt (viewerPositionEather.x / chunkSize);
+		int currentChunkCoordEatherY = Mathf.RoundToInt (viewerPositionEather.y / chunkSize);
 
-		for (int yOffset = -chunksVisibleInViewDst; yOffset <= chunksVisibleInViewDst; yOffset++) {
-			for (int xOffset = -chunksVisibleInViewDst; xOffset <= chunksVisibleInViewDst; xOffset++) {
-				Vector2 viewedChunkCoord = new Vector2 (currentChunkCoordX + xOffset, currentChunkCoordY + yOffset);
+		for (int yOffset = -chunksVisibleInViewDstEather; yOffset <= chunksVisibleInViewDstEather; yOffset++) {
+			for (int xOffset = -chunksVisibleInViewDstEather; xOffset <= chunksVisibleInViewDstEather; xOffset++) {
+				Vector2 viewedChunkCoord = new Vector2 (currentChunkCoordEatherX + xOffset, currentChunkCoordEatherY + yOffset);
 
 				if (terrainChunkDictionary.ContainsKey (viewedChunkCoord)) {
 					terrainChunkDictionary [viewedChunkCoord].UpdateTerrainChunk ();
 				} else {
-					terrainChunkDictionary.Add (viewedChunkCoord, new TerrainChunk (viewedChunkCoord, chunkSize, detailLevels, terra, mapMaterial));
+					terrainChunkDictionary.Add (viewedChunkCoord, new TerrainChunk (viewedChunkCoord, chunkSize, detailLevelsEather, terra, mapMaterial));
 				}
+				
+			}
+		}
+
+		int currentChunkCoordWaterX = Mathf.RoundToInt (viewerPositionWater.x / chunkSize);
+		int currentChunkCoordWaterY = Mathf.RoundToInt (viewerPositionWater.y / chunkSize);
+
+		for (int yOffset = -chunksVisibleInViewDstWater; yOffset <= chunksVisibleInViewDstWater; yOffset++) {
+			for (int xOffset = -chunksVisibleInViewDstWater; xOffset <= chunksVisibleInViewDstWater; xOffset++) {
+				Vector2 viewedChunkCoord = new Vector2 (currentChunkCoordWaterX + xOffset, currentChunkCoordWaterY + yOffset);
 
 				if (waterChunckDictionary.ContainsKey (viewedChunkCoord)) {
 					waterChunckDictionary [viewedChunkCoord].UpdateWaterChunk ();
 				} else {
-					waterChunckDictionary.Add (viewedChunkCoord, new WaterChunck (viewedChunkCoord, chunkSize, detailLevels, water, waterMaterial));
-				}
-				
+					waterChunckDictionary.Add (viewedChunkCoord, new WaterChunck (viewedChunkCoord, chunkSize, detailLevelsWater, water, waterMaterial));
+				}				
 			}
 		}
 	}
@@ -115,9 +141,9 @@ public class EndLessTerrain : MonoBehaviour
 			meshRenderer = meshObj.AddComponent<MeshRenderer>();
 			meshFilter = meshObj.AddComponent<MeshFilter>();
 			meshRenderer.material = material;
-			meshObj.transform.position = positionV3 * scale;
+			meshObj.transform.position = positionV3;
 			meshObj.transform.parent = parent;
-			meshObj.transform.localScale = new Vector3(1 * scale,1 ,1 * scale);				
+			meshObj.transform.localScale = Vector3.one;				
 			meshRenderer.shadowCastingMode = ShadowCastingMode.Off;
 
 			SetVisible(false);
@@ -151,8 +177,8 @@ public class EndLessTerrain : MonoBehaviour
 
 		public void UpdateWaterChunk() {
 			if (mapDataReceived) {
-				float viewerDstFromNearestEdge = Mathf.Sqrt (bounds.SqrDistance (viewerPosition));
-				bool visible = viewerDstFromNearestEdge <= maxViewDst;
+				float viewerDstFromNearestEdge = Mathf.Sqrt (bounds.SqrDistance (viewerPositionWater));
+				bool visible = viewerDstFromNearestEdge <= maxViewDstWater;
 
 				if (visible) {
 					int lodIndex = 0;
@@ -238,8 +264,8 @@ public class EndLessTerrain : MonoBehaviour
 
 		public void UpdateTerrainChunk() {
 			if (mapDataReceived) {
-				float viewerDstFromNearestEdge = Mathf.Sqrt (bounds.SqrDistance (viewerPosition));
-				bool visible = viewerDstFromNearestEdge <= maxViewDst;
+				float viewerDstFromNearestEdge = Mathf.Sqrt (bounds.SqrDistance (viewerPositionEather));
+				bool visible = viewerDstFromNearestEdge <= maxViewDstEather;
 
 				if (visible) {
 					int lodIndex = 0;
