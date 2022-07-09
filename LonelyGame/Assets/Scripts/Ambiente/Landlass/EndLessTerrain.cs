@@ -219,9 +219,11 @@ public class EndLessTerrain : MonoBehaviour
 
 		MeshRenderer meshRenderer;
 		MeshFilter meshFilter;
+		MeshCollider meshCollider;
 
 		LODInfo[] detailLevels;
 		LODMesh[] lodMeshes;
+		LODMesh collisionLODMesh;
 
 		MapData mapData;
 		bool mapDataReceived;
@@ -237,6 +239,7 @@ public class EndLessTerrain : MonoBehaviour
 			meshObject = new GameObject("Terrain Chunk");
 			meshRenderer = meshObject.AddComponent<MeshRenderer>();
 			meshFilter = meshObject.AddComponent<MeshFilter>();
+			meshCollider = meshObject.AddComponent<MeshCollider>();
 			meshRenderer.material = material;
 			meshObject.transform.position = positionV3 * scale;
 			meshObject.transform.parent = parent;
@@ -247,6 +250,9 @@ public class EndLessTerrain : MonoBehaviour
 			lodMeshes = new LODMesh[detailLevels.Length];
 			for (int i = 0; i < detailLevels.Length; i++) {
 				lodMeshes[i] = new LODMesh(detailLevels[i].lod,false, UpdateTerrainChunk);
+				if(detailLevels[i].useColiders){
+					collisionLODMesh = lodMeshes[i];
+				}
 			}
 
 			mapGenerator.RequestMapData(position,OnMapDataReceived);
@@ -283,8 +289,17 @@ public class EndLessTerrain : MonoBehaviour
 						if (lodMesh.hasMesh) {
 							previousLODIndex = lodIndex;
 							meshFilter.mesh = lodMesh.mesh;
+
 						} else if (!lodMesh.hasRequestedMesh) {
 							lodMesh.RequestMesh (mapData);
+						}
+					}
+					
+					if(lodIndex == 0){
+						if(collisionLODMesh.hasMesh){
+							meshCollider.sharedMesh = collisionLODMesh.mesh;
+						}else if(!collisionLODMesh.hasRequestedMesh){
+							collisionLODMesh.RequestMesh(mapData);
 						}
 					}
 
@@ -315,6 +330,8 @@ public class EndLessTerrain : MonoBehaviour
 		System.Action updateCallback;
 		bool waterChunck;
 
+
+
 		public LODMesh(int lod, bool waterChunck, System.Action updateCallback) {
 			this.lod = lod;
 			this.updateCallback = updateCallback;
@@ -339,6 +356,7 @@ public class EndLessTerrain : MonoBehaviour
 	public struct LODInfo {
 		public int lod;
 		public float visibleDstThreshold;
+		public bool useColiders;
 	}
 
 }
