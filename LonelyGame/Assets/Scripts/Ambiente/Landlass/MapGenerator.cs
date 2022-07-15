@@ -6,55 +6,46 @@ using System.Threading;
 
 public class MapGenerator : MonoBehaviour
 {   
-   public enum DrawMode {NoiseMap, ColourMap, Mesh, FalloffMap};
-
-	public bool useFalloffMap;
-
+   public enum DrawMode {NoiseMap, Mesh, FalloffMap};
 	public DrawMode drawMode;
 
-	public Noise.NormalizeMode normalizeMode;
+	public TerrainData terrainData;
+	public NoiseData noiseData;
 
-	public bool useFlatShading;
+	public Material TerrainMaterial;
 
-	[Range(0,6)]
+	[Range(0,MeshGenerator.numSupportedChunkSize-1)]
+	public int chunkSizeIndex;
+	[Range(0,MeshGenerator.numSupportedFlatShadedChunkSizes-1)]
+	public int flatShadedChunkSizeIndex;
+
+	[Range(0,MeshGenerator.numSupportedLODs-1)]
 	public int editorPreviewLOD;
-	public float noiseScale;
-
-	public int octaves;
-	[Range(0,1)]
-	public float persistance;
-	public float lacunarity;
-
-	public int seed;
-	public Vector2 offset;
-
-	public float meshHeightMultiplier;
-	public AnimationCurve meshHeightCurve;
 
 	public bool autoUpdate;
-
-	public TerrainType[] regions;
-	static MapGenerator instance;
 
 	float[,] falloffMap;
 
 	Queue<MapThreadInfo<MapData>> mapDataThreadInfoQueue = new Queue<MapThreadInfo<MapData>>();
 	Queue<MapThreadInfo<MeshData>> meshDataThreadInfoQueue = new Queue<MapThreadInfo<MeshData>>();
 
-	private void Awake() {
-		falloffMap = FalloffGenerator.GenerateFallofftMap(mapChunkSize);
+	void OnValuesUpdated(){
+
+		if(!Application.isPlaying){
+			DrawMapInEditor();
+		}
+
 	}
 
-	public static int mapChunkSize {
+	public int mapChunkSize {
 		get {
-			if(instance == null){
-				instance = FindObjectOfType<MapGenerator>();
-			}
-			if(instance.useFlatShading){
-				return 95;
+
+			if(terrainData.useFalloffMap){
+				return MeshGenerator.supportedFlatshadedChunkSizes[flatShadedChunkSizeIndex] -1;
 			}else{
-				return 239;
+				return MeshGenerator.supportedChunkSizes[chunkSizeIndex] -1;
 			}
+			
 		}
 	}
 
@@ -64,10 +55,8 @@ public class MapGenerator : MonoBehaviour
 		MapDisplay display = FindObjectOfType<MapDisplay> ();
 		if (drawMode == DrawMode.NoiseMap) {
 			display.DrawTexture (TextureGenerator.TextureFromHeightMap (mapData.heightMap));
-		} else if (drawMode == DrawMode.ColourMap) {
-			display.DrawTexture (TextureGenerator.TextureFromColourMap (mapData.colourMap, mapChunkSize, mapChunkSize));
 		} else if (drawMode == DrawMode.Mesh) {
-			display.DrawMesh (MeshGenerator.GenerateTerrenoMesh (mapData.heightMap, meshHeightMultiplier, meshHeightCurve, editorPreviewLOD), TextureGenerator.TextureFromColourMap (mapData.colourMap, mapChunkSize, mapChunkSize));
+			display.DrawMesh (MeshGenerator.GenerateTerrenoMesh (mapData.heightMap, terrainData.meshHeightMultiplier, terrainData.meshHeightCurve, editorPreviewLOD));
 		} else if(drawMode == DrawMode.FalloffMap){
 			display.DrawTexture(TextureGenerator.TextureFromHeightMap(FalloffGenerator.GenerateFallofftMap(mapChunkSize)));
 		}
@@ -97,7 +86,7 @@ public class MapGenerator : MonoBehaviour
 	}
 
 	void MeshDataThread(MapData mapData, int lod,bool waterChunk, Action<MeshData> callback) {
-		MeshData meshData =(!waterChunk)? MeshGenerator.GenerateTerrenoMesh (mapData.heightMap, meshHeightMultiplier, meshHeightCurve, lod) : MeshGenerator.GenerateWaterMesh(mapData.heightMap,lod);
+		MeshData meshData =(!waterChunk)? MeshGenerator.GenerateTerrenoMesh (mapData.heightMap, terrainData.meshHeightMultiplier, terrainData.meshHeightCurve, lod) : MeshGenerator.GenerateWaterMesh(mapData.heightMap,lod);
 		lock (meshDataThreadInfoQueue) {
 			meshDataThreadInfoQueue.Enqueue (new MapThreadInfo<MeshData> (callback, meshData));
 		}
@@ -120,38 +109,40 @@ public class MapGenerator : MonoBehaviour
 	}
 
 	MapData GenerateMapData(Vector2 centre) {
-		float[,] noiseMap = Noise.GenerateNoiseMap (mapChunkSize + 2, mapChunkSize + 2, seed, noiseScale, octaves, persistance, lacunarity, centre + offset, normalizeMode);
+		
+		float[,] noiseMap = Noise.GenerateNoiseMap (mapChunkSize + 2, mapChunkSize + 2,noiseData.seed, noiseData.noiseScale, noiseData.octaves, noiseData.persistance, noiseData.lacunarity, centre + noiseData.offset, noiseData.normalizeMode);
 
-		Color[] colourMap = new Color[mapChunkSize * mapChunkSize];
-		for (int y = 0; y < mapChunkSize; y++) {
-			for (int x = 0; x < mapChunkSize; x++) {
-				if(useFalloffMap){
-					noiseMap[x ,y] = Mathf.Clamp01 (noiseMap[x,y] - falloffMap[x,y]);
-				}
-				float currentHeight = noiseMap [x, y];
-				for (int i = 0; i < regions.Length; i++) {
-					if (currentHeight >= regions [i].height) {
-						colourMap [y * mapChunkSize + x] = regions [i].colour;
-					
-					} else{
-						break;
+		if(terrainData.useFalloffMap){
+
+			if(falloffMap == null){
+				falloffMap = FalloffGenerator.GenerateFallofftMap(mapChunkSize + 2);
+			}
+
+			for (int y = 0; y < mapChunkSize + 2; y++) {
+				for (int x = 0; x < mapChunkSize + 2; x++) {
+					if(terrainData.useFalloffMap){
+						noiseMap[x ,y] = Mathf.Clamp01 (noiseMap[x,y] - falloffMap[x,y]);
 					}
 				}
 			}
+
 		}
 
-		return new MapData (noiseMap, colourMap);
+		return new MapData (noiseMap);
 	}
 
 	void OnValidate() {
-		if (lacunarity < 1) {
-			lacunarity = 1;
-		}
-		if (octaves < 0) {
-			octaves = 0;
+
+		if(terrainData != null){
+			terrainData.OnValuesUpdated -= OnValuesUpdated;
+			terrainData.OnValuesUpdated += OnValuesUpdated;
 		}
 
-		falloffMap = FalloffGenerator.GenerateFallofftMap(mapChunkSize);
+		if(noiseData != null){
+			noiseData.OnValuesUpdated -= OnValuesUpdated;
+			noiseData.OnValuesUpdated += OnValuesUpdated;
+		}
+
 	}
 
 	struct MapThreadInfo<T> {
@@ -162,26 +153,15 @@ public class MapGenerator : MonoBehaviour
 		{
 			this.callback = callback;
 			this.parameter = parameter;
-		}
-		
+		}		
 	}
-
-}
-
-[System.Serializable]
-public struct TerrainType {
-	public string name;
-	public float height;
-	public Color colour;
 }
 
 public struct MapData {
 	public readonly float[,] heightMap;
-	public readonly Color[] colourMap;
 
-	public MapData (float[,] heightMap, Color[] colourMap)
+	public MapData (float[,] heightMap)
 	{
 		this.heightMap = heightMap;
-		this.colourMap = colourMap;
 	}
 }

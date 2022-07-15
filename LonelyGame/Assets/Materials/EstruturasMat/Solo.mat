@@ -65,7 +65,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 3530c33cf03fce4409555713efdf64fe, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
@@ -97,9 +97,9 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:
-    - Vector1_0621a848c02e4e748f74286857a7e0eb: 15
-    - Vector1_347a5b618f2d4d9e856824780a16ae6a: 0.97
-    - Vector1_8ebd9fd2045841c2aeb63172d9283654: 0.48
+    - Vector1_0621a848c02e4e748f74286857a7e0eb: 10
+    - Vector1_347a5b618f2d4d9e856824780a16ae6a: 0.41
+    - Vector1_8ebd9fd2045841c2aeb63172d9283654: 0.54
     - Vector1_e0585514e7cb43bbb7e964ffe2cb7106: 0.5
     - _AlphaClip: 0
     - _Blend: 0

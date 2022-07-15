@@ -139,7 +139,7 @@ Material:
     - _WaveScale: 5
     - _WaveSpeed: 1
     - _WavesFrequency: 0.01
-    - _WavesHeight: 4
+    - _WavesHeight: 6
     - _WavesSpeed: 0.04
     - _WorkflowMode: 1
     - _ZWrite: 1

@@ -693,7 +693,7 @@ Transform:
   m_GameObject: {fileID: 6154509565935421247}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 10.744725, y: 3.62, z: 12.28}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.3, y: 1.3, z: 1.3}
   m_Children:
   - {fileID: 5750372142473895323}
   - {fileID: 4063712606355491769}
@@ -765,7 +765,7 @@ MonoBehaviour:
   - {fileID: 5466157354164339239}
   saida: {fileID: 1936250017498416039}
   turnTorque: {x: 70, y: 70, z: 250}
-  forceMult: 100
+  forceMult: 150
   sensitivity: 10
   aggressiveTurnAngle: 20
   pitch: 0
@@ -1863,7 +1863,7 @@ MeshCollider:
   serializedVersion: 4
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1546152850022379682, guid: 80d2725b8c99f904f8fa9f4ebbfe2a0b, type: 3}
+  m_Mesh: {fileID: 1546152850022379682, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
 --- !u!64 &7832340143468435765
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1877,7 +1877,7 @@ MeshCollider:
   serializedVersion: 4
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: 6406677150341553953, guid: 80d2725b8c99f904f8fa9f4ebbfe2a0b, type: 3}
+  m_Mesh: {fileID: 6406677150341553953, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
 --- !u!64 &1144902933198981908
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1891,7 +1891,7 @@ MeshCollider:
   serializedVersion: 4
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: -9037970432986149110, guid: 80d2725b8c99f904f8fa9f4ebbfe2a0b, type: 3}
+  m_Mesh: {fileID: -9037970432986149110, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
 --- !u!146 &4799471626268068466
 WheelCollider:
   m_ObjectHideFlags: 0
@@ -1935,7 +1935,7 @@ MeshCollider:
   serializedVersion: 4
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: -6885802410078268186, guid: 80d2725b8c99f904f8fa9f4ebbfe2a0b, type: 3}
+  m_Mesh: {fileID: -6885802410078268186, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
 --- !u!64 &7180382601968586071
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1949,7 +1949,7 @@ MeshCollider:
   serializedVersion: 4
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1905413790753167997, guid: 80d2725b8c99f904f8fa9f4ebbfe2a0b, type: 3}
+  m_Mesh: {fileID: 1905413790753167997, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
 --- !u!64 &8796435282944877820
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1963,7 +1963,7 @@ MeshCollider:
   serializedVersion: 4
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1417926736331947656, guid: 80d2725b8c99f904f8fa9f4ebbfe2a0b, type: 3}
+  m_Mesh: {fileID: 1417926736331947656, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
 --- !u!146 &5305455659296319004
 WheelCollider:
   m_ObjectHideFlags: 0
@@ -2007,7 +2007,7 @@ MeshCollider:
   serializedVersion: 4
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: -98925187048174158, guid: 80d2725b8c99f904f8fa9f4ebbfe2a0b, type: 3}
+  m_Mesh: {fileID: -98925187048174158, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
 --- !u!64 &6832521253391753539
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2021,7 +2021,7 @@ MeshCollider:
   serializedVersion: 4
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: 5041565236075717657, guid: 80d2725b8c99f904f8fa9f4ebbfe2a0b, type: 3}
+  m_Mesh: {fileID: 5041565236075717657, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
 --- !u!146 &4875167787171285673
 WheelCollider:
   m_ObjectHideFlags: 0
@@ -2065,7 +2065,7 @@ MeshCollider:
   serializedVersion: 4
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: -8822385491760186399, guid: 80d2725b8c99f904f8fa9f4ebbfe2a0b, type: 3}
+  m_Mesh: {fileID: -8822385491760186399, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
 --- !u!64 &5726420262699267132
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2079,7 +2079,7 @@ MeshCollider:
   serializedVersion: 4
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: -4393677171294159163, guid: 80d2725b8c99f904f8fa9f4ebbfe2a0b, type: 3}
+  m_Mesh: {fileID: -4393677171294159163, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
 --- !u!64 &3110165324877267192
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2093,7 +2093,7 @@ MeshCollider:
   serializedVersion: 4
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: -8851584643146398103, guid: 80d2725b8c99f904f8fa9f4ebbfe2a0b, type: 3}
+  m_Mesh: {fileID: -8851584643146398103, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
 --- !u!64 &320811659790328941
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2107,7 +2107,7 @@ MeshCollider:
   serializedVersion: 4
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: -7032620918545641470, guid: 80d2725b8c99f904f8fa9f4ebbfe2a0b, type: 3}
+  m_Mesh: {fileID: -7032620918545641470, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
 --- !u!64 &7925870498691492014
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2121,7 +2121,7 @@ MeshCollider:
   serializedVersion: 4
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: 512732983410929280, guid: 80d2725b8c99f904f8fa9f4ebbfe2a0b, type: 3}
+  m_Mesh: {fileID: 512732983410929280, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
 --- !u!64 &6423462104639568092
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2135,7 +2135,7 @@ MeshCollider:
   serializedVersion: 4
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: 7349973377602330498, guid: 80d2725b8c99f904f8fa9f4ebbfe2a0b, type: 3}
+  m_Mesh: {fileID: 7349973377602330498, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
 --- !u!64 &1974400880797496309
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2149,7 +2149,7 @@ MeshCollider:
   serializedVersion: 4
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: -3837044156269635558, guid: 80d2725b8c99f904f8fa9f4ebbfe2a0b, type: 3}
+  m_Mesh: {fileID: -3837044156269635558, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
 --- !u!64 &2583579737527994495
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2163,7 +2163,7 @@ MeshCollider:
   serializedVersion: 4
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: -7724645361813876835, guid: 80d2725b8c99f904f8fa9f4ebbfe2a0b, type: 3}
+  m_Mesh: {fileID: -7724645361813876835, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
 --- !u!64 &63055053729900399
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2177,7 +2177,7 @@ MeshCollider:
   serializedVersion: 4
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: -6953164569326317675, guid: 80d2725b8c99f904f8fa9f4ebbfe2a0b, type: 3}
+  m_Mesh: {fileID: -6953164569326317675, guid: f5025cc7799a0684699b9ef8ab08a0ee, type: 3}
 --- !u!1001 &5818864889289046139
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2251,7 +2251,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6420614283129562768, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
       propertyPath: InitialModule.startLifetime.scalar
-      value: 2.5
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 6420614283129562768, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
       propertyPath: InitialModule.startRotation.scalar
@@ -2421,7 +2421,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6420614283129562768, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
       propertyPath: InitialModule.startLifetime.scalar
-      value: 2.5
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 6420614283129562768, guid: 409e8ee46c48c384fa3a395296da77b9, type: 3}
       propertyPath: InitialModule.startRotation.scalar

@@ -4,11 +4,18 @@ using UnityEngine;
 
 public class MeshGenerator
 {
+    public const int numSupportedLODs = 5;
+    public const int numSupportedChunkSize = 9;
+    public const int numSupportedFlatShadedChunkSizes = 3;
+    public static readonly int[] supportedChunkSizes = {48, 72, 96, 120, 144, 168, 192, 216, 240};
+    public static readonly int[] supportedFlatshadedChunkSizes = {48, 72, 96};
+
     public static MeshData GenerateTerrenoMesh(float[,] mapaAltura, float heightMultiplier, AnimationCurve _hCurve,int levelDetail){
         
         AnimationCurve hCurve = new AnimationCurve(_hCurve.keys);
 
         int meshSimpliIncrement = (levelDetail == 0)? 1 : levelDetail * 2;
+
         int bordSide = mapaAltura.GetLength(0);
         int meshSide = bordSide - 2 * meshSimpliIncrement;
         int meshSizeUnsimplified = bordSide - 2;
