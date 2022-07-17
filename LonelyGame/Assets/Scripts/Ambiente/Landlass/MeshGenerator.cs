@@ -4,15 +4,9 @@ using UnityEngine;
 
 public class MeshGenerator
 {
-    public const int numSupportedLODs = 5;
-    public const int numSupportedChunkSize = 9;
-    public const int numSupportedFlatShadedChunkSizes = 3;
-    public static readonly int[] supportedChunkSizes = {48, 72, 96, 120, 144, 168, 192, 216, 240};
-    public static readonly int[] supportedFlatshadedChunkSizes = {48, 72, 96};
 
-    public static MeshData GenerateTerrenoMesh(float[,] mapaAltura, float heightMultiplier, AnimationCurve _hCurve,int levelDetail){
+    public static MeshData GenerateTerrenoMesh(float[,] mapaAltura, MeshSettings meshSettings,int levelDetail){
         
-        AnimationCurve hCurve = new AnimationCurve(_hCurve.keys);
 
         int meshSimpliIncrement = (levelDetail == 0)? 1 : levelDetail * 2;
 
@@ -56,9 +50,9 @@ public class MeshGenerator
 
                 Vector2 percent = new Vector2((x - meshSimpliIncrement) / (float)meshSide,(y - meshSimpliIncrement) / (float)meshSide);
 
-                float height = hCurve.Evaluate(mapaAltura[x,y]) * heightMultiplier;
+                float height = mapaAltura[x,y];
 
-                Vector3 vertexPosition = new Vector3(topLeftX + percent.x * meshSizeUnsimplified, height,topLeftZ - percent.y * meshSizeUnsimplified);
+                Vector3 vertexPosition = new Vector3((topLeftX + percent.x * meshSizeUnsimplified) * meshSettings.meshScaleEather, height,(topLeftZ - percent.y * meshSizeUnsimplified) * meshSettings.meshScaleEather);
 
                 meshData.AddVertex(vertexPosition,percent,vertexIndex);
 
@@ -82,7 +76,7 @@ public class MeshGenerator
     }
 
 
-    public static MeshData GenerateWaterMesh(float[,] mapaAltura, int levelDetail){
+    public static MeshData GenerateWaterMesh(float[,] mapaAltura,MeshSettings meshSettings, int levelDetail){
         
         int meshSimpliIncrement = (levelDetail == 0)? 1 : levelDetail * 2;
         int bordSide = mapaAltura.GetLength(0);
@@ -126,7 +120,7 @@ public class MeshGenerator
 
                 Vector2 percent = new Vector2((x - meshSimpliIncrement) / (float)meshSide,(y - meshSimpliIncrement) / (float)meshSide);
 
-                Vector3 vertexPosition = new Vector3(topLeftX + percent.x * meshSizeUnsimplified, 0,topLeftZ - percent.y * meshSizeUnsimplified);
+                Vector3 vertexPosition = new Vector3((topLeftX + percent.x * meshSizeUnsimplified) * meshSettings.meshScaleWater, 0,(topLeftZ - percent.y * meshSizeUnsimplified) * meshSettings.meshScaleWater);
 
                 meshData.AddVertex(vertexPosition,percent,vertexIndex);
 

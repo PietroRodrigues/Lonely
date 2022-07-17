@@ -4,31 +4,29 @@ using UnityEngine;
 
 public class TextureGenerator : MonoBehaviour
 {
-    public static Texture2D TextureFromColourMap(Color[] corMap,int w, int h){
-        Texture2D texture = new Texture2D (w, h);
-        texture.filterMode = FilterMode.Point;
-        texture.wrapMode = TextureWrapMode.Clamp;
-        texture.SetPixels(corMap);
-        texture.Apply();
-        return texture;
-    }
+   public static Texture2D TextureFromColourMap(Color[] colourMap, int width, int height) {
+		Texture2D texture = new Texture2D (width, height);
+		texture.filterMode = FilterMode.Point;
+		texture.wrapMode = TextureWrapMode.Clamp;
+		texture.SetPixels (colourMap);
+		texture.Apply ();
+		return texture;
+	}
 
-    public static Texture2D TextureFromHeightMap(float[,] heightMap){
-        
-        int w = heightMap.GetLength(0);
-        int h = heightMap.GetLength(1);
 
-        Color[] corMap = new Color[w * h];
+	public static Texture2D TextureFromHeightMap(HeightMap heightMap) {
+		int width = heightMap.values.GetLength (0);
+		int height = heightMap.values.GetLength (1);
 
-        for (int y = 0; y < h; y++)
-        {
-            for (int x = 0; x < w; x++)
-            {
-                corMap[y * w + x] = Color.Lerp(Color.black,Color.white,heightMap[x,y]);
-            }
-        }
+		Color[] colourMap = new Color[width * height];
+		for (int y = 0; y < height; y++) {
+			for (int x = 0; x < width; x++) {
+				colourMap [y * width + x] = Color.Lerp (Color.black, Color.white, Mathf.InverseLerp(heightMap.minValue,heightMap.maxValue,heightMap.values [x, y]));
+			}
+		}
 
-       return TextureFromColourMap(corMap, w, h);
-    } 
+		return TextureFromColourMap (colourMap, width, height);
+	}
+ 
 
 }

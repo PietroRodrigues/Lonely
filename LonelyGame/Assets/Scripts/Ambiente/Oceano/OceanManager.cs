@@ -53,7 +53,7 @@ public class OceanManager : MonoBehaviour
         for (int i = 0; i < oceanRender.Length; i++)
         {         
             if(!oceanMat[i]){
-                if(GetComponent<EndLessTerrain>().water)
+                if(GetComponent<EndLessGenerator>().water)
                 SetVariables();
             }
         }
