@@ -22,7 +22,15 @@ public class MeshSettings : UpdateData
 
     
     //num verts por linha de malha renderizada em LOD = 0. Inclui os 2 verts extras que são excluídos da malha final, mas usados ​​para calcular normais
-    public int numVertsPerLine {
+    public int numVertsPerLineEather {
+		get {
+
+			return supportedChunkSizes[chunkSizeIndex] + 5;
+			
+		}
+	}
+
+    public int numVertsPerLineWater {
 		get {
 
 			return supportedChunkSizes[chunkSizeIndex] + 1;
@@ -32,13 +40,13 @@ public class MeshSettings : UpdateData
 
     public float meshWorldSideEather{
         get {
-            return  (numVertsPerLine - 3) * meshScaleEather;
+            return  (numVertsPerLineEather - 3) * meshScaleEather;
         }
     }
 
     public float meshWorldSideWater{
         get {
-            return  (numVertsPerLine - 3) * meshScaleWater;
+            return  (numVertsPerLineWater - 3) * meshScaleWater;
         }
     }
 

@@ -15,5 +15,5 @@ MonoBehaviour:
   autoUpdate: 1
   meshScaleEather: 2
   meshScaleWater: 1
-  chunkSizeIndex: 4
+  chunkSizeIndex: 0
   flatShadedChunkSizeIndex: 0

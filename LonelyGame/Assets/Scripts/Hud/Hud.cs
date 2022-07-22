@@ -99,12 +99,13 @@ public class Hud : MonoBehaviour
             if (mousePos != null)
             {
                 mousePos.position = playerCam.WorldToScreenPoint(MouseAimPos);
-                mousePos.gameObject.SetActive(mousePos.position.z > 1f);
+                mousePos.gameObject.SetActive(mousePos.position.z > 1);
             }
 
         }else{
+
             miraVeiculo.gameObject.SetActive(false);
-            mousePos.gameObject.SetActive(true);         
+            mousePos.gameObject.SetActive(CamControler.characterSeted.statos.armado);         
 
             bar.Find("Life").GetComponent<Image>().fillAmount = CamControler.characterSeted.statos.hp / CamControler.characterSeted.statos.hpMax;
             

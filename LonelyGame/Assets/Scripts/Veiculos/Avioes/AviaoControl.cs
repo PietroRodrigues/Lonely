@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class AviaoControl : MonoBehaviour
 {
-
+    [SerializeField] Transform vetorDir;
     FisicaUniversal fisicaUniversalPlano;
     [SerializeField] float freio = 10;
     private Motor motor = null;
@@ -12,7 +12,7 @@ public class AviaoControl : MonoBehaviour
     private FlapsScript Flaps = null;
     private FisicaAviao fisicaAviao = null;
     private ParticlesControler particlesControl = null;
-    public BuoyancyObject buoyancyObject = null;
+    [HideInInspector]public BuoyancyObject buoyancyObject = null;
     Hud hud;
     CharacterScript characterSeted;
 
@@ -48,6 +48,8 @@ public class AviaoControl : MonoBehaviour
     [SerializeField] public Transform[] acentos = null;
     [SerializeField] public Transform saida = null;
 
+    [Header("Direção do aviao")]
+
     [Header("Physics")]       
     [Tooltip("Arfagem, guinada, Rolagem")] public Vector3 turnTorque = new Vector3(5f, 5f, 30f);
     Vector3 turnTorqueInitial;
@@ -58,18 +60,22 @@ public class AviaoControl : MonoBehaviour
     [Tooltip("Ângulo em que o avião entra totalmente no alvo.")] public float aggressiveTurnAngle = 10f;
 
     [Header("Input")]
-    [SerializeField] [Range(-1f, 1f)] private float pitch = 0f;
+    [SerializeField] [Range(-1f, 0.5f)] private float pitch = 0f;
     [SerializeField] [Range(-1f, 1f)] private float yaw = 0f;
     [SerializeField] [Range(-1f, 1f)] private float roll = 0f;
 
+    [Range(-1f, 1f)] private float pitchFlaps = 0f;
+    [Range(-1f, 1f)] private float rollFlaps = 0f;
+
     Camera cam;
 
-    public float Pitch { set { pitch = Mathf.Clamp(value, -1f, 1f); } get { return pitch; } }
+    public float Pitch { set { pitch = Mathf.Clamp(value, -1f, 0.5f); } get { return pitch; } }
     public float Yaw { set { yaw = Mathf.Clamp(value, -1f, 1f); } get { return yaw; } }
     public float Roll { set { roll = Mathf.Clamp(value, -1f, 1f); } get { return roll; } }
 
     private Rigidbody rigid;
    
+    private bool camLoked;
     private bool horizontalOverride = false;
     private bool verticalOverride = false;
     private float deleySaida;
@@ -99,56 +105,76 @@ public class AviaoControl : MonoBehaviour
 
     private void Update() {
 
-        if(hud != null){
+        if(hud == null){
+            Debug.LogWarning("nenhum HUD encontradono no veiculo " + this.gameObject.name);
+        return;
+        }
 
-            characterSeted = hud.playerCam.GetComponent<CamControler>().characterSeted;
+        characterSeted = hud.playerCam.GetComponent<CamControler>().characterSeted;
 
-            if (characterSeted.statos.pilotandoVeiculo && characterSeted.statos.veiculo == this.gameObject)
-            {   
-                statos.inService = true;
+        if (characterSeted.statos.pilotandoVeiculo && characterSeted.statos.veiculo == this.gameObject)
+        {   
+            statos.inService = true;
 
-                horizontalOverride = false;
-                verticalOverride = false;
+            horizontalOverride = false;
+            verticalOverride = false;
+            
+            float inputVertical = JoystickMap.Vertical();
+            float inputHorizontal = JoystickMap.Horizontal();
+            bool maisPotencia = JoystickMap.Btn()  == "A" || Input.GetKey(KeyCode.LeftShift);
+            bool menosPotencia = JoystickMap.Btn()  == "X" || Input.GetKey(KeyCode.LeftControl);
+            
+            fisicaAviao.Profundor(maisPotencia,menosPotencia, vetorDir.position);
+            metralhadora.Ponto50(Input.GetMouseButton(0), statos,!buoyancyObject.underWater);
+
+            if (Mathf.Abs(inputHorizontal) > .25f)
+            {
+                horizontalOverride = true;
                 
-                float inputVertical = JoystickMap.Vertical();
-                float inputHorizontal = JoystickMap.Horizontal();
-
-                if (Mathf.Abs(inputHorizontal) > .25f)
-                {
-                    horizontalOverride = true;
-                }
-
-                if (Mathf.Abs(inputVertical) > .25f)
-                {
-                    verticalOverride = true;
-                    horizontalOverride = true;
-                }
-
-                float autoYaw = 0f;
-                float autoPitch = 0f;
-                float autoRoll = 0f;
-
-                if (hud.MouseAimPos != null)
-                    RunAutopilot(hud.MouseAimPos, out autoYaw, out autoPitch, out autoRoll);
-
-                yaw = autoYaw;
-                pitch = (verticalOverride) ? inputVertical : autoPitch;
-                roll = (horizontalOverride) ? inputHorizontal : autoRoll;
-
-
-                if (JoystickMap.Btn() == "Y" || Input.GetKey(KeyCode.E))
-                {
-                    ExitVeiculo();
-                }
-
-                metralhadora.SpeedBody(fisicaAviao.a);
-                
-            }else{
-                statos.inService = false;
             }
 
+            if (Mathf.Abs(inputVertical) > .25f)
+            {
+                verticalOverride = true;
+    
+            }
+
+            if(Input.GetKey(KeyCode.C)){
+                verticalOverride = true; 
+                horizontalOverride= true;              
+            }
+
+            float autoYaw = 0f;
+            float autoPitch = 0f;
+            float autoRoll = 0f;
+
+            if (hud.MouseAimPos != null)
+                RunAutopilot(hud.MouseAimPos, out autoYaw, out autoPitch, out autoRoll);
+            
+            yaw = (verticalOverride) ? 0 : autoYaw;
+            pitch = (verticalOverride) ? ((inputVertical >= 0.5f)? 0.5f : inputVertical) : autoPitch;
+            roll = (horizontalOverride) ? inputHorizontal : autoRoll;
+
+            pitchFlaps = pitch;
+            rollFlaps = roll;
+
+            if(fisicaAviao.aceleration == 0){
+                yaw = 0;
+                pitch = 0;
+                roll = 0;
+            }
+            
+
+            if (JoystickMap.Btn() == "Y" || Input.GetKey(KeyCode.F))
+            {
+                ExitVeiculo();
+            }
+
+            metralhadora.SpeedBody(fisicaAviao.aceleration);
+            
         }else{
             statos.inService = false;
+            metralhadora.AnimationStop();
         }
 
         metralhadora.bulletReturn(transform.position);
@@ -200,7 +226,9 @@ public class AviaoControl : MonoBehaviour
         var angleOffTarget = Vector3.Angle(transform.forward, flyTarget - transform.position);
 
         yaw = Mathf.Clamp(localFlyTarget.x, -1f, 1f);
-        pitch = -Mathf.Clamp(localFlyTarget.y, -1f, 1f);
+        pitch = -Mathf.Clamp(localFlyTarget.y, -0.5f, 1f);
+
+        pitchFlaps = pitch;
 
         var agressiveRoll = Mathf.Clamp(localFlyTarget.x, -1f, 1f);
 
@@ -209,6 +237,8 @@ public class AviaoControl : MonoBehaviour
         var wingsLevelInfluence = Mathf.InverseLerp(0f, aggressiveTurnAngle, angleOffTarget);
 
         roll = (!fisicaAviao.NoChao) ? Mathf.Lerp(wingsLevelRoll, agressiveRoll, wingsLevelInfluence) : 0;
+
+        rollFlaps = roll;
 
     }
 
@@ -219,16 +249,16 @@ public class AviaoControl : MonoBehaviour
             fisicaAviao.Control();
 
             if(!buoyancyObject.underWater)           
-                Flaps.FlapsControler(pitch,yaw,roll);
+                Flaps.FlapsControler(pitchFlaps,yaw,rollFlaps);
                 
-            particlesControl.AtivaParticulas(statos.hp, fisicaAviao.a, buoyancyObject.underWater);
+            particlesControl.AtivaParticulas(statos.hp, fisicaAviao.aceleration,pitch, buoyancyObject.underWater);
 
             if (rodas[0].isGrounded && rodas[1].isGrounded && rodas[2].isGrounded)
                 fisicaAviao.NoChao = true;
             else
                 fisicaAviao.NoChao = false;
 
-            if(fisicaAviao.NoChao && fisicaAviao.a == 0){
+            if(fisicaAviao.NoChao && fisicaAviao.aceleration == 0){
                 Freios(true);
             }else{
                 Freios(false);
@@ -262,9 +292,9 @@ public class AviaoControl : MonoBehaviour
             }
             
             if(!buoyancyObject.underWater){
-                motor.GiraElice(fisicaAviao.a);            
+                motor.GiraElice(fisicaAviao.aceleration);            
             
-                if (fisicaAviao.a == 0)
+                if (fisicaAviao.aceleration == 0)
                 {                                    
                     Freios(true);
                 }
@@ -294,7 +324,7 @@ public class AviaoControl : MonoBehaviour
 
             if(characterSeted != null){
                 if (characterSeted.statos.pilotandoVeiculo && characterSeted.statos.veiculo == this.gameObject)
-                    hud.velocidade = (int)fisicaAviao.a;
+                    hud.velocidade = (int)fisicaAviao.aceleration;
             }
             
             

@@ -10,7 +10,7 @@ public class FisicaUniversal : MonoBehaviour
 
     readonly float G = 100f;
     
-    double Fg = 0;
+    public double Fg = 0;
 
     GameObject[] rbs;
 

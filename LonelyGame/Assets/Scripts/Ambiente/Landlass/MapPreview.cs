@@ -19,43 +19,48 @@ public class MapPreview : MonoBehaviour
    public Material waterMaterial;
 
    [Range(0, MeshSettings.numSupportedLODs - 1)]
-   public int editorPreviewLOD;
+   public int editorPreviewLODEather;
+
+   [Range(0, MeshSettings.numSupportedLODs - 1)]
+   public int editorPreviewLODWater;
 
    public bool autoUpdate;
 
    public void DrawMapInEditor()
    {
 
-      HeightMap heightMap = HeightMapGenerator.GenerateHeightMap(meshSettings.numVertsPerLine, meshSettings.numVertsPerLine, heightMapSettings, Vector2.zero);
+      HeightMap heightMapEather = HeightMapGenerator.GenerateHeightMap(meshSettings.numVertsPerLineEather, meshSettings.numVertsPerLineEather, heightMapSettings, Vector2.zero);
+
+      HeightMap heightMapWater = HeightMapGenerator.GenerateHeightMap(meshSettings.numVertsPerLineWater, meshSettings.numVertsPerLineWater, heightMapSettings, Vector2.zero);
 
       if (drawMode == DrawMode.NoiseMap)
       {
-         DrawTexture(TextureGenerator.TextureFromHeightMap(heightMap));
+         DrawTexture(TextureGenerator.TextureFromHeightMap(heightMapEather));
          SwitchMeshs(true);
       }
       else if (drawMode == DrawMode.Mesh)
       {
-         DrawMeshEather(MeshGenerator.GenerateTerrenoMesh(heightMap.values, meshSettings, editorPreviewLOD));
-         DrawMeshWater(MeshGenerator.GenerateWaterMesh(heightMap.values, meshSettings, editorPreviewLOD));
+         DrawMeshEather(MeshGeneratorEather.GenerateTerrainMesh(heightMapEather.values, meshSettings, editorPreviewLODEather));
+         DrawMeshWater(MeshGeneratorWater.GenerateWaterMesh(heightMapWater.values, meshSettings, editorPreviewLODWater));
 
          SwitchMeshs(false);
       }
       else if (drawMode == DrawMode.FalloffMap)
       {
-         DrawTexture(TextureGenerator.TextureFromHeightMap(new HeightMap(FalloffGenerator.GenerateFallofftMap(meshSettings.numVertsPerLine), 0, 1)));
+         DrawTexture(TextureGenerator.TextureFromHeightMap(new HeightMap(FalloffGenerator.GenerateFallofftMap(meshSettings.numVertsPerLineEather), 0, 1)));
 
-         SwitchMeshs(false);
+         SwitchMeshs(true);
       }
    }
 
    public void DrawTexture(Texture2D texture)
    {
       textureRender.sharedMaterial.mainTexture = texture;
-      textureRender.transform.localScale = new Vector3(texture.width, 1, texture.height);
+      textureRender.transform.localScale = new Vector3(texture.width, 1, texture.height) / 10;
 
    }
 
-   public void DrawMeshEather(MeshData meshData)
+   public void DrawMeshEather(MeshDataEather meshData)
    {
       meshFilterEather.sharedMesh = meshData.CreateMesh();
 
@@ -63,7 +68,7 @@ public class MapPreview : MonoBehaviour
 
    }
 
-   public void DrawMeshWater(MeshData meshData)
+   public void DrawMeshWater(MeshDataWater meshData)
    {
       meshFilterWater.sharedMesh = meshData.CreateMesh();
 

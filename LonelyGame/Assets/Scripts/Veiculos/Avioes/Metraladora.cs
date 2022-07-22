@@ -44,26 +44,27 @@ public class Metraladora
         speedBody = speed;
     }
 
-    public void Ponto50(bool atack , StatosVeiculo statos)
-    {         
-        if (statos.bullets > 0)
-        {
-            AnimationStart(atack);
-
-            if (atack) {
-                if (tempo.CronometroPorMileseg(100))
-                {
+    public void Ponto50(bool atack , StatosVeiculo statos, bool underWater)
+    {    
+        if (!underWater){    
+        if (statos.bullets > 0){       
+            if(atack){       
+                AnimationStart();
+                if (tempo.CronometroPorMileseg(100)){
                     FireBullet();
                     statos.bullets -= 2;             
 
-                }
+                }                
+            }else{
+                AnimationStop();
             }
         }
-        else
-        {
-            AnimationStart(false);
+        else{
+            AnimationStop();
             statos.bullets = 0;
         }
+        }
+        
     }
 
     void FireBullet()
@@ -104,31 +105,30 @@ public class Metraladora
         }
     }
     
-    void AnimationStart(bool active)
+    void AnimationStart()
     {
+        for (int i = 0; i < fire.Length; i++)
+        {
+            if (!fire[i].isPlaying || !fire[i].transform.GetChild(0).GetComponent<ParticleSystem>().isPlaying)
+            {
+                fire[i].Play();
+                fire[i].transform.GetChild(0).GetComponent<ParticleSystem>().Play();
+            }
+        }
+      
+    }
 
-        if (active)
+    public void AnimationStop()
+    {          
+        for (int i = 0; i < fire.Length; i++)
         {
-            for (int i = 0; i < fire.Length; i++)
+            if (fire[i].isPlaying || fire[i].transform.GetChild(0).GetComponent<ParticleSystem>().isPlaying)
             {
-                if (!fire[i].isPlaying || !fire[i].transform.GetChild(0).GetComponent<ParticleSystem>().isPlaying)
-                {
-                    fire[i].Play();
-                    fire[i].transform.GetChild(0).GetComponent<ParticleSystem>().Play();
-                }
+                fire[i].Stop();
+                fire[i].transform.GetChild(0).GetComponent<ParticleSystem>().Stop();
             }
         }
-        else
-        {
-            for (int i = 0; i < fire.Length; i++)
-            {
-                if (fire[i].isPlaying || fire[i].transform.GetChild(0).GetComponent<ParticleSystem>().isPlaying)
-                {
-                    fire[i].Stop();
-                    fire[i].transform.GetChild(0).GetComponent<ParticleSystem>().Stop();
-                }
-            }
-        }
+        
     }
 
 }

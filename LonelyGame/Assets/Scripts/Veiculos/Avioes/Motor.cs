@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Motor
 {
+    float giro;
+
     private GameObject elice;
     FisicaAviao ControlAviao;
     public Motor(GameObject elice, FisicaAviao fisicaControl){
@@ -15,14 +17,9 @@ public class Motor
 
     public void GiraElice(float speed)
     {
-        float potencia = 0;
-
-        if (speed > 0)
-            potencia = speed;
-        else if(speed > 50) 
-            potencia = 50;
-      
-        elice.transform.Rotate(0, potencia, 0);
+        giro = speed/2;
+              
+        elice.transform.Rotate(0, giro, 0);
 
     }
 }

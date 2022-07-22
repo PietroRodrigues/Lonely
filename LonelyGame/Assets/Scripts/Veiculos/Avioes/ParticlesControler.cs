@@ -13,10 +13,10 @@ public class ParticlesControler
         asasFumaca = asasParticles.GetComponentsInChildren<TrailRenderer>();       
     }
 
-    public void AtivaParticulas(float hp,float velocidade, bool inWater)
+    public void AtivaParticulas(float hp,float velocidade,float pitch, bool inWater)
     {
         AtivaMotorQuebrado(hp , inWater);
-        AsasTril(velocidade, inWater);
+        AsasTril(velocidade,pitch, inWater);
 
     }
 
@@ -40,10 +40,10 @@ public class ParticlesControler
         
     }
     
-    void AsasTril(float velocidade, bool inWater)
+    void AsasTril(float velocidade,float pitch, bool inWater)
     {   
         if(!inWater){
-            if (velocidade > 100)
+            if (velocidade > 170 && pitch == -1)
             {
                 for (int i = 0; i < asasFumaca.Length; i++)
                 {

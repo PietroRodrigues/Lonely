@@ -2,81 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MeshGenerator
+public class MeshGeneratorWater
 {
-
-    public static MeshData GenerateTerrenoMesh(float[,] mapaAltura, MeshSettings meshSettings,int levelDetail){
-        
-
-        int meshSimpliIncrement = (levelDetail == 0)? 1 : levelDetail * 2;
-
-        int bordSide = mapaAltura.GetLength(0);
-        int meshSide = bordSide - 2 * meshSimpliIncrement;
-        int meshSizeUnsimplified = bordSide - 2;
-
-        float topLeftX = (meshSizeUnsimplified - 1)/ -2f;
-        float topLeftZ = (meshSizeUnsimplified - 1)/ 2f;
-
-        int verticesPerLine = (meshSide -1)/meshSimpliIncrement + 1;
-
-        MeshData meshData = new MeshData(verticesPerLine);
-
-        int[,] vertexIndicesMap = new int[bordSide,bordSide];
-        int meshVertexIndex = 0;
-        int bordVertexIndex = -1;
-
-        for (int y = 0; y < bordSide; y += meshSimpliIncrement)
-        {
-            for (int x = 0; x < bordSide; x += meshSimpliIncrement)
-            {
-                bool isBorderVertex = y == 0 || y == bordSide - 1 || x == 0 || x == bordSide - 1;
-
-                if(isBorderVertex){
-                    vertexIndicesMap[x,y] = bordVertexIndex;
-                    bordVertexIndex--;
-                }else{
-                    vertexIndicesMap[x,y] = meshVertexIndex;
-                    meshVertexIndex++;
-                }
-
-            }
-        }
-
-        for (int y = 0; y < bordSide; y += meshSimpliIncrement)
-        {
-            for (int x = 0; x < bordSide; x += meshSimpliIncrement)
-            {
-                int vertexIndex = vertexIndicesMap[x,y];
-
-                Vector2 percent = new Vector2((x - meshSimpliIncrement) / (float)meshSide,(y - meshSimpliIncrement) / (float)meshSide);
-
-                float height = mapaAltura[x,y];
-
-                Vector3 vertexPosition = new Vector3((topLeftX + percent.x * meshSizeUnsimplified) * meshSettings.meshScaleEather, height,(topLeftZ - percent.y * meshSizeUnsimplified) * meshSettings.meshScaleEather);
-
-                meshData.AddVertex(vertexPosition,percent,vertexIndex);
-
-                if(x < bordSide -1 && y < bordSide -1){
-                    
-                    int a = vertexIndicesMap[x,y];
-                    int b = vertexIndicesMap[x + meshSimpliIncrement,y];
-                    int c = vertexIndicesMap[x,y + meshSimpliIncrement];
-                    int d = vertexIndicesMap[x + meshSimpliIncrement,y + meshSimpliIncrement];
-
-                    meshData.AddTriangles(a,d,c);
-                    meshData.AddTriangles(d,a,b);
-                }
-
-                vertexIndex++;
-            }
-        }
-
-        return meshData;
-         
-    }
-
-
-    public static MeshData GenerateWaterMesh(float[,] mapaAltura,MeshSettings meshSettings, int levelDetail){
+    public static MeshDataWater GenerateWaterMesh(float[,] mapaAltura,MeshSettings meshSettings, int levelDetail){
         
         int meshSimpliIncrement = (levelDetail == 0)? 1 : levelDetail * 2;
         int bordSide = mapaAltura.GetLength(0);
@@ -88,7 +16,7 @@ public class MeshGenerator
 
         int verticesPerLine = (meshSide -1)/meshSimpliIncrement + 1;
 
-        MeshData meshData = new MeshData(verticesPerLine);
+        MeshDataWater meshData = new MeshDataWater(verticesPerLine);
 
         int[,] vertexIndicesMap = new int[bordSide,bordSide];
         int meshVertexIndex = 0;
@@ -145,7 +73,8 @@ public class MeshGenerator
 
 }
 
-public class MeshData {
+public class MeshDataWater
+{
     Vector3[] vertices;
     int[] triangles;
     Vector2[] uvs;
@@ -156,7 +85,7 @@ public class MeshData {
     int trianglesIndex;
     int borderTrianglesIndex;
 
-    public MeshData(int verticesPerLine){
+    public MeshDataWater(int verticesPerLine){
         vertices = new Vector3[verticesPerLine * verticesPerLine];
         uvs = new Vector2[verticesPerLine * verticesPerLine];
         triangles = new int[(verticesPerLine - 1) *(verticesPerLine -1) * 6];
@@ -257,5 +186,4 @@ public class MeshData {
         mesh.normals = CalculateNormals();
         return mesh;
     }
-
 }

@@ -119,7 +119,7 @@ public static class JoystickMap
     public static float Vertical()
     {
         if (!XboxControl)
-            return 0;
+            return Input.GetAxis("Vertical");
         else
             return Input.GetAxis("Left Analog Vertical");
     }

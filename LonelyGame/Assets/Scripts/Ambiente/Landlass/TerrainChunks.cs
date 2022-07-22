@@ -1,181 +1,212 @@
 using UnityEngine;
 
 
-public class TerrainChunk {
+public class TerrainChunk
+{
 
-        const float colliderGenerationDistanceThreshold = 5;
-        public event System.Action<TerrainChunk , bool> OnVisibilityChanged;
-		public Vector2 coord;
+   const float colliderGenerationDistanceThreshold = 5;
+   public event System.Action<TerrainChunk, bool> OnVisibilityChanged;
+   public Vector2 coord;
 
-		GameObject meshObject;
-		Vector2 sampleCenter;
-		Bounds bounds;
+   GameObject meshObject;
+   Vector2 sampleCenter;
+   Bounds bounds;
 
-		MeshRenderer meshRenderer;
-		MeshFilter meshFilter;
-		MeshCollider meshCollider;
+   MeshRenderer meshRenderer;
+   MeshFilter meshFilter;
+   MeshCollider meshCollider;
 
-		LODInfo[] detailLevels;
-		LODMesh[] lodMeshes;
-		int collisionLODindex;
+   LODInfo[] detailLevels;
+   LODMesh[] lodMeshes;
+   int collisionLODindex;
 
-		HeightMap heightMap;
-		bool heightMapReceived;
-		int previousLODIndex = -1;
-		bool hesSetCollider;
-        float maxViewDst;
+   HeightMap heightMap;
+   bool heightMapReceived;
+   int previousLODIndex = -1;
+   bool hesSetCollider;
+   float maxViewDst;
 
-		HeightMapSettings heightMapSettings;
-		MeshSettings meshSettings;
-        
-        Transform viewer;
+   HeightMapSettings heightMapSettings;
+   MeshSettings meshSettings;
 
-		public TerrainChunk(Vector2 coord,HeightMapSettings heightMapSettings, MeshSettings meshSettings, LODInfo[] detailLevels,int colliderLODindex,Transform viewer, Transform parent, Material eatherMaterial) {
+   Transform viewer;
 
-			this.coord = coord;
-		    this.detailLevels = detailLevels;
-		    this.collisionLODindex = colliderLODindex;
-		    this.heightMapSettings = heightMapSettings;
-		    this.meshSettings = meshSettings;
-		    this.viewer = viewer; 
+   public TerrainChunk(Vector2 coord, HeightMapSettings heightMapSettings, MeshSettings meshSettings, LODInfo[] detailLevels, int colliderLODindex, Transform viewer, Transform parent, Material eatherMaterial)
+   {
 
-			sampleCenter = coord * meshSettings.meshWorldSideEather / meshSettings.meshScaleEather;
-			Vector2 position = coord * meshSettings.meshWorldSideEather;	
-			bounds = new Bounds(position,Vector2.one * meshSettings.meshScaleEather);
+      this.coord = coord;
+      this.detailLevels = detailLevels;
+      this.collisionLODindex = colliderLODindex;
+      this.heightMapSettings = heightMapSettings;
+      this.meshSettings = meshSettings;
+      this.viewer = viewer;
 
-			meshObject = new GameObject("Terrain Chunk");
-			meshRenderer = meshObject.AddComponent<MeshRenderer>();
-			meshFilter = meshObject.AddComponent<MeshFilter>();
-			meshCollider = meshObject.AddComponent<MeshCollider>();
-			meshRenderer.material = eatherMaterial;
-			meshObject.transform.parent = parent;
-			meshObject.transform.position = new Vector3(position.x,parent.position.y,position.y);
-			SetVisible(false);
+      sampleCenter = coord * meshSettings.meshWorldSideEather / meshSettings.meshScaleEather;
+      Vector2 position = coord * meshSettings.meshWorldSideEather;
+      bounds = new Bounds(position, Vector2.one * meshSettings.meshScaleEather);
 
-			lodMeshes = new LODMesh[detailLevels.Length];
-			for (int i = 0; i < detailLevels.Length; i++) {
-				lodMeshes[i] = new LODMesh(detailLevels[i].lod,false);
-				lodMeshes[i].updateCallback += UpdateTerrainChunk;
-				if(i == colliderLODindex){
-					lodMeshes[i].updateCallback += UpdateCollisionMesh;
-				}
-			}
+      meshObject = new GameObject("Terrain Chunk");
+      meshRenderer = meshObject.AddComponent<MeshRenderer>();
+      meshFilter = meshObject.AddComponent<MeshFilter>();
+      meshCollider = meshObject.AddComponent<MeshCollider>();
+      meshRenderer.material = eatherMaterial;
+      meshObject.transform.parent = parent;
+      meshObject.transform.position = new Vector3(position.x, parent.position.y, position.y);
+      SetVisible(false);
 
-            maxViewDst = detailLevels[detailLevels.Length - 1].visibleDstThreshold;
+      lodMeshes = new LODMesh[detailLevels.Length];
+      for (int i = 0; i < detailLevels.Length; i++)
+      {
+         lodMeshes[i] = new LODMesh(detailLevels[i].lod);
+         lodMeshes[i].updateCallback += UpdateTerrainChunk;
+         if (i == colliderLODindex)
+         {
+            lodMeshes[i].updateCallback += UpdateCollisionMesh;
+         }
+      }
 
-		}
+      maxViewDst = detailLevels[detailLevels.Length - 1].visibleDstThreshold;
 
-        public void Load(){
-            ThreadDataRequest.RequestData(() => HeightMapGenerator.GenerateHeightMap(meshSettings.numVertsPerLine,meshSettings.numVertsPerLine,heightMapSettings,sampleCenter), OnHeightMapReceived);
-        }
+   }
+
+   public void Load()
+   {
+      ThreadDataRequest.RequestData(() => HeightMapGenerator.GenerateHeightMap(meshSettings.numVertsPerLineEather, meshSettings.numVertsPerLineEather, heightMapSettings, sampleCenter), OnHeightMapReceived);
+   }
 
 
-		void OnHeightMapReceived(object heightMapObject) {
-			this.heightMap = (HeightMap)heightMapObject;
-			heightMapReceived = true;
+   void OnHeightMapReceived(object heightMapObject)
+   {
+      this.heightMap = (HeightMap)heightMapObject;
+      heightMapReceived = true;
 
-			UpdateTerrainChunk ();
-		}
+      UpdateTerrainChunk();
+   }
 
-        Vector2 viewerPositin{
-            get {
-                return new Vector2(viewer.position.x,viewer.position.z);
+   Vector2 viewerPositin
+   {
+      get
+      {
+         return new Vector2(viewer.position.x, viewer.position.z);
+      }
+   }
+
+   public void UpdateTerrainChunk()
+   {
+      if (heightMapReceived)
+      {
+         float viewerDstFromNearestEdge = Mathf.Sqrt(bounds.SqrDistance(viewerPositin));
+
+         bool wasVisible = IsVisible();
+         bool visible = viewerDstFromNearestEdge <= maxViewDst;
+
+         if (visible)
+         {
+            int lodIndex = 0;
+
+            for (int i = 0; i < detailLevels.Length - 1; i++)
+            {
+               if (viewerDstFromNearestEdge > detailLevels[i].visibleDstThreshold)
+               {
+                  lodIndex = i + 1;
+               }
+               else
+               {
+                  break;
+               }
             }
-        }
 
-		public void UpdateTerrainChunk() {
-			if (heightMapReceived) {
-				float viewerDstFromNearestEdge = Mathf.Sqrt (bounds.SqrDistance (viewerPositin));
+            if (lodIndex != previousLODIndex)
+            {
+               LODMesh lodMesh = lodMeshes[lodIndex];
+               if (lodMesh.hasMesh)
+               {
+                  previousLODIndex = lodIndex;
+                  meshFilter.mesh = lodMesh.mesh;
 
-				bool wasVisible = IsVisible();
-				bool visible = viewerDstFromNearestEdge <= maxViewDst;
+               }
+               else if (!lodMesh.hasRequestedMesh)
+               {
+                  lodMesh.RequestMesh(heightMap, meshSettings);
+               }
+            }
 
-				if (visible) {
-					int lodIndex = 0;
+         }
 
-					for (int i = 0; i < detailLevels.Length - 1; i++) {
-						if (viewerDstFromNearestEdge > detailLevels [i].visibleDstThreshold) {
-							lodIndex = i + 1;
-						} else {
-							break;
-						}
-					}
+         if (wasVisible != visible)
+         {
+            SetVisible(visible);
+            if (OnVisibilityChanged != null)
+            {
+               OnVisibilityChanged(this, visible);
+            }
+         }
+      }
+   }
 
-					if (lodIndex != previousLODIndex) {
-						LODMesh lodMesh = lodMeshes [lodIndex];
-						if (lodMesh.hasMesh) {
-							previousLODIndex = lodIndex;
-							meshFilter.mesh = lodMesh.mesh;
+   public void UpdateCollisionMesh()
+   {
+      if (!hesSetCollider)
+      {
+         float sqrDistaceFromViewerToEdge = bounds.SqrDistance(viewerPositin);
 
-						} else if (!lodMesh.hasRequestedMesh) {
-							lodMesh.RequestMesh (heightMap, meshSettings);
-						}
-					}
+         if (sqrDistaceFromViewerToEdge < detailLevels[collisionLODindex].sqrVisibleDstThreshold)
+         {
+            if (!lodMeshes[collisionLODindex].hasRequestedMesh)
+            {
+               lodMeshes[collisionLODindex].RequestMesh(heightMap, meshSettings);
+            }
+         }
 
-				}
+         if (sqrDistaceFromViewerToEdge < colliderGenerationDistanceThreshold * colliderGenerationDistanceThreshold)
+         {
+            if (lodMeshes[collisionLODindex].hasMesh)
+            {
+               meshCollider.sharedMesh = lodMeshes[collisionLODindex].mesh;
+               hesSetCollider = true;
+            }
+         }
+      }
+   }
 
-				if(wasVisible != visible){				
-					SetVisible (visible);
-                    if(OnVisibilityChanged != null){
-                        OnVisibilityChanged(this,visible);
-                    }
-				}
-			}
-		}
+   public void SetVisible(bool visible)
+   {
+      meshObject.SetActive(visible);
+   }
 
-		public void UpdateCollisionMesh(){
-			if(!hesSetCollider){
-				float sqrDistaceFromViewerToEdge = bounds.SqrDistance(viewerPositin);
-				
-				if(sqrDistaceFromViewerToEdge < detailLevels[collisionLODindex].sqrVisibleDstThreshold){
-					if(!lodMeshes[collisionLODindex].hasRequestedMesh){
-						lodMeshes[collisionLODindex].RequestMesh(heightMap, meshSettings);
-					}
-				}
+   public bool IsVisible()
+   {
+      return meshObject.activeSelf;
+   }
 
-				if(sqrDistaceFromViewerToEdge < colliderGenerationDistanceThreshold * colliderGenerationDistanceThreshold){
-					if(lodMeshes[collisionLODindex].hasMesh){
-						meshCollider.sharedMesh = lodMeshes[collisionLODindex].mesh;
-						hesSetCollider = true;
-					}
-				}
-			}
-		}
+   class LODMesh
+   {
 
-		public void SetVisible(bool visible) {
-			meshObject.SetActive (visible);
-		}
+      public Mesh mesh;
+      public bool hasRequestedMesh;
+      public bool hasMesh;
+      int lod;
+      public event System.Action updateCallback;
 
-		public bool IsVisible() {
-			return meshObject.activeSelf;
-		}
+      public LODMesh(int lod)
+      {
+         this.lod = lod;
+      }
 
-        class LODMesh {
+      void OnMeshDataReceived(object meshDataObject)
+      {
+         mesh = ((MeshDataEather)meshDataObject).CreateMesh();
+         hasMesh = true;
 
-		public Mesh mesh;
-		public bool hasRequestedMesh;
-		public bool hasMesh;
-		int lod;
-		public event System.Action updateCallback;
-		bool waterChunck;
+         updateCallback();
+      }
 
-		public LODMesh(int lod, bool waterChunck) {
-			this.lod = lod;
-			this.waterChunck = waterChunck;
-		}
+      public void RequestMesh(HeightMap heightMap, MeshSettings meshSettings)
+      {
+         hasRequestedMesh = true;
+         ThreadDataRequest.RequestData(() => MeshGeneratorEather.GenerateTerrainMesh(heightMap.values, meshSettings, lod), OnMeshDataReceived);
+      }
 
-		void OnMeshDataReceived(object meshDataObject) {
-			mesh = ((MeshData)meshDataObject).CreateMesh();
-			hasMesh = true;
+   }
 
-			updateCallback ();
-		}
-
-		public void RequestMesh(HeightMap heightMap, MeshSettings meshSettings) {
-			hasRequestedMesh = true;
-			ThreadDataRequest.RequestData(() => MeshGenerator.GenerateTerrenoMesh(heightMap.values,meshSettings, lod), OnMeshDataReceived);
-		}
-
-	}
-
-	}
+}

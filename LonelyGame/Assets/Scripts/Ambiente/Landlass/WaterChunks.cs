@@ -3,7 +3,7 @@ using UnityEngine.Rendering;
 
 public class WaterChunck {
 
-        public event System.Action<WaterChunck , bool> OnVisibilityChanged;
+      public event System.Action<WaterChunck , bool> OnVisibilityChanged;
 		public Vector2 coord;
 
 		GameObject meshObj;
@@ -24,7 +24,7 @@ public class WaterChunck {
 		HeightMapSettings heightMapSettings;
 		MeshSettings meshSettings;
         
-        Transform viewer;
+      Transform viewer;
 
 		public WaterChunck( Vector2 coord,HeightMapSettings heightMapSettings,MeshSettings meshSettings, LODInfo[] detailLevels,Transform viewer, Transform parent, Material material){
 			
@@ -44,13 +44,14 @@ public class WaterChunck {
 			meshFilter = meshObj.AddComponent<MeshFilter>();
 			meshRenderer.material = material;
 			meshObj.transform.parent = parent;
-			meshObj.transform.position = new Vector3(position.x,parent.position.y,position.y);				
+			meshObj.transform.position = new Vector3(position.x,parent.position.y,position.y);
+			meshObj.transform.localScale = new Vector3(meshObj.transform.localScale.x + 0.005f,1,meshObj.transform.localScale.z + 0.005f);		
 			meshRenderer.shadowCastingMode = ShadowCastingMode.Off;
 			SetVisible(false);
 
 			lODMeshes = new LODMesh[detailLevels.Length];
 			for (int i = 0; i < detailLevels.Length; i++) {
-				lODMeshes[i] = new LODMesh(detailLevels[i].lod, true);
+				lODMeshes[i] = new LODMesh(detailLevels[i].lod);
 				lODMeshes[i].updateCallback += UpdateWaterChunk;
 			}
 
@@ -59,7 +60,7 @@ public class WaterChunck {
 		}
 
         public void Load(){
-            ThreadDataRequest.RequestData(() => HeightMapGenerator.GenerateHeightMap(meshSettings.numVertsPerLine,meshSettings.numVertsPerLine,heightMapSettings,sampleCenter), OnHeightMapReceived);
+            ThreadDataRequest.RequestData(() => HeightMapGenerator.GenerateHeightMap(meshSettings.numVertsPerLineWater,meshSettings.numVertsPerLineWater,heightMapSettings,sampleCenter), OnHeightMapReceived);
         }
 
 		public void SetVisible(bool visible) {
@@ -122,22 +123,20 @@ public class WaterChunck {
 			}
 		}
 
-        class LODMesh {
+      class LODMesh {
 
 		public Mesh mesh;
 		public bool hasRequestedMesh;
 		public bool hasMesh;
 		int lod;
 		public event System.Action updateCallback;
-		bool waterChunck;
 
-		public LODMesh(int lod, bool waterChunck) {
+		public LODMesh(int lod) {
 			this.lod = lod;
-			this.waterChunck = waterChunck;
 		}
 
 		void OnMeshDataReceived(object meshDataObject) {
-			mesh = ((MeshData)meshDataObject).CreateMesh();
+			mesh = ((MeshDataWater)meshDataObject).CreateMesh();
 			hasMesh = true;
 
 			updateCallback ();
@@ -145,7 +144,7 @@ public class WaterChunck {
 
 		public void RequestMesh(HeightMap heightMap, MeshSettings meshSettings) {
 			hasRequestedMesh = true;
-			ThreadDataRequest.RequestData(() => MeshGenerator.GenerateWaterMesh(heightMap.values,meshSettings, lod), OnMeshDataReceived);
+			ThreadDataRequest.RequestData(() => MeshGeneratorWater.GenerateWaterMesh(heightMap.values,meshSettings, lod), OnMeshDataReceived);
 		}
 
 	}
