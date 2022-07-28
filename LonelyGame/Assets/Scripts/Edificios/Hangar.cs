@@ -37,7 +37,7 @@ public class Hangar : MonoBehaviour
     private void OnTriggerEnter(Collider other){
         
         if(!other.isTrigger){
-           if(other.GetComponentInParent<CharacterScript>() != null || other.GetComponentInParent<AviaoControl>() != null && other.GetComponentInParent<AviaoControl>().statos.inService == true){
+           if(other.GetComponentInParent<CharacterScript>() != null || other.GetComponentInParent<StatosVeiculo>() != null && other.GetComponentInParent<StatosVeiculo>().inService == true){
                 abreFexa = true;
             }
         }
@@ -46,7 +46,7 @@ public class Hangar : MonoBehaviour
     private void OnTriggerExit(Collider other) {
          
         if(!other.isTrigger){
-            if(other.GetComponentInParent<CharacterScript>() != null || other.GetComponentInParent<AviaoControl>() != null && other.GetComponentInParent<AviaoControl>().statos.inService == true){
+            if(other.GetComponentInParent<CharacterScript>() != null || other.GetComponentInParent<StatosVeiculo>() != null && other.GetComponentInParent<StatosVeiculo>().inService == true){
                 abreFexa = false;
             }
         }

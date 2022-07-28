@@ -45,24 +45,24 @@ public class Metraladora
     }
 
     public void Ponto50(bool atack , StatosVeiculo statos, bool underWater)
-    {    
+    {  
         if (!underWater){    
-        if (statos.bullets > 0){       
-            if(atack){       
-                AnimationStart();
-                if (tempo.CronometroPorMileseg(100)){
-                    FireBullet();
-                    statos.bullets -= 2;             
+            if (statos.bullets > 0){       
+                if(atack){       
+                    AnimationStart();
+                    if (tempo.CronometroPorMileseg(100)){
+                        FireBullet();
+                        statos.bullets -= 2;             
 
-                }                
-            }else{
-                AnimationStop();
+                    }                
+                }else{
+                    AnimationStop();
+                }
             }
-        }
-        else{
-            AnimationStop();
-            statos.bullets = 0;
-        }
+            else{
+                AnimationStop();
+                statos.bullets = 0;
+            }
         }
         
     }

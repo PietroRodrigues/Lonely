@@ -24,24 +24,22 @@ public class FisicaAviao
    Vector3 aerodinamica;
 
    private bool noChao = false;
-   StatosVeiculo statos;
+   StatosVeiculo statosVeiculo;
    Metraladora metralhadora;
    BuoyancyObject buoyancyObject;
-   Hud hud;
 
    bool maisPotencia;
    bool menosPotencia;
 
    public bool NoChao { get => noChao; set => noChao = value; }
 
-   public FisicaAviao(Rigidbody rb, StatosVeiculo statos, Metraladora metralhadora, FisicaUniversal fisicaUniversalPlano, BuoyancyObject buoyancyObject, Hud hud)
+   public FisicaAviao(Rigidbody rb, StatosVeiculo statosVeiculo, Metraladora metralhadora, FisicaUniversal fisicaUniversalPlano, BuoyancyObject buoyancyObject)
    {
       this.rb = rb;
-      this.statos = statos;
+      this.statosVeiculo = statosVeiculo;
       this.metralhadora = metralhadora;
       this.fisicaUniversalPlano = fisicaUniversalPlano;
       this.buoyancyObject = buoyancyObject;
-      this.hud = hud;
       NoChao = true;
 
    }
@@ -56,11 +54,11 @@ public class FisicaAviao
             {
                CharacterScript characterSeted = Camera.main.GetComponent<CamControler>().characterSeted;
 
-               bool VeiculoAtivado = characterSeted.statos.pilotandoVeiculo && characterSeted.statos.veiculo == rb.gameObject;
+               bool VeiculoAtivado = characterSeted.statosCharacter.pilotandoVeiculo && characterSeted.statosCharacter.veiculo == rb.gameObject;
 
                if (VeiculoAtivado)
                {
-                  if (characterSeted.statos.pilotandoVeiculo && characterSeted.statos.veiculo == rb.gameObject)
+                  if (characterSeted.statosCharacter.pilotandoVeiculo && characterSeted.statosCharacter.veiculo == rb.gameObject)
                   {
                      float r = Vector3.Distance(rb.transform.position, new Vector3(rb.transform.position.x, -500, rb.transform.position.z));
                      Fg = fisicaUniversalPlano.GravidadeUniversal(rb.mass, fisicaUniversalPlano.planetMass, r);
@@ -89,7 +87,7 @@ public class FisicaAviao
       this.maisPotencia = maisPotencia;
       this.menosPotencia = menosPotencia;
 
-      Potencia(hud.altura, vetorDir);
+      Potencia(statosVeiculo.altura, vetorDir);
 
    }
 
@@ -141,7 +139,6 @@ public class FisicaAviao
          }
 
       }else{
-         Debug.Log("entro");
          aceleration = 0;
          aAlvo = 0;
          potencia = 0;

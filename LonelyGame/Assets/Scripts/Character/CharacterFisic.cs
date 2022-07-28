@@ -173,7 +173,7 @@ public class CharacterFisic
         {
             if(interagirInput){
                 if(veiculoProximo != null){           
-                    foreach (Transform acento in veiculoProximo.GetComponent<AviaoControl>().acentos)
+                    foreach (Transform acento in veiculoProximo.GetComponent<StatosVeiculo>().acentos)
                     {
                         if (acento.childCount == 0)
                         {                      

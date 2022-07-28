@@ -19,7 +19,6 @@ public class BasicStatos
     public bool isGrounded;
     public bool armado;
 
-
     public BasicStatos(GameObject character, float hp,float shild , float sp){
 
         this.hp = hp;
@@ -32,8 +31,20 @@ public class BasicStatos
         this.speed = 0;
         this.sprintSpeed = speed * 2;
         this.isGrounded = false;
-        this.armado = false;
+        this.armado = false;        
         
+    }
+
+    public StatosVeiculo statosVeiculo{
+
+        get{
+            if(veiculo != null){
+                return veiculo.GetComponent<StatosVeiculo>();
+            }else{
+                return null;
+            }
+        }
+
     }
 
 }

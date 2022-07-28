@@ -5,37 +5,25 @@ using UnityEngine.UI;
 
 public class Hud : MonoBehaviour
 {
-    [Header("Components")]
-    [SerializeField] private CamControler CamControler = null;
-
     [Header("HUD Elements")]
-    [SerializeField] private RectTransform miraVeiculo = null;
-    [SerializeField] private RectTransform mousePos = null;    
-    [SerializeField] private Text km;
-    [SerializeField] private Text ft;
-    [SerializeField] private Text m;
-    [SerializeField] private Text bulletMunitionTxt;
-    [SerializeField] private Text bombsMunitionTxt;
-    [SerializeField] private RectTransform bar;
+    [SerializeField] private float speedTrasationUI = 1;
 
-    [HideInInspector] public int velocidade;
-    [HideInInspector] public int altura;
-    [HideInInspector] public int altitude;
-    
-    [HideInInspector] public Camera playerCam = null;
-    [SerializeField] public Transform aimTg = null;       
+    [SerializeField] public HudComponentes hudComponentes;
 
-    [SerializeField] private float aimDistance = 500f;
-
-    [SerializeField] private Transform mouseAim = null;
+    [HideInInspector] public Camera playerCam = null;   
 
     [HideInInspector] public bool cursorVisible;
 
-    StatosVeiculo statosVeiculo = null;
+    HudInventario hudInventario;
+    HudCharacter hudCharacter;
+    HudInVeiculo hudInVeiculo;
     
     private void Awake()
     {
-        playerCam = Camera.main;          
+        playerCam = Camera.main;
+        hudInventario = new HudInventario(hudComponentes);
+        hudCharacter = new HudCharacter(hudComponentes);
+        hudInVeiculo = new HudInVeiculo(hudComponentes);
     }
 
     private void Update()
@@ -44,13 +32,13 @@ public class Hud : MonoBehaviour
             cursorVisible = !cursorVisible;          
 
         if(cursorVisible)
-            Cursor.lockState = CursorLockMode.None;
+           Cursor.lockState = CursorLockMode.None;
         else
-            Cursor.lockState = CursorLockMode.Locked;
+           Cursor.lockState = CursorLockMode.Locked;
 
         Cursor.visible = cursorVisible;
            
-        if (CamControler == null || playerCam == null)
+        if (hudComponentes.camControler == null || playerCam == null)
             return;
             
         UpdateGraphics();
@@ -59,79 +47,66 @@ public class Hud : MonoBehaviour
 
     private void UpdateGraphics()
     {
+
+        if(hudComponentes.camControler.characterSeted != null){        
+            if(hudComponentes.camControler.characterSeted.statosCharacter.veiculo != null){         
                 
-        if(CamControler.characterSeted.statos.veiculo != null){         
-            
-            if(CamControler.characterSeted.statos.veiculo.GetComponent<AviaoControl>() != null)
-                statosVeiculo = CamControler.characterSeted.statos.veiculo.GetComponent<AviaoControl>().statos;                
+                hudInVeiculo.UpdateVeiclesGraphics(hudComponentes.camControler.characterSeted.statosCharacter.statosVeiculo);
 
-            miraVeiculo.gameObject.SetActive(false);
-            mousePos.gameObject.SetActive(true);
+            }else{
 
-            if(Input.GetKeyDown(KeyCode.K)){
-            statosVeiculo.hp -= 5;
-            statosVeiculo.shild -= 5;
+                hudCharacter.UpdateGraphicsCharacter(hudComponentes.camControler.characterSeted.statosCharacter);
+                
+                hudInventario.FlipWelpom(true,speedTrasationUI);
+                
+                hudInventario.OpenBeg(cursorVisible,speedTrasationUI);
+
             }
-
-            bar.Find("Life").GetComponent<Image>().fillAmount = (statosVeiculo.hp / statosVeiculo.hpMax);
-            bar.Find("Shild").GetComponent<Image>().fillAmount = (statosVeiculo.shild / statosVeiculo.shildMax);
-
-            bulletMunitionTxt.text = statosVeiculo.bullets.ToString();
-            bombsMunitionTxt.text = statosVeiculo.bombs.ToString();   
-
-            km.text = velocidade.ToString() + " km";
-            ft.text = altitude.ToString() + " ft"; 
-            m.text = altura.ToString() + " m"; 
-
-            bulletMunitionTxt.gameObject.SetActive(true);
-            bombsMunitionTxt.gameObject.SetActive(true);
-            km.gameObject.SetActive(true);
-            ft.gameObject.SetActive(true);
-            m.gameObject.SetActive(true);
-                       
-
-            if (miraVeiculo != null)
-            {
-                miraVeiculo.position = playerCam.WorldToScreenPoint(MiraVeiculo);
-                miraVeiculo.gameObject.SetActive(miraVeiculo.position.z > 1f);
-            }
-
-            if (mousePos != null)
-            {
-                mousePos.position = playerCam.WorldToScreenPoint(MouseAimPos);
-                mousePos.gameObject.SetActive(mousePos.position.z > 1);
-            }
-
-        }else{
-
-            miraVeiculo.gameObject.SetActive(false);
-            mousePos.gameObject.SetActive(CamControler.characterSeted.statos.armado);         
-
-            bar.Find("Life").GetComponent<Image>().fillAmount = CamControler.characterSeted.statos.hp / CamControler.characterSeted.statos.hpMax;
-            
-            bar.Find("Shild").GetComponent<Image>().fillAmount = CamControler.characterSeted.statos.shild / CamControler.characterSeted.statos.shildMax;
-
-            bulletMunitionTxt.gameObject.SetActive(false);
-            bombsMunitionTxt.gameObject.SetActive(false);            
-            km.gameObject.SetActive(false);
-            ft.gameObject.SetActive(false);
-            m.gameObject.SetActive(false);
-
-            bulletMunitionTxt.text = "0";
-            bombsMunitionTxt.text = "0";
-            km.text = "0 km";
-            ft.text = "0 ft";
-            m.text = "0 m";
         }
     }
+        
+}
+
+
+[System.Serializable]
+public struct HudComponentes{
+
+    public float aimDistance;
+
+    public CamControler camControler;
+    public Transform canvasTranform;
+    public Transform mouseAim;
+
+    public RectTransform miraVeiculo;
+    public RectTransform mousePos;
+
+    public RectTransform bar;
+
+    public RectTransform welponsHud;
+    [HideInInspector] public Vector2 scaleWelponsBegOpen;
+    [HideInInspector] public Vector2 scaleWelponsBegClosed;
+
+    public RectTransform bag;
+    public RectTransform begPosOpen;
+    [HideInInspector] public  Vector2 begPosClosed;
+
+    [HideInInspector] public bool begOpen;
+    [HideInInspector] public int indcWelpom;
+    
+    public Text bulletMunitionTxt;
+    public Text bombsMunitionTxt;
+
+    public Text km;
+    public Text ft;
+    public Text m;
 
     public Vector3 MiraVeiculo
     {
         get
         {
-            return playerCam.GetComponent<CamControler>().characterSeted.statos.veiculo == null
-            ? transform.forward * aimDistance
-            : (playerCam.GetComponent<CamControler>().characterSeted.statos.veiculo.transform.forward * aimDistance) + playerCam.GetComponent<CamControler>().characterSeted.statos.veiculo.transform.position;
+            return camControler.characterSeted.statosCharacter.veiculo == null
+            ? canvasTranform.forward * aimDistance
+            : (camControler.characterSeted.statosCharacter.veiculo.transform.forward * aimDistance) + camControler.characterSeted.statosCharacter.veiculo.transform.position;
         }
     }
     
@@ -145,9 +120,10 @@ public class Hud : MonoBehaviour
             }
             else
             {
-                return transform.forward * aimDistance;
+                return canvasTranform.forward * aimDistance;
             }
         }
     }
-        
+
 }
+

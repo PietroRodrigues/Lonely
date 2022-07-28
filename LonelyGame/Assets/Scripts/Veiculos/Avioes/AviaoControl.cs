@@ -16,13 +16,7 @@ public class AviaoControl : MonoBehaviour
     Hud hud;
     CharacterScript characterSeted;
 
-    [HideInInspector]
-    public StatosVeiculo statos = null;
-
-    [SerializeField] private int Life;
-    [SerializeField] private int Shild;
-    [SerializeField] private int bulletMunition;
-    [SerializeField] private int bombsMunition;
+    [HideInInspector]public StatosVeiculo statosVeiculo;
 
     [Header("Componentes de Armas")]
     [SerializeField] private Transform[] metralhadoras = null;
@@ -43,10 +37,6 @@ public class AviaoControl : MonoBehaviour
     
     [Header("Rodas")]
     [SerializeField] private WheelCollider[] rodas = null;
-
-    [Header("Componentes de Interação")]
-    [SerializeField] public Transform[] acentos = null;
-    [SerializeField] public Transform saida = null;
 
     [Header("Direção do aviao")]
 
@@ -90,12 +80,12 @@ public class AviaoControl : MonoBehaviour
     private void Start() {
 
         hud = FindObjectOfType<Hud>();
+        statosVeiculo = GetComponent<StatosVeiculo>();
         fisicaUniversalPlano = FindObjectOfType<FisicaUniversal>();
-        statos = new StatosVeiculo(Life,Shild,bulletMunition,bombsMunition);
         metralhadora = new Metraladora(metralhadoras, bullet, bulletsInBox);
         Flaps = new FlapsScript(flapsTraz, flapsfront, flapRabeta);
         buoyancyObject = GetComponent<BuoyancyObject>();          
-        fisicaAviao = new FisicaAviao(rigid, statos, metralhadora, fisicaUniversalPlano,buoyancyObject,hud);
+        fisicaAviao = new FisicaAviao(rigid, statosVeiculo, metralhadora, fisicaUniversalPlano,buoyancyObject);
         motor = new Motor(elice, fisicaAviao);          
         particlesControl = new ParticlesControler(asaParticles, motorParticles);
         Collisores colisoresAviao = gameObject.AddComponent<Collisores>() as Collisores;
@@ -106,15 +96,18 @@ public class AviaoControl : MonoBehaviour
     private void Update() {
 
         if(hud == null){
-            Debug.LogWarning("nenhum HUD encontradono no veiculo " + this.gameObject.name);
-        return;
+            return;
         }
 
-        characterSeted = hud.playerCam.GetComponent<CamControler>().characterSeted;
+        if(hud.hudComponentes.camControler.characterSeted == null){
+             return;
+        }
 
-        if (characterSeted.statos.pilotandoVeiculo && characterSeted.statos.veiculo == this.gameObject)
+        characterSeted = hud.hudComponentes.camControler.characterSeted;
+
+        if (characterSeted.statosCharacter.pilotandoVeiculo && characterSeted.statosCharacter.veiculo == this.gameObject)
         {   
-            statos.inService = true;
+            statosVeiculo.inService = true;
 
             horizontalOverride = false;
             verticalOverride = false;
@@ -125,7 +118,13 @@ public class AviaoControl : MonoBehaviour
             bool menosPotencia = JoystickMap.Btn()  == "X" || Input.GetKey(KeyCode.LeftControl);
             
             fisicaAviao.Profundor(maisPotencia,menosPotencia, vetorDir.position);
-            metralhadora.Ponto50(Input.GetMouseButton(0), statos,!buoyancyObject.underWater);
+            metralhadora.Ponto50(Input.GetMouseButton(0), statosVeiculo,buoyancyObject.underWater);
+            metralhadora.SpeedBody(fisicaAviao.aceleration);
+
+            if (JoystickMap.Btn() == "Y" || Input.GetKey(KeyCode.E))
+            {
+                ExitVeiculo();
+            }
 
             if (Mathf.Abs(inputHorizontal) > .25f)
             {
@@ -148,8 +147,8 @@ public class AviaoControl : MonoBehaviour
             float autoPitch = 0f;
             float autoRoll = 0f;
 
-            if (hud.MouseAimPos != null)
-                RunAutopilot(hud.MouseAimPos, out autoYaw, out autoPitch, out autoRoll);
+            if (hud.hudComponentes.MouseAimPos != null)
+                RunAutopilot(hud.hudComponentes.MouseAimPos, out autoYaw, out autoPitch, out autoRoll);
             
             yaw = (verticalOverride) ? 0 : autoYaw;
             pitch = (verticalOverride) ? ((inputVertical >= 0.5f)? 0.5f : inputVertical) : autoPitch;
@@ -164,16 +163,9 @@ public class AviaoControl : MonoBehaviour
                 roll = 0;
             }
             
-
-            if (JoystickMap.Btn() == "Y" || Input.GetKey(KeyCode.F))
-            {
-                ExitVeiculo();
-            }
-
-            metralhadora.SpeedBody(fisicaAviao.aceleration);
             
         }else{
-            statos.inService = false;
+            statosVeiculo.inService = false;
             metralhadora.AnimationStop();
         }
 
@@ -188,14 +180,14 @@ public class AviaoControl : MonoBehaviour
 
         if (deleySaida >= 2)
         {                       
-            characterSeted.statos.pilotandoVeiculo = false;
-            characterSeted.statos.veiculo = null;
-            characterSeted.statos.character.GetComponent<SphereCollider>().enabled = true;
-            characterSeted.statos.character.GetComponent<Rigidbody>().isKinematic = false;
-            characterSeted.statos.character.GetComponentInChildren<CapsuleCollider>().enabled = true;
-            characterSeted.statos.character.transform.SetParent(null);
-            characterSeted.statos.character.transform.localPosition = saida.position;
-            characterSeted.statos.character.transform.localRotation = Quaternion.Euler(Vector3.zero); 
+            characterSeted.statosCharacter.pilotandoVeiculo = false;
+            characterSeted.statosCharacter.veiculo = null;
+            characterSeted.statosCharacter.character.GetComponent<SphereCollider>().enabled = true;
+            characterSeted.statosCharacter.character.GetComponent<Rigidbody>().isKinematic = false;
+            characterSeted.statosCharacter.character.GetComponentInChildren<CapsuleCollider>().enabled = true;
+            characterSeted.statosCharacter.character.transform.SetParent(null);
+            characterSeted.statosCharacter.character.transform.localPosition =  statosVeiculo.saida.position;
+            characterSeted.statosCharacter.character.transform.localRotation = Quaternion.Euler(Vector3.zero); 
             deleySaida = 0;
 
         }
@@ -251,7 +243,7 @@ public class AviaoControl : MonoBehaviour
             if(!buoyancyObject.underWater)           
                 Flaps.FlapsControler(pitchFlaps,yaw,rollFlaps);
                 
-            particlesControl.AtivaParticulas(statos.hp, fisicaAviao.aceleration,pitch, buoyancyObject.underWater);
+            particlesControl.AtivaParticulas(statosVeiculo.hp, fisicaAviao.aceleration,pitch, buoyancyObject.underWater);
 
             if (rodas[0].isGrounded && rodas[1].isGrounded && rodas[2].isGrounded)
                 fisicaAviao.NoChao = true;
@@ -270,8 +262,8 @@ public class AviaoControl : MonoBehaviour
             float altitude = Vector3.Distance(transform.position, new Vector3(transform.position.x, 0, transform.position.z)) + 2;
 
             if(characterSeted != null){
-                if (characterSeted.statos.pilotandoVeiculo && characterSeted.statos.veiculo == this.gameObject)
-                    hud.altitude = (int)altitude;
+                if (characterSeted.statosCharacter.pilotandoVeiculo && characterSeted.statosCharacter.veiculo == this.gameObject)
+                    statosVeiculo.altitude = (int)altitude;
             }
 
             RaycastHit hit;
@@ -285,8 +277,8 @@ public class AviaoControl : MonoBehaviour
                 float altura = Vector3.Distance(transform.position, hit.point);
                 
                 if(characterSeted != null){
-                    if (characterSeted.statos.pilotandoVeiculo && characterSeted.statos.veiculo == this.gameObject)
-                        hud.altura = (int)altura;
+                    if (characterSeted.statosCharacter.pilotandoVeiculo && characterSeted.statosCharacter.veiculo == this.gameObject)
+                        statosVeiculo.altura = (int)altura;
                 }                
 
             }
@@ -315,7 +307,7 @@ public class AviaoControl : MonoBehaviour
 
                 if(buoyancyObject.difference < -10){
                     if(characterSeted != null){
-                        if (characterSeted.statos.pilotandoVeiculo && characterSeted.statos.veiculo == this.gameObject)
+                        if (characterSeted.statosCharacter.pilotandoVeiculo && characterSeted.statosCharacter.veiculo == this.gameObject)
                             ExitVeiculo();
                     }
                 }
@@ -323,8 +315,8 @@ public class AviaoControl : MonoBehaviour
             
 
             if(characterSeted != null){
-                if (characterSeted.statos.pilotandoVeiculo && characterSeted.statos.veiculo == this.gameObject)
-                    hud.velocidade = (int)fisicaAviao.aceleration;
+                if (characterSeted.statosCharacter.pilotandoVeiculo && characterSeted.statosCharacter.veiculo == this.gameObject)
+                    statosVeiculo.velocidade = (int)fisicaAviao.aceleration;
             }
             
             

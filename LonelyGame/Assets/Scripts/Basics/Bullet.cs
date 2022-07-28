@@ -18,18 +18,18 @@ public class Bullet : MonoBehaviour
 
         if (!collision.collider.isTrigger)
         {
-            if(collision.collider.gameObject.GetComponentInParent<AviaoControl>() != null){
-                if(collision.collider.gameObject.GetComponentInParent<AviaoControl>().statos.shild > 0){
-                    collision.collider.gameObject.GetComponentInParent<AviaoControl>().statos.shild -= 5;
-                    if(collision.collider.gameObject.GetComponentInParent<AviaoControl>().statos.shild < 0)
-                    collision.collider.gameObject.GetComponentInParent<AviaoControl>().statos.shild = 0;
+            if(collision.collider.gameObject.GetComponentInParent<StatosVeiculo>() != null){
+                if(collision.collider.gameObject.GetComponentInParent<StatosVeiculo>().shild > 0){
+                    collision.collider.gameObject.GetComponentInParent<StatosVeiculo>().shild -= 5;
+                    if(collision.collider.gameObject.GetComponentInParent<StatosVeiculo>().shild < 0)
+                    collision.collider.gameObject.GetComponentInParent<StatosVeiculo>().shild = 0;
 
-                }else if(collision.collider.gameObject.GetComponentInParent<AviaoControl>().statos.hp > 0){
+                }else if(collision.collider.gameObject.GetComponentInParent<StatosVeiculo>().hp > 0){
 
-                    collision.collider.gameObject.GetComponentInParent<AviaoControl>().statos.hp -= 10;
+                    collision.collider.gameObject.GetComponentInParent<StatosVeiculo>().hp -= 10;
 
-                    if(collision.collider.gameObject.GetComponentInParent<AviaoControl>().statos.hp < 0)
-                    collision.collider.gameObject.GetComponentInParent<AviaoControl>().statos.hp = 0;
+                    if(collision.collider.gameObject.GetComponentInParent<StatosVeiculo>().hp < 0)
+                    collision.collider.gameObject.GetComponentInParent<StatosVeiculo>().hp = 0;
 
                 }               
 

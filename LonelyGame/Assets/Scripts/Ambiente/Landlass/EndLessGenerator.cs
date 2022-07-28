@@ -155,7 +155,7 @@ public class EndLessGenerator : MonoBehaviour
 }
 
 [System.Serializable]
-	public struct LODInfo {
+public struct LODInfo {
 	[Range(0,MeshSettings.numSupportedLODs-1)]
 	public int lod;
 	public float visibleDstThreshold;

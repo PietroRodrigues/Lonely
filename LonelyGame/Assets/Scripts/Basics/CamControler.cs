@@ -112,7 +112,7 @@ public class CamControler : MonoBehaviour
 
     float CamPan(bool estadoCharacter){
 
-        if(characterSeted.statos.armado){
+        if(characterSeted.statosCharacter.armado){
 
             if(!estadoCharacter)
                 camPan = Mathf.MoveTowards(camPan,camPanCx,(SpeedCamSwith/4) * Time.deltaTime);
@@ -128,12 +128,16 @@ public class CamControler : MonoBehaviour
 
     Vector3 CamPos(){
 
-        bool characterPilotando = characterSeted.statos.pilotandoVeiculo;
+        if(characterSeted == null){
+            return Vector3.zero;
+        }            
+
+        bool characterPilotando = characterSeted.statosCharacter.pilotandoVeiculo;
 
         if(!characterPilotando){
             tgCam = characterSeted.TargetCamFoco.position;
         }else{
-            tgCam = characterSeted.statos.veiculo.GetComponent<ObjCameraSetings>().TgCam.position;
+            tgCam = characterSeted.statosCharacter.veiculo.GetComponent<ObjCameraSetings>().TgCam.position;
         }
 
         Vector3 distance =  transform.forward * CamDistance(characterPilotando);
@@ -177,21 +181,23 @@ public class CamControler : MonoBehaviour
 
         for (int i = 0; i < characterInWord.Length; i++)
         {
-            if(characterInWord[i].GetComponent<CharacterScript>() != null){
-                if(characterInWord[i] != null || characterInWord[i].activeSelf){
+            if(characterInWord[i].gameObject.activeSelf){
+                if(characterInWord[i].GetComponent<CharacterScript>() != null){
+                    if(characterInWord[i] != null || characterInWord[i].activeSelf){
 
-                    if(indc == i){
-                        characterSeted = characterInWord[i].GetComponent<CharacterScript>();
-                        characterSeted.statos.inControler = true;
+                        if(indc == i){
+                            characterSeted = characterInWord[i].GetComponent<CharacterScript>();
+                            characterSeted.statosCharacter.inControler = true;
 
-                        foreach (GameObject character in characterInWord)
-                        {   
-                            if(character != characterSeted.gameObject)
-                                character.GetComponent<CharacterScript>().statos.inControler = false;                        
+                            foreach (GameObject character in characterInWord)
+                            {   
+                                if(character != characterSeted.gameObject)
+                                    character.GetComponent<CharacterScript>().statosCharacter.inControler = false;                        
+                            }
+
                         }
 
                     }
-
                 }
             }
 

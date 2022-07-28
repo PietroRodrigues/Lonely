@@ -37,7 +37,7 @@ public class CharacterScript : MonoBehaviour
     CapsuleCollider capsule;
     Hud hud;
     Inventario inventario;
-    [HideInInspector] public BasicStatos statos;
+    [HideInInspector] public BasicStatos statosCharacter;
     CharacterFisic characterFisic;
     AnimationCharacter animCharacter;
     Wellpons wellpons;
@@ -64,22 +64,22 @@ public class CharacterScript : MonoBehaviour
         rb = transform.GetComponent<Rigidbody>();
         capsule = GetComponentInChildren<CapsuleCollider>();
         inventario = new Inventario();
-        statos = new BasicStatos(this.gameObject,hp,shild,sp);
-        characterFisic = new CharacterFisic(rb,capsule,statos,100,bonesAim);
+        statosCharacter = new BasicStatos(this.gameObject,hp,shild,sp);
+        characterFisic = new CharacterFisic(rb,capsule,statosCharacter,100,bonesAim);
                 
     }
 
     void Start(){
 
         hud = FindObjectOfType<Hud>();
-        animCharacter = new AnimationCharacter(statos,GetComponentInChildren<Animator>(),bonesAim,iKConstraint);
+        animCharacter = new AnimationCharacter(statosCharacter,GetComponentInChildren<Animator>(),bonesAim,iKConstraint);
                 
     }
     
 
     void Update(){
 
-        if(statos.inControler && !hud.cursorVisible && !statos.pilotandoVeiculo){
+        if(statosCharacter.inControler && !hud.cursorVisible && !statosCharacter.pilotandoVeiculo){
             xInput = Input.GetAxisRaw("Horizontal");
             zInput = Input.GetAxisRaw("Vertical");
             xMause = Input.GetAxis("Mouse X");
@@ -127,10 +127,10 @@ public class CharacterScript : MonoBehaviour
         }
 
         //wellpons.BulletReturn(transform.position);
-        animCharacter.BonesControler(statos,fire,foco,characterFisic.CheckWall(checkWall.position,checkWallSize));
+        animCharacter.BonesControler(statosCharacter,fire,foco,characterFisic.CheckWall(checkWall.position,checkWallSize));
         characterFisic.Fire(fire,1,150,characterFisic.CheckWall(checkWall.position,checkWallSize));
         characterFisic.EntrarVeiculo(interagirInput,veiculoProximo);
-        characterFisic.MoveSetVars(xInput,zInput,statos.speed,agaicharInput,agaicharInput,correrInput);
+        characterFisic.MoveSetVars(xInput,zInput,statosCharacter.speed,agaicharInput,agaicharInput,correrInput);
 
 
     }
@@ -161,7 +161,7 @@ public class CharacterScript : MonoBehaviour
     
     private void OnTriggerStay(Collider other) {
       
-        if(other.transform.root.GetComponent<AviaoControl>() != null){
+        if(other.transform.root.GetComponent<StatosVeiculo>() != null){
             
             veiculoProximo = other.transform.root.gameObject;
             
@@ -170,7 +170,7 @@ public class CharacterScript : MonoBehaviour
 
     private void OnTriggerExit(Collider other) {        
         
-        if(other.transform.root.GetComponent<AviaoControl>() != null){
+        if(other.transform.root.GetComponent<StatosVeiculo>() != null){
 
             veiculoProximo = null;
         }

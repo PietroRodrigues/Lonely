@@ -2,8 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class StatosVeiculo
+public class StatosVeiculo : MonoBehaviour
 {
+    public enum TipoVeiculo { Carro, Aviao, Barco, Robo, Moto, Elecoptero, NaveAlienigena , FogueteEspacial, Drone, tanque, Caminhao, Trator }
+    public TipoVeiculo tipoVeiculo;
+
     public float hp;
     public float shild;
     public float hpMax;
@@ -11,15 +14,15 @@ public class StatosVeiculo
 
     public int bullets;
     public int bombs;
-    public bool inService;
+    [HideInInspector]public bool inService;
 
-   public StatosVeiculo(float hp,float shild, int bullets, int bombs)
-    {
-        this.hp = hp;
-        this.hpMax = hp;
-        this.shildMax = shild;
-        this.shild = shild;
-        this.bullets = bullets;
-        this.bombs = bombs;
-    }
+    [HideInInspector]public int velocidade;
+    [HideInInspector]public int altura;
+    [HideInInspector]public int altitude;
+
+    [Header("Componentes de Interação")]
+    [SerializeField] public Transform[] acentos = null;
+    [SerializeField] public Transform saida = null;
+
+
 }
