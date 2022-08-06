@@ -57,7 +57,7 @@ public class Hud : MonoBehaviour
 
                 hudCharacter.UpdateGraphicsCharacter(hudComponentes.camControler.characterSeted.statosCharacter);
                 
-                hudInventario.FlipWelpom(true,speedTrasationUI);
+                hudInventario.FlipWelpom(hudComponentes.camControler.characterSeted.GetComponent<CharacterScript>().inputs.armado,speedTrasationUI);
                 
                 hudInventario.OpenBeg(cursorVisible,speedTrasationUI);
 

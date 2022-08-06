@@ -46,17 +46,7 @@ public class CharacterScript : MonoBehaviour
     
 
     //Inputs 
-    float xInput;
-    float zInput;
-    float xMause;
-    float yMause;
-    bool interagirInput;
-    bool jumpInput;
-    bool agaicharInput;
-    bool correrInput;
-    bool foco;
-    bool fire;
-    bool reload;
+    public InputsVar inputs;
 
     
     void Awake(){
@@ -80,36 +70,40 @@ public class CharacterScript : MonoBehaviour
     void Update(){
 
         if(statosCharacter.inControler && !hud.cursorVisible && !statosCharacter.pilotandoVeiculo){
-            xInput = Input.GetAxisRaw("Horizontal");
-            zInput = Input.GetAxisRaw("Vertical");
-            xMause = Input.GetAxis("Mouse X");
-            yMause = Input.GetAxis("Mouse Y");
-            jumpInput =  Input.GetKey(KeyCode.Space);
-            reload = Input.GetKey(KeyCode.R);            
-            correrInput =  Input.GetKey(KeyCode.LeftShift);     
-            foco = Input.GetMouseButton(1);
-            fire = Input.GetMouseButton(0);
+            inputs.xInput = Input.GetAxisRaw("Horizontal");
+            inputs.zInput = Input.GetAxisRaw("Vertical");
+            inputs.xMause = Input.GetAxis("Mouse X");
+            inputs.yMause = Input.GetAxis("Mouse Y");
+            inputs.jumpInput =  Input.GetKey(KeyCode.Space);
+            inputs.reload = Input.GetKey(KeyCode.R);            
+            inputs.correrInput =  Input.GetKey(KeyCode.LeftShift);     
+            inputs.foco = Input.GetMouseButton(1);
+            inputs.fire = Input.GetMouseButton(0);
 
             if(Input.GetKeyDown(KeyCode.E))
-                interagirInput = true;
+                inputs.interagirInput = true;
             else if(Input.GetKeyUp(KeyCode.E))
-                interagirInput = false;
+                inputs.interagirInput = false;
 
-            if(Input.GetKeyDown(KeyCode.LeftControl)) agaicharInput = !agaicharInput;
-            if(correrInput) agaicharInput = false;
-            if(agaicharInput && jumpInput){
-                agaicharInput = false;
-                jumpInput = false;
+            if(Input.GetKeyDown(KeyCode.LeftControl)) inputs.agaicharInput = !inputs.agaicharInput;
+            
+            if(Input.GetKeyDown(KeyCode.X)) inputs.armado = !inputs.armado;
+
+            if(inputs.correrInput) inputs.agaicharInput = false;
+            if(inputs.agaicharInput && inputs.jumpInput){
+                inputs.agaicharInput = false;
+                inputs.jumpInput = false;
             }
+
         }else{
 
-            xInput = 0;
-            zInput = 0;
-            jumpInput =  false;            
-            correrInput =  false;     
-            foco = false;
-            agaicharInput = false;
-            interagirInput = false;         
+            inputs.xInput = 0;
+            inputs.zInput = 0;
+            inputs.jumpInput =  false;            
+            inputs.correrInput =  false;     
+            inputs.foco = false;
+            inputs.agaicharInput = false;
+            inputs.interagirInput = false;         
             
         }
 
@@ -119,18 +113,14 @@ public class CharacterScript : MonoBehaviour
         bool see = Physics.Raycast(ray.origin, ray.direction,out hit, 10,1 << 6,QueryTriggerInteraction.Collide);
         
         if(see){
-            inventario.GetDrop(interagirInput, hit.collider.gameObject,transform,Coldrins);
-            Debug.DrawRay(ray.origin,ray.direction * hit.distance, Color.green);
-            
-        }else{
-            Debug.DrawRay(ray.origin,ray.direction * 10, Color.red);
+            inventario.GetDrop(inputs.interagirInput, hit.collider.gameObject,transform,Coldrins);   
         }
 
         //wellpons.BulletReturn(transform.position);
-        animCharacter.BonesControler(statosCharacter,fire,foco,characterFisic.CheckWall(checkWall.position,checkWallSize));
-        characterFisic.Fire(fire,1,150,characterFisic.CheckWall(checkWall.position,checkWallSize));
-        characterFisic.EntrarVeiculo(interagirInput,veiculoProximo);
-        characterFisic.MoveSetVars(xInput,zInput,statosCharacter.speed,agaicharInput,agaicharInput,correrInput);
+        animCharacter.BonesControler(statosCharacter,inputs.fire,inputs.foco,characterFisic.CheckWall(checkWall.position,checkWallSize));
+        characterFisic.Fire(inputs.fire,1,150,characterFisic.CheckWall(checkWall.position,checkWallSize));
+        characterFisic.EntrarVeiculo(inputs.interagirInput,veiculoProximo);
+        characterFisic.MoveSetVars(inputs.xInput,inputs.zInput,statosCharacter.speed,inputs.agaicharInput,inputs.agaicharInput,inputs.correrInput);
 
 
     }
@@ -138,14 +128,14 @@ public class CharacterScript : MonoBehaviour
     void FixedUpdate(){       
 
         characterFisic.Movimentation();   
-        characterFisic.jump(jumpInput,jumpforce,GrondCheckPos,GrondCheckSize,animCharacter);
+        characterFisic.jump(inputs.jumpInput,jumpforce,GrondCheckPos,GrondCheckSize,animCharacter);
 
     }
 
     private void LateUpdate() {
 
-        animCharacter.Mover(xInput,zInput);        
-        animCharacter.Reload(reload);        
+        animCharacter.Mover(inputs.xInput,inputs.zInput);        
+        animCharacter.Reload(inputs.reload);        
 
     }
 
@@ -177,4 +167,19 @@ public class CharacterScript : MonoBehaviour
 
     }
 
+}
+
+public struct InputsVar{
+   public float xInput;
+   public float zInput;
+   public float xMause;
+   public float yMause;
+   public bool interagirInput;
+   public bool jumpInput;
+   public bool agaicharInput;
+   public bool armado;
+   public bool correrInput;
+   public bool foco;
+   public bool fire;
+   public bool reload;
 }

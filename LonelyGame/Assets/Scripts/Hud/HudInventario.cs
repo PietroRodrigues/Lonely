@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class HudInventario
 {
@@ -27,8 +28,8 @@ public class HudInventario
     }
 
     public void OpenBeg(bool openInvetare , float speedTansition){
-
-        hud.bag.position = Vector2.MoveTowards(hud.bag.position,(openInvetare)? new Vector2(hud.begPosOpen.position.x,hud.begPosOpen.position.y):hud.begPosClosed, (speedTansition + 5000) * Time.deltaTime);
+        
+        hud.bag.gameObject.SetActive(openInvetare);
         
         hud.welponsHud.localScale = Vector2.MoveTowards(hud.welponsHud.localScale, (openInvetare)?hud.scaleWelponsBegOpen:hud.scaleWelponsBegClosed , speedTansition * Time.deltaTime);
 
@@ -42,7 +43,7 @@ public class HudInventario
 
             if(Input.mouseScrollDelta.y != 0){
         
-            hud.indcWelpom += (Input.mouseScrollDelta.y > 0) ? 1 : -1;
+                hud.indcWelpom += (Input.mouseScrollDelta.y > 0) ? 1 : -1;
 
             }
 
@@ -55,8 +56,9 @@ public class HudInventario
 
             for (int i = 0; i < armasEquipadas.Length; i++)
             {
-                armasEquipadas[i].localScale = Vector2.MoveTowards( armasEquipadas[i].localScale, (i == hud.indcWelpom)? new Vector3(1.4f,1.4f,1.4f) : Vector3.one ,speedTansition * Time.deltaTime);
+                armasEquipadas[i].localScale = Vector2.MoveTowards(armasEquipadas[i].localScale, (i == hud.indcWelpom)? new Vector3(1.4f,1.4f,1.4f) : Vector3.one ,speedTansition * Time.deltaTime);
             }
+            
            
         }else{
             for (int i = 0; i < armasEquipadas.Length; i++)

@@ -33,11 +33,12 @@ public static class HeightMapGenerator
 }
 
 public struct HeightMap {
+
 	public readonly float[,] values;
 	public readonly float minValue;
 	public readonly float maxValue;
 
-	public HeightMap (float[,] values, float minValue, float maxValue)
+	public HeightMap (float[,] values, float minValue, float maxValue) : this()
 	{
 		this.values = values;
 		this.minValue = minValue;

@@ -601,7 +601,7 @@ PlayerSettings:
   webGLThreadsSupport: 0
   webGLDecompressionFallback: 0
   scriptingDefineSymbols:
-    1: MAPMAGIC2;MM_NATIVE
+    1: MAPMAGIC2;MM_NATIVE;FISHNET
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:
