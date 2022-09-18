@@ -4,7 +4,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 public class Hud : MonoBehaviour
-{
+{    
+    Mathf img; 
+
     [Header("HUD Elements")]
     [SerializeField] private float speedTrasationUI = 1;
 
@@ -58,8 +60,14 @@ public class Hud : MonoBehaviour
                 hudCharacter.UpdateGraphicsCharacter(hudComponentes.camControler.characterSeted.statosCharacter);
                 
                 hudInventario.FlipWelpom(hudComponentes.camControler.characterSeted.GetComponent<CharacterScript>().inputs.armado,speedTrasationUI);
+
+                if(Input.GetKeyDown(KeyCode.J)){
+                    hudComponentes.camControler.characterSeted.statosCharacter.inventario.bag["Munição Pesada"].amont--;
+                }
                 
+                hudInventario.AttInventarioHud(hudComponentes.camControler.characterSeted.statosCharacter.inventario);
                 hudInventario.OpenBeg(cursorVisible,speedTrasationUI);
+
 
             }
         }
@@ -100,6 +108,12 @@ public struct HudComponentes{
     public Text ft;
     public Text m;
 
+    public RectTransform conteudo;
+    public GameObject itemViewer;
+    public Sprite[] raridadesImag;
+
+    public ItemImg[] itemImg;
+
     public Vector3 MiraVeiculo
     {
         get
@@ -126,4 +140,12 @@ public struct HudComponentes{
     }
 
 }
+
+[System.Serializable]
+public struct ItemImg{
+
+    public string nome;
+    public Sprite img;    
+}
+
 

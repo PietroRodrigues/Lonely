@@ -18,8 +18,9 @@ public class BasicStatos
     public float sprintSpeed;
     public bool isGrounded;
     public bool armado;
+    public Inventario inventario;
 
-    public BasicStatos(GameObject character, float hp,float shild , float sp){
+    public BasicStatos(GameObject character, float hp,float shild , float sp, Inventario inventario){
 
         this.hp = hp;
         this.shild = shild;
@@ -31,7 +32,8 @@ public class BasicStatos
         this.speed = 0;
         this.sprintSpeed = speed * 2;
         this.isGrounded = false;
-        this.armado = false;        
+        this.armado = false;
+        this.inventario = inventario;     
         
     }
 

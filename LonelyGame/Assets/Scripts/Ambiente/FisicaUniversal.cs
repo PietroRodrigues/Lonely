@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class FisicaUniversal : MonoBehaviour
@@ -12,7 +10,7 @@ public class FisicaUniversal : MonoBehaviour
     
     public double Fg = 0;
 
-    GameObject[] rbs;
+    GameObject[] rbs ;
 
     // Start is called before the first frame update
     void Start()

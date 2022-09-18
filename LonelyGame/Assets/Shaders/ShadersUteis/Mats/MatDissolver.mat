@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: MatDissolver
+  m_Shader: {fileID: -6465566751694194690, guid: 721cff9cc5a21be47a3012f97b1aac5a, type: 3}
+  m_ShaderKeywords: 
+  m_LightmapFlags: 2
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - Texture2D_8610be022c3649c298abcb60df9a331e:
+        m_Texture: {fileID: 2800000, guid: d4504b69e347974499af6bbb64abbf85, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - Vector1_1: 0
+    - Vector1_255f3157cd91453c99111df53f6b3aee: 3
+    - Vector1_9f09c385b11a4d438bc5c13afe96bd58: 0.01
+    - Vector1_c0abb3b2181b434dab55506fc892ddcd: 250
+    - Vector1_c0abb3b2181b434dab55506fc892ddcd_1: 0.25
+    m_Colors:
+    - Color_6478ef6c614142e1b5790c2add3a5d71: {r: 1, g: 1, b: 1, a: 0}
+    - Color_c2e24007ce6047a5898032af8ff2a414: {r: 0.1942128, g: 1, b: 0, a: 1}
+  m_BuildTextureStacks: []

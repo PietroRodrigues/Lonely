@@ -45,7 +45,7 @@ public class WaterChunck {
 			meshRenderer.material = material;
 			meshObj.transform.parent = parent;
 			meshObj.transform.position = new Vector3(position.x,parent.position.y,position.y);
-			meshObj.transform.localScale = new Vector3(meshObj.transform.localScale.x + 0.005f,1,meshObj.transform.localScale.z + 0.005f);		
+			meshObj.transform.localScale = new Vector3(meshObj.transform.localScale.x,1,meshObj.transform.localScale.z);		
 			meshRenderer.shadowCastingMode = ShadowCastingMode.Off;
 			SetVisible(false);
 

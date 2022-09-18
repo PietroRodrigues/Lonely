@@ -338,8 +338,8 @@ GameObject:
   - component: {fileID: 4364468455561370399}
   - component: {fileID: 4364468455561370398}
   - component: {fileID: 4364468455561370397}
+  - component: {fileID: 1972193859517598747}
   - component: {fileID: 4364468455561370396}
-  - component: {fileID: 7696811700969704400}
   m_Layer: 0
   m_Name: Player(Michele)
   m_TagString: rbs
@@ -395,6 +395,18 @@ SphereCollider:
   serializedVersion: 2
   m_Radius: 1.3369223
   m_Center: {x: 0, y: 0.8369223, z: 0}
+--- !u!114 &1972193859517598747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4364468455561370395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ea8f7b2c5aac8243bfdf26e597212f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &4364468455561370396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -434,27 +446,6 @@ MonoBehaviour:
   - {fileID: 256666337096066016}
   - {fileID: 7253154461216690227}
   - {fileID: 5255567576952064655}
---- !u!114 &7696811700969704400
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4364468455561370395}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 451d3ba66c2c4e94792dcedc91917a5e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  underWater: 0
-  difference: 0
-  floates:
-  - {fileID: 4364468455561370399}
-  underWaterDrag: 1
-  underWaterAngularDrag: 0.05
-  airDrag: 1
-  airAngularDrag: 0.05
-  floatingPower: 500
 --- !u!1 &4364468455826377612
 GameObject:
   m_ObjectHideFlags: 0

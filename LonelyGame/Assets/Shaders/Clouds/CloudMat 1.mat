@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: CloudMat 1
+  m_Shader: {fileID: -6465566751694194690, guid: 7a5a2ccafa786e64e80a529f5aca7845, type: 3}
+  m_ShaderKeywords: 
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - Vector1_0278c6d7b2114c33a404bea35972e9b2: 2000
+    - Vector1_08c98f26f59e44fb96a5f4ad52f6a542: 50
+    - Vector1_1: 2
+    - Vector1_1077ca39e7974b5ba766db5c5671f9c9: -1
+    - Vector1_1f7ebbbf066f40c6a4e0eed89753acaa: 0
+    - Vector1_2: 5
+    - Vector1_3: 0
+    - Vector1_3ee985b4c2c84bf1886d0f05f8422c2f: 30
+    - Vector1_3f8856897ebe4d719083669708b5790c: 2
+    - Vector1_586b3508d76e4f519030230f1c2ff975: 0.04
+    - Vector1_630a87e30c374c1baa7b76f368b7fbf0: 2
+    - Vector1_801f798c062e465a9f54081d99ff736d: 0
+    - Vector1_95acbacc31714cac962ecddc4cca0d32: 5
+    - Vector1_a5797dae0ce148b1b554fa38098892d2: 0.02
+    m_Colors:
+    - Color_d6df381ae8ba4983a8d8fa58d344e148: {r: 1, g: 1, b: 1, a: 0}
+    - Color_d6df381ae8ba4983a8d8fa58d344e148_1: {r: 0.3724635, g: 0.48685545, b: 0.5849056, a: 0}
+    - Vector4_6ede268b06eb49458c5631840b5af603: {r: 1, g: 0, b: 0, a: 90}
+    - Vector4_bd869312abaa4057a0fd1b9698fdb0d4: {r: 0, g: 1, b: -0.3, a: 2.7}
+  m_BuildTextureStacks: []

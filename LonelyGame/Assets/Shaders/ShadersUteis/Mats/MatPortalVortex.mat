@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: MatPortalVortex
+  m_Shader: {fileID: -6465566751694194690, guid: 024b359bcc122434db28569e387e2ca8, type: 3}
+  m_ShaderKeywords: 
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - Texture2D_34c60d960d874544ade71697083d4508:
+        m_Texture: {fileID: 2800000, guid: 19c56dc73c3f86d4396194c99ea04aff, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - Vector1_c408f5d6c86d4e6c8446a3682822a420: 15
+    - Vector1_c42496f45d734d22b7ebac6f4285fca9: 4.87
+    - Vector1_f2c09d48d7ce4518ae062346e4cad79a: 4
+    - Vector1_fea71c6e269c45fe8073a5de509104f4: 6.16
+    m_Colors:
+    - Color_4a3a1204538443f99797099207c4f2b6: {r: 0.8113208, g: 0.21813813, b: 0.21813813, a: 0}
+  m_BuildTextureStacks: []

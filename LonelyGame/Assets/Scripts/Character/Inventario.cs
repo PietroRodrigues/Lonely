@@ -4,95 +4,185 @@ using UnityEngine;
 
 public class Inventario
 {
-    Item ItenInUse;
+   Item ItenInUse;
 
-    Item[] armas = new Item[6];
-    Dictionary<string, Item> bag = new Dictionary<string, Item>();
+   public Item[] armas = new Item[6];
+   public Dictionary<string, Item> bag = new Dictionary<string, Item>();
 
-    public Item SwitchIten(int indcItem)
-    {
-        return armas[indcItem-1];   
-    
-    }
+   public Item SwitchIten(int indcItem)
+   {
+      return armas[indcItem - 1];
 
-    public void GetDrop(bool interation, GameObject iten,Transform character,Transform[]coldrins){
-        
-        if(interation){
+   }
 
-            iten.gameObject.SetActive(false);
-            iten.gameObject.transform.SetParent(character);
-            iten.gameObject.transform.localPosition = Vector3.zero;
-            Drop drop = iten.GetComponent<Drop>();
-            SetItem(drop.infoDrop);        
+   public void GetDrop(bool interation, GameObject gbDrop, Transform character, Transform[] coldrins)
+   {
 
-        }
+      if (interation)
+      {
 
-    }
+         SetItem(gbDrop.GetComponent<Drop>().infoDrop);
+         GameObject.Destroy(gbDrop.gameObject);
 
-    public void DropItem(){
+      }
 
-    }
+   }
 
-    public void SetItem(Item info){
+   public void DropItem()
+   {
 
-        bool addNewItem = false;
+   }
 
-        Item item = new Item();
-        item = info;  
-        
-        if(info._tipo == TipoItem.Arma){
-           
-            
-        }else if(info._tipo == TipoItem.Material){          
+   public void SetItem(Item info)
+   {
 
-            if(bag.ContainsKey(item.name)){
-                if(bag[item.name]._rarit == item._rarit){
-                    if(bag[item.name].amontMat < 99){
-                        bag[item.name] = new Item(item,bag[item.name].amontMat + item.amontMat);
-                                            
-                    }else
-                       addNewItem = true;
-                }else
-                   addNewItem = true;
-            }else
-                addNewItem = true;         
+      bool addNewItem = false;
+      Item item = new Item();
+      item = info;
 
-        }else if(info._tipo == TipoItem.Consumivel){
+      if (info._tipo == TipoItem.Arma)
+      {
 
-            if(bag.ContainsKey(item.name)){               
-                if(bag[item.name]._tipoAmmon == TipoAmmon.Leve){
-                    if(bag[item.name].BulletsLeve < 500)
-                        bag[item.name] = new Item(item,bag[item.name].BulletsLeve + item.BulletsLeve);                                     
-                }else  if(bag[item.name]._tipoAmmon == TipoAmmon.Media){
-                    if(bag[item.name].BulletsMedia < 400)
-                        bag[item.name] = new Item(item,bag[item.name].BulletsMedia + item.BulletsMedia);  
-                }else  if(bag[item.name]._tipoAmmon == TipoAmmon.Pesada){
-                    if(bag[item.name].BulletsPesada < 200)
-                        bag[item.name] = new Item(item,bag[item.name].BulletsPesada + item.BulletsPesada);  
-                }else  if(bag[item.name]._tipoAmmon == TipoAmmon.Escopeta){
-                    if(bag[item.name].BulletsEscopeta < 200)
-                        bag[item.name] = new Item(item,bag[item.name].BulletsEscopeta + item.BulletsEscopeta);  
-                }else  if(bag[item.name]._tipoAmmon == TipoAmmon.Media){
-                    if(bag[item.name].BulletsBazuka < 20)
-                        bag[item.name] = new Item(item,bag[item.name].BulletsBazuka + item.BulletsBazuka);  
-                }
 
-            }else
+      }
+      else if (info._tipo == TipoItem.Material)
+      {
+
+         addNewItem = SplitMaterialExistente(item);
+
+      }
+      else if (info._tipo == TipoItem.Consumivel)
+      {
+
+         addNewItem = SplitConsumivelExistente(item);
+
+      }
+      else if (info._tipo == TipoItem.Explosivo)
+      {
+
+      }
+
+      if (addNewItem)
+         AddItemInBag(item);
+
+
+   }
+
+   bool SplitArmaExistente(Item item)
+   {
+
+      bool addNewItem = false;
+
+      return addNewItem;
+
+   }
+
+   bool SplitMaterialExistente(Item item)
+   {
+
+      bool addNewItem = false;
+
+      if (bag.ContainsKey(item.name))
+      {
+         if (bag[item.name]._rarit == item._rarit)
+         {
+            if (bag[item.name].amont < 99)
+            {
+               bag[item.name].amont += item.amont;
+
+            }
+            else
                addNewItem = true;
+         }
+         else
+            addNewItem = true;
+      }
+      else
+         addNewItem = true;
 
-        }else if(info._tipo == TipoItem.Explosivo){
+      return addNewItem;
 
+   }
+
+   bool SplitConsumivelExistente(Item item)
+   {
+
+      bool addNewItem = false;
+
+      if (bag.ContainsKey(item.name))
+      {
+
+         int amontMax = 0;
+
+         switch (bag[item.name]._tipoAmmon)
+         {
+            case TipoAmmon.Leve:
+               amontMax = 500;
+               break;
+            case TipoAmmon.Media:
+               amontMax = 400;
+               break;
+            case TipoAmmon.Pesada:
+               amontMax = 200;
+               break;
+            case TipoAmmon.Escopeta:
+               amontMax = 300;
+               break;
+            case TipoAmmon.Bazuca:
+               amontMax = 20;
+               break;
+            default:
+               break;
+         }
+
+         if (bag[item.name].amont < amontMax)
+         {
+            bag[item.name].amont += item.amont;
+         }
+
+      }
+      else
+      {
+         addNewItem = true;
+      }
+
+      return addNewItem;
+
+   }
+
+   void AddItemInBag(Item item)
+   {
+
+      bag.Add(item.name + RaritiConvertString(item), item);
+        Debug.Log(item.name + RaritiConvertString(item));
+   }
+
+   string RaritiConvertString(Item item)
+   {
+      if(item._tipo == TipoItem.Material){  
+        switch (item._rarit)
+        {
+            case TipoRarit.Comum:
+                return " (Comum)";
+            case TipoRarit.Incomum:
+                return " (Incomum)";
+            case TipoRarit.Raro:
+                return " (Raro)";
+            case TipoRarit.Epico:
+                return " (Epico)";
+            case TipoRarit.Lendario:
+                return " (Lendario)";
+            case TipoRarit.Gold:
+                return " (Gold)";
+            case TipoRarit.Deuses:
+                return " (Deuses)";
+            default:
+                return "";
         }
+      }else{
+        return "";
+      }
 
-        if(addNewItem)
-          AddItemInBag(item);
-
-    }
-
-    void AddItemInBag(Item item){
-
-        bag.Add(item.name,item);
-
-    } 
+   }
 
 }

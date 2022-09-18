@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FluffyMat
+  m_Shader: {fileID: -6465566751694194690, guid: b76e6631db9c3b143a100672f9476863, type: 3}
+  m_ShaderKeywords: 
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - Texture2D_f957b6de1f4649fa9fe030f02847b1ee:
+        m_Texture: {fileID: 2800000, guid: 2ecc216ab29601646a8d9dfd1199033b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_4a615066791e4d57ab3e0484d0e4062f_Texture_1:
+        m_Texture: {fileID: 2800000, guid: 2fd00b2911fb3e64f804439332ceef57, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_a1c8277ce50247d6a77341e027382595_Texture_1:
+        m_Texture: {fileID: 2800000, guid: 2ecc216ab29601646a8d9dfd1199033b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_b3a9ea6282ee4076aed3fa54829805fc_Texture_1:
+        m_Texture: {fileID: 2800000, guid: 2ecc216ab29601646a8d9dfd1199033b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - Vector1_06e1843804814bf08ec8dfa368e08108: 1
+    - Vector1_10f0d16b72a947a7afc960293406816b: 0
+    - Vector1_2dd3b0a7637645bd83a24866c5ea43ae: 2
+    - Vector1_3fa934c901f54c468d0cf053cf8e4036: 1
+    - Vector1_42ed45cd87484129ad28bcb40cb91932: 6
+    - Vector1_4d87f051e2ed41719aee2847c970f74b: 0.78
+    - Vector1_50f1da8d0b2f445c9bc7bfb79f141c83: 0.1
+    - Vector1_7c2651bbfee2432aab8082587de2a7d9: 0.15
+    - Vector1_af2ba03a54d44a93af489081704eb975: 1
+    - Vector1_ca67185befaa40ea8ae976ec41f6e5ae: 0.5
+    m_Colors:
+    - Color_cda4fa21770a46ba9c37796a1f55b65f: {r: 0.23209453, g: 0.735849, b: 0.1492523, a: 1}
+    - Color_cda4fa21770a46ba9c37796a1f55b65f_1: {r: 0.1549929, g: 0.764151, b: 0.19172606, a: 1}
+    - Vector3_adcf65ba6b0e41ba8a659554d96b8f69: {r: 0, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []

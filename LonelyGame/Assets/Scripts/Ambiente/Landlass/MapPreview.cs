@@ -79,7 +79,6 @@ public class MapPreview : MonoBehaviour
 
    void SwitchMeshs(bool meshsHiden)
    {
-
       textureRender.gameObject.SetActive(meshsHiden);
       meshFilterEather.gameObject.SetActive(!meshsHiden);
       meshFilterWater.gameObject.SetActive(!meshsHiden);

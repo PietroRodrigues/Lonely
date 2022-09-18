@@ -218,10 +218,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   infoDrop:
-    tipoItem: 2
-    tipoRarit: 0
-    tipoAmmon: 1
-    amountBullets: 45
+    name: "Muni\xE7\xE3o Media"
+    amontMat: 0
+    BulletsPesada: 0
+    BulletsMedia: 30
+    BulletsLeve: 0
+    BulletsEscopeta: 0
+    BulletsBazuka: 0
 --- !u!54 &940108443410678638
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -1,13 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class HudInventario
 {
     
-    HudComponentes hud;
-
+    public HudComponentes hud;
     RectTransform[] armasEquipadas = new RectTransform[6];
   
     public HudInventario (HudComponentes hud){
@@ -25,6 +23,34 @@ public class HudInventario
             
         }
 
+    }
+
+    public void AttInventarioHud(Inventario inventario){        
+
+        if(inventario.bag.Count > hud.conteudo.childCount){
+        
+            GameObject itemViewer = GameObject.Instantiate(hud.itemViewer);
+            itemViewer.GetComponent<RectTransform>().SetParent(hud.conteudo);
+            itemViewer.GetComponent<RectTransform>().localPosition = Vector2.zero; 
+
+        }else{
+
+            foreach (RectTransform itemHud in hud.conteudo)
+            { 
+                if(itemHud.GetComponent<ItemViewer>().itemInfo.name == ""){
+                    foreach (string key in inventario.bag.Keys)
+                    {
+                        itemHud.GetComponent<ItemViewer>().itemInfo = inventario.bag[key];
+
+                    }
+                }
+
+                itemHud.GetComponent<ItemViewer>().SetHud();
+                
+            }
+
+        }    
+       
     }
 
     public void OpenBeg(bool openInvetare , float speedTansition){

@@ -36,7 +36,6 @@ public class CharacterScript : MonoBehaviour
     Rigidbody rb;
     CapsuleCollider capsule;
     Hud hud;
-    Inventario inventario;
     [HideInInspector] public BasicStatos statosCharacter;
     CharacterFisic characterFisic;
     AnimationCharacter animCharacter;
@@ -53,8 +52,7 @@ public class CharacterScript : MonoBehaviour
         
         rb = transform.GetComponent<Rigidbody>();
         capsule = GetComponentInChildren<CapsuleCollider>();
-        inventario = new Inventario();
-        statosCharacter = new BasicStatos(this.gameObject,hp,shild,sp);
+        statosCharacter = new BasicStatos(this.gameObject,hp,shild,sp,new Inventario());
         characterFisic = new CharacterFisic(rb,capsule,statosCharacter,100,bonesAim);
                 
     }
@@ -110,10 +108,12 @@ public class CharacterScript : MonoBehaviour
         RaycastHit hit;
         Ray ray = new Ray(hud.playerCam.gameObject.transform.position,hud.playerCam.gameObject.transform.forward);
 
-        bool see = Physics.Raycast(ray.origin, ray.direction,out hit, 10,1 << 6,QueryTriggerInteraction.Collide);
+        bool see = Physics.Raycast(ray.origin, ray.direction,out hit, 12,1 << 6,QueryTriggerInteraction.Collide);
+        
+        Debug.DrawRay(ray.origin, ray.direction,Color.red);
         
         if(see){
-            inventario.GetDrop(inputs.interagirInput, hit.collider.gameObject,transform,Coldrins);   
+            statosCharacter.inventario.GetDrop(inputs.interagirInput, hit.collider.gameObject,transform,Coldrins);   
         }
 
         //wellpons.BulletReturn(transform.position);

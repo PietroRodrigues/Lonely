@@ -12,7 +12,7 @@ Material:
   m_ShaderKeywords: 
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
+  m_DoubleSidedGI: 1
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
@@ -28,7 +28,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - Texture2D_a323f10d86f0454f8c186c5b33194f71:
-        m_Texture: {fileID: 2800000, guid: b61346fd912858b4aaaa477788471520, type: 3}
+        m_Texture: {fileID: 2800000, guid: f2ed43077e232804380e1b18eeee7023, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseMap:
@@ -76,7 +76,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _WavesDisplacement:
-        m_Texture: {fileID: 2800000, guid: d10a823c6fa06024b9d287737bf90dc8, type: 3}
+        m_Texture: {fileID: 2800000, guid: 40c813d803c39a14298f88e09adfe4fa, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
@@ -94,21 +94,27 @@ Material:
     m_Floats:
     - Vector1_0be34773b11944efabcc56ef5fef115b: 0.005
     - Vector1_1: 0.001
-    - Vector1_146a9ab1a83b460a98253f1494b754dc: 0.96
+    - Vector1_146a9ab1a83b460a98253f1494b754dc: 1.2
     - Vector1_157e04908bf04ff2a0295295ae9aa26d: 0.05
-    - Vector1_39b04396ecbf446ea75bc32348b68474: 0.22
-    - Vector1_42dbfffccd5b4148ad7d6d4660a34f07: 0.62
+    - Vector1_1eca58ccd388487ca7f4a6d505eb386b: 0
+    - Vector1_2: 10
+    - Vector1_39b04396ecbf446ea75bc32348b68474: 0.06
+    - Vector1_42dbfffccd5b4148ad7d6d4660a34f07: 15
+    - Vector1_43d9adf3c447435188753be0b01a2081: 10
     - Vector1_4c04684c028e498f9b9bf84aadf9951c: 50
     - Vector1_4ee46cf4794643fa85612bd16618e230: 700
     - Vector1_5e8fc16cfe7249d4a51cc2f7b909fb6f: 4.5
     - Vector1_7e8dda4d753e40538a4ca9f3cf5f22df: 49.7
-    - Vector1_8bf46b7a9f144c2fa149ee3d22733747: 0.1
+    - Vector1_8bf46b7a9f144c2fa149ee3d22733747: 1.2
     - Vector1_91b854732d2945df9bbb23b477d9ea62: 0.1
+    - Vector1_9c7413cdbc844f1ba0c016a6ddfab804: 0
     - Vector1_9fe98e5c9cf24781ac80d5aa46fffe3e: 80
     - Vector1_a19f3e035d7a4804a5677dcbf90941e5: 0.01
     - Vector1_ab97e1f4ceb7457e92ac72373c8d3515: 8
     - Vector1_ab97e1f4ceb7457e92ac72373c8d3515_1: 1000
+    - Vector1_d5d6de9a95964560b0843c6e99d91730: 0.1
     - Vector1_ef7f93c0c9b94c0db69372adcc72548c: 1
+    - Vector1_fa7be258516749cbbb479805474ecfd7: 5
     - Vector1_fc839f31396b470b8bea374ec1f09b93: 1000
     - Vector1_ff76ed519b01498ba4ace8f1642d53b4: 2
     - _AlphaClip: 0
@@ -138,16 +144,17 @@ Material:
     - _WaveHeight: 2
     - _WaveScale: 5
     - _WaveSpeed: 1
-    - _WavesFrequency: 0.01
-    - _WavesHeight: 5
-    - _WavesSpeed: 0.04
+    - _WavesFrequency: 0.005
+    - _WavesHeight: 0.5
+    - _WavesSpeed: 0.02
     - _WorkflowMode: 1
     - _ZWrite: 1
     m_Colors:
     - Color_33f9a6304460409da4629421a65c4856: {r: 1, g: 1, b: 1, a: 1}
     - Color_4a0d4421b3514d159c927c48ec3787bf: {r: 0.25882307, g: 1, b: 0.8823529, a: 0.3137255}
-    - Color_d9a7f81fe86d448fb3fd8ba59db749fd: {r: 0.20392154, g: 0.36564097, b: 0.9607843, a: 0}
-    - Color_da9b745bcbca45af8de6b047f3d3716e: {r: 0.33708617, g: 0.9259699, b: 0.95283014, a: 0}
+    - Color_d9a7f81fe86d448fb3fd8ba59db749fd: {r: 0.2256141, g: 0.5212951, b: 0.735849, a: 0.5529412}
+    - Color_da9b745bcbca45af8de6b047f3d3716e: {r: 0.25743148, g: 0.31569564, b: 0.8396226, a: 0.57254905}
+    - Color_da9b745bcbca45af8de6b047f3d3716e_1: {r: 1, g: 1, b: 1, a: 1}
     - Color_dfa2bbaa3e2c429d8e3d3caa6ce24b33: {r: 0.16078386, g: 0.38823485, b: 0.49411762, a: 0.39215687}
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
