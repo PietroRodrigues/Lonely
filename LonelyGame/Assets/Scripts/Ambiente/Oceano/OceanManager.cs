@@ -46,7 +46,7 @@ public class OceanManager : MonoBehaviour
         
         return waveHeight;
     
-    }
+    }    
 
     private void OnValidate() {
         
