@@ -42,7 +42,6 @@ public class CharacterScript : MonoBehaviour
     Wellpons wellpons;
     GameObject veiculoProximo;
     [SerializeField] Transform[] Coldrins;
-    
 
     //Inputs 
     public InputsVar inputs;

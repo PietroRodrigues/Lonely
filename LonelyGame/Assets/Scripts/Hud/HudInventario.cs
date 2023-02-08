@@ -12,7 +12,6 @@ public class HudInventario
 
         this.hud = hud;
         this.hud.indcWelpom = 0;
-        this.hud.begPosClosed = hud.bag.position;
         
         this.hud.scaleWelponsBegOpen = hud.welponsHud.localScale * 2;
         this.hud.scaleWelponsBegClosed = hud.welponsHud.localScale;

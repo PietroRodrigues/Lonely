@@ -1,15 +1,29 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-3350790817241495092
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 5
 --- !u!21 &2100000
 Material:
-  serializedVersion: 6
+  serializedVersion: 8
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: FluffyMat
   m_Shader: {fileID: -6465566751694194690, guid: b76e6631db9c3b143a100672f9476863, type: 3}
-  m_ShaderKeywords: 
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -47,6 +61,7 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    m_Ints: []
     m_Floats:
     - Vector1_06e1843804814bf08ec8dfa368e08108: 1
     - Vector1_10f0d16b72a947a7afc960293406816b: 0
@@ -58,6 +73,8 @@ Material:
     - Vector1_7c2651bbfee2432aab8082587de2a7d9: 0.15
     - Vector1_af2ba03a54d44a93af489081704eb975: 1
     - Vector1_ca67185befaa40ea8ae976ec41f6e5ae: 0.5
+    - _QueueControl: 0
+    - _QueueOffset: 0
     m_Colors:
     - Color_cda4fa21770a46ba9c37796a1f55b65f: {r: 0.23209453, g: 0.735849, b: 0.1492523, a: 1}
     - Color_cda4fa21770a46ba9c37796a1f55b65f_1: {r: 0.1549929, g: 0.764151, b: 0.19172606, a: 1}
