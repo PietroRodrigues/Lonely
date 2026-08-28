@@ -73,9 +73,3 @@ Lonely demonstrates a broader 3D game-development workflow, combining:
 ## Status
 
 Personal game-development prototype. The repository represents an experimental project and development study rather than a finished commercial game.
-
-## Author
-
-**Pietro Rodrigues**
-
-[GitHub](https://github.com/PietroRodrigues)
