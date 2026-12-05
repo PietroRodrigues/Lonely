@@ -2,10 +2,17 @@
 
 Protótipo de jogo 3D em **terceira pessoa**, desenvolvido com **Unity e C#**, que reúne animação de personagem, exploração de ambientes, terrenos, sistemas de câmera e recursos 3D voltados à jogabilidade.
 
-<!-- MÍDIA: inserir GIF ou vídeo curto em docs/media/lonely-gameplay.gif mostrando exploração, movimentação e animações do personagem. -->
-<!-- ![Demonstração da jogabilidade de Lonely](docs/media/lonely-gameplay.gif) -->
-<!-- MÍDIA: inserir captura do ambiente 3D em docs/media/lonely-environment.png. -->
-<!-- ![Ambiente 3D de Lonely](docs/media/lonely-environment.png) -->
+<!-- MÍDIA:
+- inserir GIF ou vídeo curto em docs/media/lonely-gameplay.gif mostrando exploração, movimentação e animações do personagem.
+- inserir captura do ambiente 3D em docs/media/lonely-environment.png.
+Depois de enviar os arquivos para docs/media/, remova somente os delimitadores HTML que envolvem a galeria abaixo para exibi-la.
+-->
+<!--
+<p align="center">
+  <img src="docs/media/lonely-gameplay.gif" alt="Demonstração da jogabilidade de Lonely" width="46%">
+  <img src="docs/media/lonely-environment.png" alt="Ambiente 3D de Lonely" width="46%">
+</p>
+-->
 
 ## Visão geral
 
