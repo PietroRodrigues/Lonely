@@ -2,6 +2,9 @@
 
 A **third-person 3D game prototype** developed with **Unity and C#**, combining character animation, environmental exploration, terrain, camera systems, and gameplay-oriented 3D assets.
 
+<!-- MÍDIA: inserir GIF ou vídeo curto em docs/media/lonely-gameplay.gif mostrando exploração, movimentação e animações do personagem. -->
+<!-- MÍDIA: inserir captura do ambiente 3D em docs/media/lonely-environment.png. -->
+
 ## Overview
 
 Lonely is a Unity game-development project centered on a 3D character and environment. The repository contains a complete Unity project together with a Windows build, 3D modeling resources, references, and animation assets.
@@ -26,7 +29,15 @@ The project also maintains a separate `ModelosBlender` directory, connecting ext
 
 ## Build
 
-The repository includes a Windows build named `LonelyGame.exe` together with its Unity runtime data. This build is part of the project's development artifacts and demonstrates that the prototype was packaged as a standalone Windows application. fileciteturn31file0
+The repository includes a Windows build named `LonelyGame.exe` together with its Unity runtime data in `Bildings/`. This build demonstrates that the prototype was packaged as a standalone Windows application. Keep the executable, `LonelyGame_Data/`, `MonoBleedingEdge/` and the Unity runtime files together when running it.
+
+## Running the project
+
+**Windows build:** open the [`Bildings/` directory](https://github.com/PietroRodrigues/Lonely/tree/main/Bildings) and run `LonelyGame.exe`. Do not move the executable away from its companion data and runtime files.
+
+**Unity Editor:** install **Unity 2021.3.13f1** and open the `LonelyGame/` directory through Unity Hub.
+
+<!-- ARTEFATO: se uma versão distribuível for publicada futuramente, adicionar aqui o link para a GitHub Release. A build atualmente versionada está na pasta Bildings/. -->
 
 ## Technologies
 
