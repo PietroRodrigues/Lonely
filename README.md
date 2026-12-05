@@ -1,63 +1,63 @@
 # Lonely
 
-A **third-person 3D game prototype** developed with **Unity and C#**, combining character animation, environmental exploration, terrain, camera systems, and gameplay-oriented 3D assets.
+Protótipo de jogo 3D em **terceira pessoa**, desenvolvido com **Unity e C#**, que reúne animação de personagem, exploração de ambientes, terrenos, sistemas de câmera e recursos 3D voltados à jogabilidade.
 
 <!-- MÍDIA: inserir GIF ou vídeo curto em docs/media/lonely-gameplay.gif mostrando exploração, movimentação e animações do personagem. -->
 <!-- MÍDIA: inserir captura do ambiente 3D em docs/media/lonely-environment.png. -->
 
-## Overview
+## Visão geral
 
-Lonely is a Unity game-development project centered on a 3D character and environment. The repository contains a complete Unity project together with a Windows build, 3D modeling resources, references, and animation assets.
+Lonely é um projeto de desenvolvimento de jogos em Unity centrado em um personagem e em um ambiente 3D. O repositório contém o projeto Unity, uma versão executável para Windows, recursos de modelagem 3D, referências e arquivos de animação.
 
-The project includes a dedicated animation collection with character actions such as **idle, crouching, jumping, falling, flying, aiming, reloading, weapon idle, and grenade throwing**, indicating a prototype focused on a character with a broad movement and interaction animation set. fileciteturn41file0
+O projeto inclui uma coleção de animações do personagem, com ações como **parado, agachado, pulando, caindo, voando, mirando, recarregando, segurando uma arma e lançando granadas**, indicando um protótipo com variedade de movimentos e interações. fileciteturn41file0
 
-## Character and Animation
+## Personagem e animação
 
-Character animation is an important part of the project. The Unity project contains imported FBX animation assets covering locomotion and action states, including crouching, jumping, falling, aiming, weapon handling, reloading, and throwing. fileciteturn41file0
+A animação do personagem é uma parte importante do projeto. O Unity contém recursos FBX importados que abrangem estados de locomoção e ação, incluindo agachar, pular, cair, mirar, manusear armas, recarregar e arremessar. fileciteturn41file0
 
-The project also includes Unity's **Animation Rigging** package, providing tooling for character rigging and procedural animation workflows. fileciteturn54file0
+O projeto também utiliza o pacote **Animation Rigging** do Unity, que oferece ferramentas para rigging de personagens e fluxos de animação procedural. fileciteturn54file0
 
-## Camera and Presentation
+## Câmera e apresentação visual
 
-The project uses **Cinemachine 2.8.9** for camera systems and **Timeline 1.6.4** for timeline-based sequences. These technologies provide the foundation for controlled third-person camera behavior and cinematic or scripted sequences. fileciteturn54file0
+O projeto utiliza **Cinemachine 2.8.9** para os sistemas de câmera e **Timeline 1.6.4** para sequências baseadas em linha do tempo. Essas tecnologias permitem controlar a câmera em terceira pessoa e criar sequências cinematográficas ou roteirizadas. fileciteturn54file0
 
-## Environment and 3D Production
+## Ambiente e produção 3D
 
-The repository contains dedicated resources for 3D models and environmental construction. Unity's **Polybrush** and **Terrain Tools** packages are included, indicating the use of Unity tools for editing geometry and creating or shaping terrain directly inside the engine. fileciteturn54file0
+O repositório contém recursos específicos para modelos 3D e construção de ambientes. Os pacotes **Polybrush** e **Terrain Tools** estão incluídos, permitindo editar geometrias e criar ou modelar terrenos diretamente na engine. fileciteturn54file0
 
-The project also maintains a separate `ModelosBlender` directory, connecting external 3D asset creation with the Unity production workflow.
+O projeto também mantém uma pasta separada chamada `ModelosBlender`, integrando a criação externa de recursos 3D ao fluxo de produção no Unity.
 
-## Build
+## Versão executável
 
-The repository includes a Windows build named `LonelyGame.exe` together with its Unity runtime data in `Bildings/`. This build demonstrates that the prototype was packaged as a standalone Windows application. Keep the executable, `LonelyGame_Data/`, `MonoBleedingEdge/` and the Unity runtime files together when running it.
+O repositório inclui uma versão para Windows chamada `LonelyGame.exe`, acompanhada dos arquivos de execução do Unity na pasta `Bildings/`. Para executar, mantenha o arquivo executável junto de `LonelyGame_Data/`, `MonoBleedingEdge/` e dos demais arquivos de runtime.
 
-## Running the project
+## Como executar o projeto
 
-**Windows build:** open the [`Bildings/` directory](https://github.com/PietroRodrigues/Lonely/tree/main/Bildings) and run `LonelyGame.exe`. Do not move the executable away from its companion data and runtime files.
+**Versão para Windows:** acesse a [pasta `Bildings/`](https://github.com/PietroRodrigues/Lonely/tree/main/Bildings) e execute `LonelyGame.exe`. Não separe o executável dos arquivos de dados e runtime que o acompanham.
 
-**Unity Editor:** install **Unity 2021.3.13f1** and open the `LonelyGame/` directory through Unity Hub.
+**Unity Editor:** instale o **Unity 2021.3.13f1** e abra a pasta `LonelyGame/` pelo Unity Hub.
 
 <!-- ARTEFATO: se uma versão distribuível for publicada futuramente, adicionar aqui o link para a GitHub Release. A build atualmente versionada está na pasta Bildings/. -->
 
-## Technologies
+## Tecnologias
 
-- **Unity 2021.3.13f1** — game engine and project framework
-- **C#** — gameplay and game-system programming
-- **Cinemachine 2.8.9** — camera management
-- **Animation Rigging 1.1.1** — character rigging and animation systems
+- **Unity 2021.3.13f1** — engine e estrutura do projeto
+- **C#** — programação da jogabilidade e dos sistemas do jogo
+- **Cinemachine 2.8.9** — gerenciamento de câmera
+- **Animation Rigging 1.1.1** — rigging e sistemas de animação de personagens
 - **Universal Render Pipeline 12.1.7** — rendering pipeline
-- **Polybrush 1.1.2** — mesh and environment editing
-- **Terrain Tools 4.0.3** — terrain creation and editing
-- **Timeline 1.6.4** — timeline and sequence authoring
-- **TextMeshPro 3.0.6** — text rendering
-- **Unity Recorder 3.0.3** — recording and capture tools
-- **Unity Physics** — collision and physical interaction systems
-- **FBX** — imported 3D models and animation assets
-- **Blender** — external 3D modeling workflow
+- **Polybrush 1.1.2** — edição de malhas e ambientes
+- **Terrain Tools 4.0.3** — criação e edição de terrenos
+- **Timeline 1.6.4** — criação de sequências e linhas do tempo
+- **TextMeshPro 3.0.6** — renderização de texto
+- **Unity Recorder 3.0.3** — ferramentas de gravação e captura
+- **Unity Physics** — colisões e interações físicas
+- **FBX** — modelos 3D e animações importados
+- **Blender** — fluxo externo de modelagem 3D
 
-The project's Unity version is explicitly configured as **2021.3.13f1**, while its package configuration confirms the use of Cinemachine, Animation Rigging, Polybrush, Terrain Tools, URP, Timeline, TextMeshPro, and Recorder. fileciteturn40file0 fileciteturn54file0
+A versão do Unity está configurada como **2021.3.13f1**. A configuração de pacotes confirma o uso de Cinemachine, Animation Rigging, Polybrush, Terrain Tools, URP, Timeline, TextMeshPro e Recorder. fileciteturn40file0 fileciteturn54file0
 
-## Project Structure
+## Estrutura do projeto
 
 ```text
 Lonely/
@@ -68,9 +68,9 @@ Lonely/
 └── README.md
 ```
 
-## Development Focus
+## Conceitos de desenvolvimento
 
-Lonely demonstrates a broader 3D game-development workflow, combining:
+Lonely demonstra um fluxo de desenvolvimento de jogos 3D que reúne:
 
 - Character animation and rigging
 - Third-person camera systems
@@ -81,6 +81,6 @@ Lonely demonstrates a broader 3D game-development workflow, combining:
 - Animation and cinematic tooling
 - Standalone game builds
 
-## Status
+## Situação atual
 
-Personal game-development prototype. The repository represents an experimental project and development study rather than a finished commercial game.
+Protótipo pessoal de desenvolvimento de jogos. O repositório representa um projeto experimental e um estudo de desenvolvimento, não um jogo comercial finalizado.
