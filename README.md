@@ -9,8 +9,8 @@ Depois de enviar os arquivos para docs/media/, remova somente os delimitadores H
 -->
 <!--
 <p align="center">
-  <img src="docs/media/lonely-gameplay.gif" alt="Demonstração da jogabilidade de Lonely" width="46%">
-  <img src="docs/media/lonely-environment.png" alt="Ambiente 3D de Lonely" width="46%">
+  <img src="docs/media/lonely-gameplay.gif" alt="Demonstração da jogabilidade de Lonely" width="340">
+  <img src="docs/media/lonely-environment.png" alt="Ambiente 3D de Lonely" width="340">
 </p>
 -->
 
