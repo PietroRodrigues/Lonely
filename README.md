@@ -45,7 +45,7 @@ O repositório inclui uma versão para Windows chamada `LonelyGame.exe`, acompan
 - **C#** — programação da jogabilidade e dos sistemas do jogo
 - **Cinemachine 2.8.9** — gerenciamento de câmera
 - **Animation Rigging 1.1.1** — rigging e sistemas de animação de personagens
-- **Universal Render Pipeline 12.1.7** — rendering pipeline
+- **Universal Render Pipeline 12.1.7** — pipeline de renderização
 - **Polybrush 1.1.2** — edição de malhas e ambientes
 - **Terrain Tools 4.0.3** — criação e edição de terrenos
 - **Timeline 1.6.4** — criação de sequências e linhas do tempo
@@ -72,14 +72,14 @@ Lonely/
 
 Lonely demonstra um fluxo de desenvolvimento de jogos 3D que reúne:
 
-- Character animation and rigging
-- Third-person camera systems
-- 3D environment construction
-- Terrain editing
-- External 3D asset production
-- Unity asset integration
-- Animation and cinematic tooling
-- Standalone game builds
+- Animação e rigging de personagens
+- Sistemas de câmera em terceira pessoa
+- Construção de ambientes 3D
+- Edição de terrenos
+- Produção externa de recursos 3D
+- Integração de recursos ao Unity
+- Ferramentas de animação e sequências cinematográficas
+- Versões executáveis independentes
 
 ## Situação atual
 
